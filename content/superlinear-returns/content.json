@@ -1,0 +1,14 @@
+{
+  "date": "2026-07-12",
+  "i18n": {
+    "en": {
+      "title": "Superlinear Returns",
+      "summary": "Paul Graham explains why success is superlinear, driven by exponential growth and thresholds. Seek work that compounds to achieve massive returns."
+    },
+    "zh": {
+      "title": "超线性回报",
+      "summary": "保罗·格雷厄姆在本文中揭示了世界运行的核心逻辑：回报往往是超线性的而非线性。通过深入探讨指数增长与阈值效应这两大驱动力，他为雄心勃勃的追求者指明了方向：寻找那些能够产生复利效应的工作，从而在知识、财富和影响力上实现爆发式增长。"
+    }
+  },
+  "link": "https://paulgraham.com/superlinear.html"
+}

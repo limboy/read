@@ -1,0 +1,14 @@
+{
+  "date": "2026-08-12",
+  "i18n": {
+    "en": {
+      "title": "Nvidia’s Risky Business",
+      "summary": "Drawing parallels to the 1873 railroad crash, this article examines the risks of massive debt-fueled AI infrastructure spending by Big Tech companies."
+    },
+    "zh": {
+      "title": "英伟达的风险生意",
+      "summary": "本文通过对比1873年铁路泡沫破裂的历史，深入探讨了当前科技巨头通过大规模举债投入AI基础设施建设所面临的潜在金融风险。"
+    }
+  },
+  "link": "https://stratechery.com/2026/nvidias-risky-business/"
+}

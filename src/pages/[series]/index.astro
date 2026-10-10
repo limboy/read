@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SeriesContent } from '@/components/SeriesContent';
+import { compactSeriesForPath, loadSeries, getAllSeriesSlugs } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const slugs = getAllSeriesSlugs();
+  return slugs.map((slug) => ({
+    params: { series: slug },
+  }));
+}
+
+const { series: slug } = Astro.params;
+
+const fullSeries = await loadSeries(slug!);
+if (!fullSeries) {
+  return new Response(null, { status: 404 });
+}
+const series = compactSeriesForPath(fullSeries);
+const isSubdirs = series.type === "subdirs";
+
+// Chinese-only articles have no real English title, so series.title falls
+// back to the slug/path. Use the Chinese title in that case. Prefer the
+// Chinese summary for the default route and fall back when no translation is
+// available.
+const hasEnTitle = series.title && series.title !== slug;
+const title = (!hasEnTitle && series.title_zh) ? series.title_zh : series.title;
+const ogTitle = series.title_zh ?? series.title;
+const description = series.summary_zh ?? series.summary;
+const lang = (!hasEnTitle && series.title_zh) ? 'zh' : 'en';
+const isBilingualArticle = series.type === 'multi' &&
+  series.files.length === 2 &&
+  series.files.some(file => file.filename.toLowerCase() === 'en.md') &&
+  series.files.some(file => file.filename.toLowerCase() === 'zh.md');
+---
+
+<Layout title={title} ogTitle={ogTitle} description={description} lang={lang}>
+  {isBilingualArticle && (
+    <script define:vars={{ rootPath: `/${slug}`, zhPath: `/${slug}/zh` }}>
+      const currentPath = window.location.pathname.replace(/\/+$/, '');
+      if (
+        window.matchMedia('(max-width: 1023px)').matches &&
+        currentPath === rootPath
+      ) {
+        window.location.replace(zhPath + window.location.search + window.location.hash);
+      }
+    </script>
+  )}
+  {isSubdirs ? (
+    <SeriesContent client:load series={series} />
+  ) : (
+    <div class:list={[
+      'mx-auto pb-4 px-4',
+      isBilingualArticle ? 'max-w-6xl' : 'max-w-3xl',
+    ]}>
+      <SeriesContent client:load series={series} />
+    </div>
+  )}
+</Layout>

@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-22",
+  "i18n": {
+    "en": {
+      "title": "Outsourcing Thinking",
+      "summary": "Is using AI for thinking harmful? This post argues that outsourcing cognition to LLMs is especially damaging for personal communication, where authenticity matters."
+    },
+    "zh": {
+      "title": "思考外包的代价",
+      "summary": "使用大语言模型会让我们“变懒变笨”吗？本文深入探讨外包思考的代价，指出AI在个人写作、交流、知识构建中的隐患。虽然它能提高效率，但可能剥夺我们独立思考、表达真实自我、积累默会知识的能力。作者警示：在依赖AI之前，请确认你真的需要它。"
+    }
+  },
+  "link": "https://erikjohannes.no/posts/20260130-outsourcing-thinking/index.html"
+}

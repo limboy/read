@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getAllSeriesMeta } from "@/lib/content";
+
+const allSeriesMeta = getAllSeriesMeta();
+
+const seriesMeta = allSeriesMeta;
+---
+
+<Layout title="Limboy's Reading List">
+    <div
+        class="mx-auto max-w-3xl px-4 pb-12 pt-[calc(2rem+env(safe-area-inset-top,0px))] sm:py-12"
+    >
+        <div class="sm:pl-32">
+            <h1 class="text-2xl font-bold mb-8">Limboy's Reading List</h1>
+            <p id="domain-filter-banner" class="hidden mb-6 text-sm text-muted-foreground">
+                Filtered by{" "}
+                <span id="active-domain-text" class="font-mono"></span>
+                {" · "}
+                <a
+                    href="/"
+                    class="underline underline-offset-4 decoration-border hover:decoration-foreground"
+                >
+                    clear filter
+                </a>
+            </p>
+            <ul class="space-y-3">
+                {
+                    seriesMeta.map((series) => (
+                        <li class="relative flex items-center" data-domain={series.domain ?? ""}>
+                            <span class="hidden sm:block sm:absolute sm:right-full sm:mr-4 text-muted-foreground/40 font-mono text-sm whitespace-nowrap top-1/2 -translate-y-1/2">
+                                {series.date ?? ""}
+                            </span>
+                            <a
+                                href={`/${series.slug}`}
+                                class="text-foreground/80 hover:text-foreground transition-colors hover:underline underline-offset-2 line-clamp-1"
+                            >
+                                {series.title_zh || series.title}
+                            </a>
+                            {series.domain && (
+                                <a
+                                    href={`/?domain=${encodeURIComponent(series.domain)}`}
+                                    class="ml-2 shrink-0 text-xs text-muted-foreground/60 hover:text-muted-foreground hover:underline underline-offset-2"
+                                >
+                                    ({series.domain})
+                                </a>
+                            )}
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    <script>
+        const activeDomain = new URLSearchParams(window.location.search).get("domain");
+        if (activeDomain) {
+            const banner = document.getElementById("domain-filter-banner");
+            const domainText = document.getElementById("active-domain-text");
+            if (banner && domainText) {
+                domainText.textContent = activeDomain;
+                banner.classList.remove("hidden");
+            }
+            const items = document.querySelectorAll<HTMLLIElement>("li[data-domain]");
+            items.forEach((item) => {
+                if (item.dataset.domain !== activeDomain) {
+                    item.style.display = "none";
+                }
+            });
+        }
+    </script>
+    </div>
+</Layout>

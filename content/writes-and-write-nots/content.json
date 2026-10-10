@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-24",
+  "i18n": {
+    "en": {
+      "title": "Writes and Write-Nots",
+      "summary": "AI will split the world into those who can write and those who can’t—because writing is thinking. Choose which half you'll be in."
+    },
+    "zh": {
+      "title": "写作者与不写作者",
+      "summary": "随着AI的普及，能够提笔写作的人将越来越少。写作之所以困难，是因为它本质上是思考——而清晰的思考绝非易事。当AI彻底消解了写作的压力，世界将分裂为“写作者”与“非写作者”，中间地带消失。但写作即思考，这种分裂远比表面危险：一个不会写作的世界，将变成不会思考的世界。正如健身才能保持强壮，只有选择写作的人，才能保持睿智。"
+    }
+  },
+  "link": "https://paulgraham.com/writes.html"
+}

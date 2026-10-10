@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-23",
+  "i18n": {
+    "en": {
+      "title": "What to Do",
+      "summary": "Help people, care for the world, and make good new things—this is how to live to your full potential."
+    },
+    "zh": {
+      "title": "人该做些什么？",
+      "summary": "**摘要**：人该做些什么？本文提出一个基于第一性原理的答案：关爱他人与世界，并创造优秀的新事物。助人和关爱世界是义务，而创造优秀的新事物则是实现潜能的“应该”——这是思考的最高形式。不同于传统教条对“如何为人”的界定，当今我们拥有更多选择去追随阿基米德式的原创工作。创造不必有门槛，但应确保不造成损害。如果你能创造出某种了不起的东西，那就尽管去做吧。"
+    }
+  },
+  "link": "https://paulgraham.com/do.html"
+}

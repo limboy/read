@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-21",
+  "i18n": {
+    "en": {
+      "title": "Nobody Gets Promoted for Simplicity",
+      "summary": "Complexity gets promoted, simplicity doesn't. Why over-engineering is rewarded in tech—and the simple solution is overlooked."
+    },
+    "zh": {
+      "title": "没人会因为追求简洁而获得晋升",
+      "summary": "本文揭示了工程团队中一个普遍但被忽视的悖论：追求简洁的工程师往往默默无闻，而构建复杂系统的同事却更容易获得晋升。作者通过对比两位工程师的真实案例，剖析了制度如何奖励“看起来很高级”的复杂性，却让真正的判断力与简洁成果变得“不可见”。文章不仅指出了问题，还提供了切实可行的建议——从改写工作描述、在评审中为简洁辩护，到领导者应如何调整激励方式。一篇发人深省、直击痛点的职场反思，值得每一位工程师与管理者阅读。"
+    }
+  },
+  "link": "https://terriblesoftware.org/2026/03/03/nobody-gets-promoted-for-simplicity/"
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-23",
+  "i18n": {
+    "en": {
+      "title": "Status as a Service",
+      "summary": "People are status-seeking monkeys. This essay dives into Status"
+    },
+    "zh": {
+      "title": "地位即服务",
+      "summary": "人类是追求地位的猿猴，而社交网络正是“地位即服务”（StaaS）的最佳体现。本文提出一个新颖的分析框架：社交网络的成功不仅依赖实用工具，更在于其创造的“地位游戏”——用户通过工作量证明（如创作内容、互动）来积累稀缺的社交资本。就像ICO发行代币，每个新社交网络都在发行一种新型声望。为什么有些网络能爆发增长，另一些却迅速消亡？答案藏在社交资本的动态中。这篇文章将带你重新理解社交网络的底层逻辑，揭示我们为何会为虚拟地位付出真实汗水。"
+    }
+  },
+  "link": "https://www.eugenewei.com/blog/2019/2/19/status-as-a-service"
+}

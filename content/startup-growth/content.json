@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-23",
+  "i18n": {
+    "en": {
+      "title": "Startup = Growth",
+      "summary": "A startup is defined by growth, not just being new. To succeed, make something scalable for a big market. Use growth as your compass."
+    },
+    "zh": {
+      "title": "创业的本质就是增长",
+      "summary": "创业的本质是增长，而不是成立新公司或获取风投。只有快速增长的公司才能称为初创公司，而增长是衡量一切的唯一标准。文章揭示了增长的三阶段S曲线，强调每周增长率是创始人最该关注的数据——5-7%算良好，10%则极其出色。更重要的是，将增长作为优化问题的“指南针”，能帮你做出所有关键决策，甚至发现更好的创业方向。如果你追求的不是增长，就别自称初创公司。"
+    }
+  },
+  "link": "https://paulgraham.com/growth.html"
+}

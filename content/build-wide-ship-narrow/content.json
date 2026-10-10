@@ -1,0 +1,14 @@
+{
+  "date": "2026-08-13",
+  "i18n": {
+    "en": {
+      "title": "Build Wide, Ship Narrow",
+      "summary": "Stop pre-planning PR boundaries. Build wide to iterate fast with AI, then use prompts to split your work into clean, narrow PRs for review."
+    },
+    "zh": {
+      "title": "广度构建，窄度交付",
+      "summary": "别再预设 PR 边界了。利用 AI 快速构建并迭代，最后通过提示词将代码拆分为简洁、易于评审的小型 PR，提升开发效率。"
+    }
+  },
+  "link": "https://adapt.com/blog/build-wide-ship-narrow"
+}

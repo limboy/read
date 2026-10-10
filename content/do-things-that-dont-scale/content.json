@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-23",
+  "i18n": {
+    "en": {
+      "title": "Do Things That Don't Scale",
+      "summary": "Startups succeed not by magic but by founders doing unscalable things like manually recruiting users. Growth compounds—start small, go big."
+    },
+    "zh": {
+      "title": "去做那些无法规模化的事",
+      "summary": "初创公司不是坐等用户上门的“捕鼠夹”，而是需要创始人亲手推动的“手摇曲柄”。本文指出，成功的关键在于早期主动去做那些无法规模化的事：像Stripe那样直接帮用户现场配置产品，像Airbnb那样挨家挨户走访房东。只有通过手动招揽用户、用超常规手段令他们惊喜，才能启动复利增长。别怕初始数字太小，也别因羞怯而退缩——从“幼虫期”开始，用极致体验弥补产品缺陷，这才是通往统治级市场的唯一路径。"
+    }
+  },
+  "link": "https://paulgraham.com/ds.html"
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-23",
+  "i18n": {
+    "en": {
+      "title": "YC's Essential Startup Advice",
+      "summary": "Launch fast, talk to users, do unscalable things, find 90/10 solutions, and pick customers who love you. Essential YC startup advice."
+    },
+    "zh": {
+      "title": "YC 创业公司必读",
+      "summary": "### 摘要\n\nYC 创始人必读：立即发布不完美的产品，用最小可用价值验证市场；做无法规模化的事，亲自与客户交流；寻找 90/10 解决方案，用 10% 精力解决 90% 问题。记住：写代码、谈用户永远是最优先级。选对客户——10 个狂热爱好者胜过 1000 个路人。增长是好产品的结果，而非前提。别怕公司一团糟，保持善良，睡好觉。这些反直觉原则，是 YC 多年验证的创业成功捷径。"
+    }
+  },
+  "link": "https://www.ycombinator.com/blog/ycs-essential-startup-advice/"
+}

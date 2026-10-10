@@ -1,0 +1,14 @@
+{
+  "date": "2026-08-18",
+  "i18n": {
+    "en": {
+      "title": "The Top of My Todo List",
+      "summary": "Inspired by the top regrets of the dying, this post offers a simple strategy to avoid life's biggest errors of omission by prioritizing what matters."
+    },
+    "zh": {
+      "title": "我的待办事项清单之首",
+      "summary": "受临终者遗憾的启发，本文提出了一种简单策略：通过将人生核心目标置于待办事项之首，避免因惯性而错失生命中真正重要的事。"
+    }
+  },
+  "link": "https://paulgraham.com/todo.html"
+}

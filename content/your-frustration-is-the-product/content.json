@@ -1,0 +1,14 @@
+{
+  "date": "2026-03-20",
+  "i18n": {
+    "en": {
+      "title": "Your Frustration Is the Product",
+      "summary": "Modern web publishers overload pages with ads and trackers, making frustration the real product. Readers are disrespected by hostile UX that prioritizes metrics over content."
+    },
+    "zh": {
+      "title": "你的沮丧，即是产品",
+      "summary": "现代新闻网站已沦为广告和"
+    }
+  },
+  "link": "http://daringfireball.net/2026/03/your_frustration_is_the_product"
+}

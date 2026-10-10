@@ -1,0 +1,14 @@
+{
+  "date": "2026-04-24",
+  "i18n": {
+    "en": {
+      "title": "How I use Obsidian",
+      "summary": "Learn how the creator of Obsidian's Minimal theme uses the app to think, write, and organize notes with a chaotic, bottom-up approach."
+    },
+    "zh": {
+      "title": "我如何使用 Obsidian",
+      "summary": "本文介绍了作者使用 Obsidian 的“自下而上”笔记法，强调**文件优先于应用**的哲学——仓库即文件夹，完全掌控数字资产。通过避免文件夹、大量使用内部链接、分形日记和随机回顾，让混乱中自然涌现结构。还分享了个人规则（如7分制评分、统一风格）及发布网站的经验。适合追求高效、长久知识管理的读者。"
+    }
+  },
+  "link": "https://stephango.com/vault"
+}
