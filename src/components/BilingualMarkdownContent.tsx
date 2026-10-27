@@ -209,17 +209,19 @@ function pairBlocks(
 }
 
 function LanguageSwitch({
-  isChinese,
+  label,
+  title,
   onClick,
 }: {
-  isChinese: boolean;
+  label: string;
+  title: string;
   onClick: () => void;
 }) {
   return (
     <button
       onClick={onClick}
       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-background hover:bg-muted transition-colors text-xs font-medium"
-      title={isChinese ? "Switch to English" : "切换到中文"}
+      title={title}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -237,7 +239,7 @@ function LanguageSwitch({
         <line x1="2" y1="12" x2="22" y2="12" />
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>
-      {isChinese ? "EN" : "中"}
+      {label}
     </button>
   );
 }
@@ -285,11 +287,48 @@ export function BilingualMarkdownContent({
   const switchLanguage = () => {
     onLanguageChange?.(isChinese ? original.filename : translation.filename);
   };
-  const titleExtra = onLanguageChange ? (
+  // Small screens toggle between Chinese and English; large screens toggle
+  // between Chinese and the side-by-side bilingual view (the English route).
+  const switchButton = onLanguageChange ? (
     <div className="pb-4">
-      <LanguageSwitch isChinese={isChinese} onClick={switchLanguage} />
+      {isChinese ? (
+        <>
+          <span className="lg:hidden">
+            <LanguageSwitch
+              label="EN"
+              title="Switch to English"
+              onClick={switchLanguage}
+            />
+          </span>
+          <span className="hidden lg:inline">
+            <LanguageSwitch
+              label="双语"
+              title="中英对照"
+              onClick={switchLanguage}
+            />
+          </span>
+        </>
+      ) : (
+        <LanguageSwitch label="中" title="切换到中文" onClick={switchLanguage} />
+      )}
     </div>
   ) : undefined;
+
+  if (isChinese) {
+    return (
+      <div className="max-w-3xl mx-auto">
+        <MarkdownContent
+          html={active.html}
+          audioSrc={active.audioSrc}
+          artworks={active.artworks}
+          link={link}
+          author={author}
+          filename={active.filename}
+          titleExtra={switchButton}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="bilingual-layout">
@@ -301,7 +340,7 @@ export function BilingualMarkdownContent({
           link={link}
           author={author}
           filename={active.filename}
-          titleExtra={titleExtra}
+          titleExtra={switchButton}
         />
       </div>
 
@@ -312,6 +351,7 @@ export function BilingualMarkdownContent({
           artworks={artworks}
           hideContent
         />
+        {switchButton}
         <div className="bilingual-rows">
           {rows.map((row, index) => (
             <div className="bilingual-row" key={index}>

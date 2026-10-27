@@ -139,7 +139,11 @@ function MultiLayout({
 }) {
   const isBilingual = series.isBilingual;
 
-  let defaultFile = series.files[0]?.filename;
+  // Bilingual articles default to the Chinese translation.
+  let defaultFile = isBilingual
+    ? (series.files.find((f) => f.filename.toLowerCase() === "zh.md")
+        ?.filename ?? series.files[0]?.filename)
+    : series.files[0]?.filename;
   if (initialPath) {
     const found = series.files.find(
       (f) => f.filename.replace(/\.md$/, "") === initialPath,
@@ -149,8 +153,8 @@ function MultiLayout({
 
   const [activeFile, setActiveFile] = useState(defaultFile);
   const [preferredLang, setPreferredLang] = useState<"en" | "zh">(() => {
-    if (activeFile === "zh.md") return "zh";
-    return "en";
+    if (activeFile === "en.md") return "en";
+    return isBilingual ? "zh" : "en";
   });
   const scrollPositions = useRef<Record<string, number>>({});
 
@@ -214,27 +218,6 @@ function MultiLayout({
     return n !== "en.md" && n !== "zh.md";
   }).length;
   const isBilingualOnly = isBilingual && otherFilesCount === 0;
-  const isLanguageOnlyRoute = ["en", "zh"].includes(
-    initialPath?.toLowerCase() ?? "",
-  );
-
-  useEffect(() => {
-    if (!isBilingualOnly || isLanguageOnlyRoute) return;
-
-    const mediaQuery = window.matchMedia("(max-width: 1023px)");
-    const redirectIfSmall = () => {
-      const currentPath = window.location.pathname.replace(/\/+$/, "");
-      const rootPath = `/${series.slug}`;
-      if (mediaQuery.matches && currentPath === rootPath) {
-        window.location.replace(`${rootPath}/zh`);
-      }
-    };
-
-    redirectIfSmall();
-    mediaQuery.addEventListener("change", redirectIfSmall);
-    return () => mediaQuery.removeEventListener("change", redirectIfSmall);
-  }, [isBilingualOnly, isLanguageOnlyRoute, series.slug]);
-
   const activeFileContent = series.files.find((f) => f.filename === activeFile);
   const originalFile = series.files.find(
     (f) => f.filename.toLowerCase() === "en.md",
@@ -249,21 +232,6 @@ function MultiLayout({
     originalFile &&
     translationFile
   ) {
-    if (isLanguageOnlyRoute) {
-      return (
-        <div className="pt-5">
-          <MarkdownContent
-            html={activeFileContent.html}
-            audioSrc={activeFileContent.audioSrc}
-            artworks={activeFileContent.artworks}
-            link={series.link}
-            author={series.author}
-            filename={activeFileContent.filename}
-          />
-        </div>
-      );
-    }
-
     return (
       <div className="pt-5">
         <BilingualMarkdownContent
@@ -340,8 +308,8 @@ function SubdirsLayout({
   const [activeSubdir, setActiveSubdir] = useState(defaultSubdir);
   const [activeFile, setActiveFile] = useState<string | undefined>(defaultFile);
   const [preferredLang, setPreferredLang] = useState<"en" | "zh">(() => {
-    if (defaultFile === "zh.md" || initialPath === "zh" || initialPath?.endsWith("/zh")) return "zh";
-    return "en";
+    if (defaultFile === "en.md" || initialPath === "en" || initialPath?.endsWith("/en")) return "en";
+    return "zh";
   });
 
   const [loadedSubdirs, setLoadedSubdirs] = useState<

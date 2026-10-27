@@ -48,9 +48,6 @@ const series = compactSeriesForPath(fullSeries, initialPath);
 const isSubdirs = series.type === "subdirs";
 const isZh = initialPath === 'zh' || initialPath?.endsWith('/zh');
 const isEnglishRoute = initialPath?.toLowerCase() === 'en';
-const isLanguageOnlyRoute = ["en", "zh"].includes(
-  initialPath?.toLowerCase() ?? "",
-);
 // Chinese-only articles have no real English title, so series.title falls
 // back to the slug/path. Use the Chinese title in that case.
 const hasEnTitle = series.title && series.title !== slug;
@@ -69,7 +66,7 @@ const isBilingualArticle = series.type === 'multi' &&
   ) : (
     <div class:list={[
       'mx-auto pb-4 px-4',
-      isBilingualArticle && !isLanguageOnlyRoute ? 'max-w-6xl' : 'max-w-3xl',
+      isBilingualArticle ? 'max-w-6xl' : 'max-w-3xl',
     ]}>
       <SeriesContent client:load series={series} initialPath={initialPath} />
     </div>
