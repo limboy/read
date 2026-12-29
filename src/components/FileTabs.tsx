@@ -33,6 +33,7 @@ export function FileTabs({
   const [internalActive, setInternalActive] = useState(
     files[0]?.filename ?? "",
   );
+  const [parallel, setParallel] = useState(true);
 
   const hasEn = files.some((f) => f.filename.toLowerCase() === "en.md");
   const hasZh = files.some((f) => f.filename.toLowerCase() === "zh.md");
@@ -91,8 +92,13 @@ export function FileTabs({
             <BilingualMarkdownContent
               original={originalFile}
               translation={translationFile}
-              activeFilename={active}
-              onLanguageChange={handleValueChange}
+              language={active === translationFile.filename ? "zh" : "en"}
+              parallel={parallel}
+              onViewChange={(view) => {
+                setParallel(view === "parallel");
+                if (view === "en") handleValueChange(originalFile.filename);
+                if (view === "zh") handleValueChange(translationFile.filename);
+              }}
               link={link}
               author={author}
             />

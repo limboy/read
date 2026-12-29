@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "import:dailystoic": "node scripts/import-dailystoic.mjs",
     "build": "astro build && node scripts/copy-assets.mjs",
-    "test": "node --experimental-strip-types --test src/lib/remark-github-alerts.test.ts",
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts",
     "preview": "astro preview",
     "astro": "astro",
     "import:vincent-images": "node scripts/import-vincent-images.mjs",

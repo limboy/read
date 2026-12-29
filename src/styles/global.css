@@ -252,8 +252,10 @@
         &:lang(zh) {
             font-weight: 600;
             letter-spacing: 0;
-            /* Wrap after punctuation, never in the middle of a word, unless a
-               single phrase is wider than the line. */
+            text-wrap: balance;
+            /* Wrap after punctuation or at the <wbr>s that rehypeHeadingBreaks
+               puts between words, never inside a word unless a single phrase is
+               wider than the line. */
             word-break: keep-all;
             overflow-wrap: anywhere;
         }

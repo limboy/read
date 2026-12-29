@@ -7,7 +7,10 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { MarkdownContent } from "./MarkdownContent";
-import { BilingualMarkdownContent } from "./BilingualMarkdownContent";
+import {
+  BilingualMarkdownContent,
+  type BilingualView,
+} from "./BilingualMarkdownContent";
 import { FileTabs } from "./FileTabs";
 import {
   SubdirSidebar,
@@ -140,18 +143,18 @@ function MultiLayout({
   const isBilingual = series.isBilingual;
 
   // Bilingual articles default to the Chinese translation.
-  let defaultFile = isBilingual
+  const defaultFile = isBilingual
     ? (series.files.find((f) => f.filename.toLowerCase() === "zh.md")
         ?.filename ?? series.files[0]?.filename)
     : series.files[0]?.filename;
-  if (initialPath) {
-    const found = series.files.find(
-      (f) => f.filename.replace(/\.md$/, "") === initialPath,
-    );
-    if (found) defaultFile = found.filename;
-  }
+  const findFile = (path?: string) =>
+    series.files.find((f) => f.filename.replace(/\.md$/, "") === path)
+      ?.filename;
+  const initialFile = findFile(initialPath);
 
-  const [activeFile, setActiveFile] = useState(defaultFile);
+  const [activeFile, setActiveFile] = useState(initialFile ?? defaultFile);
+  // The bare article URL is the side-by-side view; /en and /zh are one language.
+  const [parallel, setParallel] = useState(!initialFile);
   const [preferredLang, setPreferredLang] = useState<"en" | "zh">(() => {
     if (activeFile === "en.md") return "en";
     return isBilingual ? "zh" : "en";
@@ -169,7 +172,20 @@ function MultiLayout({
     }
   }, [preferredLang, series.title, series.title_zh]);
 
-  const handleTabChange = (filename: string, shouldScroll = true) => {
+  const handleViewChange = (view: BilingualView) => {
+    const lang = view === "parallel" ? "zh" : view;
+    if (activeFile) scrollPositions.current[activeFile] = window.scrollY;
+    setParallel(view === "parallel");
+    setActiveFile(`${lang}.md`);
+    setPreferredLang(lang);
+    window.history.pushState(
+      null,
+      "",
+      view === "parallel" ? `/${series.slug}` : `/${series.slug}/${view}`,
+    );
+  };
+
+  const handleTabChange = (filename: string) => {
     if (filename === activeFile) return;
 
     // Save current scroll position for the current tab
@@ -183,10 +199,8 @@ function MultiLayout({
     const newPath = `/${series.slug}/${filename.replace(/\.md$/, "")}`;
     window.history.pushState({ file: filename }, "", newPath);
 
-    if (shouldScroll) {
-      const saved = scrollPositions.current[filename];
-      requestAnimationFrame(() => window.scrollTo(0, saved ?? 0));
-    }
+    const saved = scrollPositions.current[filename];
+    requestAnimationFrame(() => window.scrollTo(0, saved ?? 0));
   };
 
   const handleLangChange = (lang: "en" | "zh") => {
@@ -196,18 +210,23 @@ function MultiLayout({
   };
 
   useEffect(() => {
-    const onPopState = (e: PopStateEvent) => {
-      if (e.state?.file) {
-        // Save current scroll before switching
-        if (activeFile) {
-          scrollPositions.current[activeFile] = window.scrollY;
-        }
-        setActiveFile(e.state.file);
-        if (e.state.file === "en.md") setPreferredLang("en");
-        else if (e.state.file === "zh.md") setPreferredLang("zh");
-        const saved = scrollPositions.current[e.state.file];
-        requestAnimationFrame(() => window.scrollTo(0, saved ?? 0));
+    const onPopState = () => {
+      const path = window.location.pathname.split("/").filter(Boolean)[1];
+      const pathFile = path && findFile(decodeURIComponent(path));
+      const file = pathFile || defaultFile;
+      setParallel(!pathFile);
+      // Following a footnote also lands here, without changing the file.
+      if (!file || file === activeFile) return;
+
+      // Save current scroll before switching
+      if (activeFile) {
+        scrollPositions.current[activeFile] = window.scrollY;
       }
+      setActiveFile(file);
+      if (file === "en.md") setPreferredLang("en");
+      else if (file === "zh.md") setPreferredLang("zh");
+      const saved = scrollPositions.current[file];
+      requestAnimationFrame(() => window.scrollTo(0, saved ?? 0));
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -237,8 +256,9 @@ function MultiLayout({
         <BilingualMarkdownContent
           original={originalFile}
           translation={translationFile}
-          activeFilename={activeFileContent.filename}
-          onLanguageChange={(filename) => handleTabChange(filename, false)}
+          language={activeFileContent === translationFile ? "zh" : "en"}
+          parallel={parallel}
+          onViewChange={handleViewChange}
           link={series.link}
           author={series.author}
         />

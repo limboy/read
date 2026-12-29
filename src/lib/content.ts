@@ -4,6 +4,7 @@ import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkCjkFriendly from "remark-cjk-friendly";
+import { rehypeHeadingBreaks } from "./rehype-heading-breaks";
 import { remarkGithubAlerts } from "./remark-github-alerts";
 import { visit } from "unist-util-visit";
 import { getDomain } from "./domain";
@@ -147,7 +148,7 @@ async function getMarkdownProcessor() {
         theme: "github-light",
       },
       remarkPlugins: [[remarkMath, { singleDollarTextMath: false }], remarkCjkFriendly, remarkGithubAlerts],
-      rehypePlugins: [rehypeKatex, rehypeLazyLoadImages],
+      rehypePlugins: [rehypeKatex, rehypeLazyLoadImages, rehypeHeadingBreaks],
     });
   }
   return _processor;

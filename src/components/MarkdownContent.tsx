@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ArtworkImage } from "@/lib/content";
 import { getDomain } from "@/lib/domain";
 import { contentLang, langTag } from "@/lib/lang";
@@ -9,7 +9,6 @@ export function MarkdownContent({
   audioSrc,
   artworks,
   link,
-  titleExtra,
   showToc = false,
   author,
   filename,
@@ -19,7 +18,6 @@ export function MarkdownContent({
   audioSrc?: string;
   artworks?: ArtworkImage[];
   link?: string;
-  titleExtra?: ReactNode;
   showToc?: boolean;
   author?: string;
   filename?: string;
@@ -186,11 +184,6 @@ export function MarkdownContent({
   return (
     <div className="">
       {showToc && <TableOfContents headings={headings} />}
-      {titleExtra && (
-        <div className="not-prose">
-          {titleExtra}
-        </div>
-      )}
       {audioSrc && (
         <audio
           controls
