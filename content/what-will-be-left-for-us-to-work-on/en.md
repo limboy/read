@@ -1,4 +1,4 @@
-# what-will-be-left-for-us-to-work
+# What will be left for us to work on?
 
 I had the honor of giving a [keynote](https://icml.cc/virtual/2026/invited-talk/67274) at the International Conference on Machine Learning in Seoul last week titled “What will be left for us to work on?” I addressed the widespread anxiety about how we should adapt as AI capabilities increase. I was thrilled by the talk’s reception, so I have made my slides available **[here](https://www.cs.princeton.edu/~arvindn/talks/icml-2026-annotated-slides/)**, annotated with a lightly edited transcript. You can also view them below right here on this page, but the **[online version](https://www.cs.princeton.edu/~arvindn/talks/icml-2026-annotated-slides/)** has animations, clickable links, and a much nicer experience overall.
 
