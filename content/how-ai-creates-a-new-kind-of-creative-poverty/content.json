@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-29",
+  "i18n": {
+    "en": {
+      "title": "How AI Creates A New Kind Of Creative Poverty",
+      "summary": "Why AI slop feels like betrayal—and how LLM training mirrors the Simplified Chinese Internet in producing a new kind of creative poverty."
+    },
+    "zh": {
+      "title": "AI 如何制造一种新型的创造力贫困",
+      "summary": "人类在演化中学会渴望透过文字触碰另一颗真实的心灵，这也是为什么AI生成的空洞文本令人感到背叛与厌恶。作者从自身用AI润色英文写作的矛盾出发，将大模型训练类比简中互联网的奖惩机制，剖析两者如何驯化表达、制造同质化，最终催生出一种新的创作匮乏。"
+    }
+  },
+  "link": "https://www.noemamag.com/a-new-kind-of-creative-poverty/"
+}
