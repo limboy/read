@@ -14,3 +14,8 @@ export function contentLang(filename: string | undefined, html: string): Lang {
   const han = text.match(/[\u4e00-\u9fff]/g)?.length ?? 0;
   return han > text.length * 0.2 ? "zh" : "en";
 }
+
+/** `lang` attribute for a title. Chinese ones may be mostly English names. */
+export function titleLang(title: string): string {
+  return langTag(/\p{Script=Han}/u.test(title) ? "zh" : "en");
+}

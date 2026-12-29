@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { getAllSeriesMeta } from "@/lib/content";
+import { titleLang } from "@/lib/lang";
 
 const allSeriesMeta = getAllSeriesMeta();
 
@@ -33,6 +34,7 @@ const seriesMeta = allSeriesMeta;
                             </span>
                             <a
                                 href={`/${series.slug}`}
+                                lang={titleLang(series.title_zh || series.title)}
                                 class="text-foreground/80 hover:text-foreground transition-colors hover:underline underline-offset-2 line-clamp-1"
                             >
                                 {series.title_zh || series.title}
