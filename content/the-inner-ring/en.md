@@ -1,4 +1,4 @@
-# the-inner-ring
+# The Inner Ring
 
 ![ ](https://lewissociety.org/wp-content/uploads/2017/06/Narnia-Slider.jpg)
 
