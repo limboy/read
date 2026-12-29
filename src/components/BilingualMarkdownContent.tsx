@@ -41,7 +41,7 @@ function ViewSwitch({
           aria-pressed={view === active}
           onClick={() => view !== active && onChange(view)}
           className={cn(
-            "h-9 rounded-full px-4 text-sm transition-colors lg:h-7 lg:px-3.5 lg:text-xs",
+            "relative h-7 rounded-full px-3.5 text-xs transition-colors after:absolute after:-inset-y-2 after:inset-x-0",
             view === active
               ? "bg-foreground font-medium text-background"
               : "text-muted-foreground hover:text-foreground",
