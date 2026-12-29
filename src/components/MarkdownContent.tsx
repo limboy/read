@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ArtworkImage } from "@/lib/content";
+import { getDomain } from "@/lib/domain";
+import { contentLang, langTag } from "@/lib/lang";
 import { TableOfContents, type Heading } from "./TableOfContents";
 
 export function MarkdownContent({
@@ -230,7 +232,12 @@ export function MarkdownContent({
         </section>
       )}
       {!hideContent && (
-        <div ref={contentRef} className="prose" dangerouslySetInnerHTML={{ __html: processedHtml }} />
+        <div
+          ref={contentRef}
+          className="prose"
+          lang={langTag(contentLang(filename, html))}
+          dangerouslySetInnerHTML={{ __html: processedHtml }}
+        />
       )}
     </div>
   );
@@ -250,22 +257,36 @@ export function prepareMarkdownHtml(
     idPrefix?: string;
   } = {},
 ) {
-  let processedHtml = link
-    ? html.replace(
-        /(<h1[^>]*>)([\s\S]*?)(<\/h1>)/,
-        `$1<a href="${link}" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline">$2</a>$3`,
-      )
-    : html;
+  const isZh = contentLang(filename, html) === "zh";
+  let processedHtml = html;
 
+  if (isZh) {
+    processedHtml = processedHtml.replace(
+      /(<h2[^>]*id="footnote-label"[^>]*>)Footnotes(<\/h2>)/,
+      "$1注释$2",
+    );
+  }
+
+  // Keep the return arrow on the same line as the end of its note.
+  processedHtml = processedHtml.replace(
+    / (<a [^>]*data-footnote-backref)/g,
+    "&nbsp;$1",
+  );
+
+  const byline: string[] = [];
   if (author) {
-    const isZh = filename ? filename.toLowerCase() === "zh.md" : false;
-    const authorLabel = isZh ? `作者：${author}` : `By ${author}`;
-    const authorHtml = `<div class="text-sm text-muted-foreground mt-2 mb-6 font-normal">${authorLabel}</div>`;
-    if (processedHtml.includes("</h1>")) {
-      processedHtml = processedHtml.replace(/(<\/h1>)/, `$1${authorHtml}`);
-    } else {
-      processedHtml = authorHtml + processedHtml;
-    }
+    byline.push(`<span>${isZh ? "作者：" : "By "}${escapeHtml(author)}</span>`);
+  }
+  const domain = getDomain(link);
+  if (link && domain) {
+    const source = `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(domain)}</a>`;
+    byline.push(`<span>${isZh ? "原文：" : "Originally on "}${source}</span>`);
+  }
+  if (byline.length > 0) {
+    const bylineHtml = `<div class="byline">${byline.join("")}</div>`;
+    processedHtml = processedHtml.includes("</h1>")
+      ? processedHtml.replace("</h1>", () => `</h1>${bylineHtml}`)
+      : bylineHtml + processedHtml;
   }
 
   if (idPrefix) {
@@ -275,4 +296,12 @@ export function prepareMarkdownHtml(
   }
 
   return processedHtml;
+}
+
+function escapeHtml(text: string) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

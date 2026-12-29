@@ -41,7 +41,7 @@ const lang = ((isBilingualArticle || !hasEnTitle) && series.title_zh) ? 'zh' : '
   ) : (
     <div class:list={[
       'mx-auto pb-4 px-4',
-      isBilingualArticle ? 'max-w-6xl' : 'max-w-3xl',
+      isBilingualArticle ? 'max-w-6xl' : 'max-w-[47rem]',
     ]}>
       <SeriesContent client:load series={series} />
     </div>

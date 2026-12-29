@@ -6,6 +6,7 @@ import rehypeKatex from "rehype-katex";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import { remarkGithubAlerts } from "./remark-github-alerts";
 import { visit } from "unist-util-visit";
+import { getDomain } from "./domain";
 
 const CONTENT_DIR = path.resolve(process.cwd(), "content");
 const PUBLIC_AUDIO_DIR = path.resolve(process.cwd(), "public/audio");
@@ -544,15 +545,6 @@ export interface SeriesMeta {
   date?: string;
   author?: string;
   domain?: string;
-}
-
-export function getDomain(url?: string): string | undefined {
-  if (!url) return undefined;
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return undefined;
-  }
 }
 
 export function getAllSeriesMeta(): SeriesMeta[] {

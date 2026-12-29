@@ -316,7 +316,7 @@ export function BilingualMarkdownContent({
 
   if (isChinese) {
     return (
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-[45rem] mx-auto">
         <MarkdownContent
           html={active.html}
           audioSrc={active.audioSrc}
@@ -357,10 +357,12 @@ export function BilingualMarkdownContent({
             <div className="bilingual-row" key={index}>
               <div
                 className="prose bilingual-cell"
+                lang="en"
                 dangerouslySetInnerHTML={{ __html: row.original?.html ?? "" }}
               />
               <div
                 className="prose bilingual-cell"
+                lang="zh-Hans"
                 dangerouslySetInnerHTML={{
                   __html: row.translation?.html ?? "",
                 }}
