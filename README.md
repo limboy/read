@@ -40,35 +40,29 @@ All commands are run from the root of the project, from a terminal:
 
 ## Import and translate articles
 
-The importer accepts either a web URL or a local Markdown file. It translates the
-article from English to Simplified Chinese and writes `en.md`, `zh.md`, and
-`content.json` under `content/<article-slug>/`.
+Open this project in Raku and ask the agent to import a URL or a local Markdown
+file, for example `import https://example.com/article`. The agent follows
+[AGENTS.md](AGENTS.md): the scripts fetch, split, and assemble the article, and
+Raku's `text-processor` subagent does the translation and summaries. No AI API key
+is needed, but the translation step only works inside Raku.
 
-```sh
-# Import from the web
-npm run import:url https://example.com/article
+The result is `en.md`, `zh.md`, and `content.json` under `content/<article-slug>/`.
 
-# Import a local Markdown file
-npm run import:markdown ./path/to/article.md
-```
+| Command                                     | Action                                            |
+| :------------------------------------------ | :------------------------------------------------ |
+| `npm run import:url -- <url>`               | Fetch an article and write its AI task files      |
+| `npm run import:markdown -- <file.md>`      | Same, from a local Markdown file                  |
+| `npm run import:finish -- <slug>`           | Check the outputs and write `content/<slug>/`     |
+| `npm run generate:summaries`                | Write AI task files for missing summaries         |
+| `npm run generate:summaries -- --apply`     | Save those summaries into `content.json`          |
 
 For local files, the title is read from frontmatter or the first Markdown heading,
 falling back to the filename. A `source`, `url`, or `link` frontmatter field is
 carried into `content.json` when present.
 
-LLM requests stream their responses, time out after 60 seconds without any data,
-and retry transient network or gateway errors twice by default. Override these
-limits with `LLM_REQUEST_TIMEOUT_MS` and `LLM_MAX_RETRIES` in `.env`. Markdown is
-split recursively only when the model reports a context-size/output-limit error
-or returns an empty response.
-
-Translation input chunks and model output limits are separate settings. They both
-default to 30,000, measured in characters and tokens respectively:
-
-```dotenv
-TRANSLATION_CHUNK_SIZE="30000"
-LLM_MAX_OUTPUT_TOKENS="30000"
-```
+Two optional settings can go in `.env`: `FIRECRAWL_API_KEY`, used only when
+defuddle.md cannot fetch a page, and `TRANSLATION_CHUNK_SIZE`, the number of
+characters per translation task (default 15,000).
 
 ## 👀 Want to learn more?
 

@@ -28,3 +28,6 @@ reference
 # generated audio files copied from content/
 public/audio/
 .vercel/
+
+# AI task files handed to the text-processor subagent
+.ai-tasks/

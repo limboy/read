@@ -1,55 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import dotenv from 'dotenv';
+import { TASKS_DIR, printTasks, readOutput, resetDir, writeTask } from './ai-tasks.mjs';
 
-dotenv.config();
-
-const VERCEL_API_KEY = process.env.VERCEL_API_KEY;
-const MODEL = process.env.MODEL;
-
-if (!VERCEL_API_KEY || !MODEL) {
-  console.error('VERCEL_API_KEY and MODEL must be set in .env');
-  process.exit(1);
-}
-
+// Without flags: writes one AI task per missing summary. With --apply: merges the outputs.
+const APPLY = process.argv.includes('--apply');
+const SUMMARY_TASKS_DIR = path.join(TASKS_DIR, 'summaries');
 const CONTENT_DIR = path.resolve(process.cwd(), 'content');
 
-async function generateSummary(text, lang) {
-  const prompt = lang === 'zh' 
-    ? `请为以下文章写一个大约 100-150 字的摘要。摘要应简洁且引人入胜，适合作为 Open Graph 描述。使用中文。请直接输出摘要内容，不要包含任何前言或推导过程。\n\n文章内容：\n${text.slice(0, 5000)}`
-    : `Summarize the following article in about 150 characters. The summary should be concise and engaging, suitable for an Open Graph description. Use English. Output the summary directly, no preamble or reasoning.\n\nArticle content:\n${text.slice(0, 5000)}`;
+const INSTRUCTIONS = {
+  zh: '请为源文件中的文章写一个大约 100-150 字的摘要。摘要应简洁且引人入胜，适合作为 Open Graph 描述。使用中文。输出文件中只写摘要内容，不要包含任何前言或推导过程。',
+  en: 'Summarize the article in the source file in about 150 characters. The summary should be concise and engaging, suitable for an Open Graph description. Use English. Write only the summary, no preamble or reasoning.'
+};
 
-  try {
-    const response = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${VERCEL_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: 'user', content: prompt }
-        ],
-        max_tokens: 3000,
-        temperature: 0.7
-      })
-    });
+function processArticles() {
+  const taskPaths = [];
+  if (!APPLY) resetDir(SUMMARY_TASKS_DIR);
 
-    if (!response.ok) {
-      const error = await response.text();
-      throw new Error(`Vercel AI API error: ${response.status} ${error}`);
-    }
-
-    const data = await response.json();
-    return data.choices[0].message.content.trim().replace(/^"|"$/g, '');
-  } catch (error) {
-    console.error(`Error generating summary for [${lang}]:`, error);
-    return null;
-  }
-}
-
-async function processArticles() {
   const dirs = fs.readdirSync(CONTENT_DIR, { withFileTypes: true })
     .filter(dirent => dirent.isDirectory())
     .map(dirent => dirent.name);
@@ -102,13 +68,26 @@ async function processArticles() {
       }
 
       if (fs.existsSync(mdPath)) {
-        console.log(`Generating summary for ${dir} [${lang}]...`);
-        const mdContent = fs.readFileSync(mdPath, 'utf-8');
-        const summary = await generateSummary(mdContent, lang);
-        
+        const name = `${dir}.${lang}`;
+        const outputPath = path.join(SUMMARY_TASKS_DIR, `${name}.output.txt`);
+
+        if (!APPLY) {
+          const source = fs.readFileSync(mdPath, 'utf-8').slice(0, 5000);
+          taskPaths.push(writeTask(SUMMARY_TASKS_DIR, name, {
+            instructions: INSTRUCTIONS[lang] ?? INSTRUCTIONS.en,
+            source,
+            outputPath
+          }));
+          continue;
+        }
+
+        const summary = readOutput(outputPath).replace(/^"|"$/g, '');
         if (summary) {
           content.i18n[lang].summary = summary;
           updated = true;
+        } else {
+          console.warn(`No summary output for ${dir} [${lang}]`);
+          process.exitCode = 1;
         }
       } else {
           console.warn(`Markdown file not found for ${dir} [${lang}]`);
@@ -120,6 +99,10 @@ async function processArticles() {
       console.log(`Updated content.json for ${dir}`);
     }
   }
+
+  if (APPLY) return;
+  if (taskPaths.length === 0) console.log('No summaries are missing.');
+  else printTasks(taskPaths, 'npm run generate:summaries -- --apply');
 }
 
-processArticles().catch(console.error);
+processArticles();

@@ -1,18 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import dotenv from 'dotenv';
+import { TASKS_DIR, printTasks, readOutput, resetDir, writeTask } from './ai-tasks.mjs';
 
-dotenv.config();
+// .env is optional: it only holds the key for the Firecrawl fetch fallback.
+if (fs.existsSync('.env')) process.loadEnvFile('.env');
 
-const VERCEL_API_KEY = process.env.VERCEL_API_KEY;
 const FIRECRAWL_API_KEY = process.env.FIRECRAWL_API_KEY;
-const MODEL = process.env.MODEL;
-const TRANSLATION_CHUNK_SIZE = readIntegerSetting('TRANSLATION_CHUNK_SIZE', 30_000, 1);
-const LLM_MAX_OUTPUT_TOKENS = readIntegerSetting('LLM_MAX_OUTPUT_TOKENS', 30_000, 1);
-const LLM_REQUEST_TIMEOUT_MS = readIntegerSetting('LLM_REQUEST_TIMEOUT_MS', 60_000, 1);
-const LLM_MAX_RETRIES = readIntegerSetting('LLM_MAX_RETRIES', 2, 0);
-const LLM_RETRY_BASE_DELAY_MS = readIntegerSetting('LLM_RETRY_BASE_DELAY_MS', 1_000, 0);
-const LLM_MAX_RETRY_DELAY_MS = 30_000;
+const TRANSLATION_CHUNK_SIZE = readIntegerSetting('TRANSLATION_CHUNK_SIZE', 15_000, 1);
 
 function readIntegerSetting(name, fallback, minimum) {
   const rawValue = process.env[name];
@@ -25,13 +19,8 @@ function readIntegerSetting(name, fallback, minimum) {
   return value;
 }
 
-function validateConfig() {
-  if (!VERCEL_API_KEY || !MODEL) {
-    throw new Error('VERCEL_API_KEY and MODEL must be set in your .env file.');
-  }
-}
-
 const CONTENT_DIR = path.resolve(process.cwd(), 'content');
+const IMPORT_TASKS_DIR = path.join(TASKS_DIR, 'import');
 
 // Helper to normalize and slugify a string for directories
 function slugify(text) {
@@ -120,263 +109,23 @@ function convertFootnotes(markdown) {
   return processed;
 }
 
-class LlmRequestError extends Error {
-  constructor(message, { cause, retryable = false, splittable = false, splitReason, retryAfterMs } = {}) {
-    super(message, cause ? { cause } : undefined);
-    this.name = 'LlmRequestError';
-    this.retryable = retryable;
-    this.splittable = splittable;
-    this.splitReason = splitReason;
-    this.retryAfterMs = retryAfterMs;
-  }
-}
-
-function describeError(error) {
-  const parts = [];
-  let current = error;
-
-  for (let depth = 0; current && depth < 4; depth++) {
-    const message = current.message || String(current);
-    const code = current.code && !message.includes(current.code) ? ` [${current.code}]` : '';
-    const detail = `${message}${code}`;
-    if (!parts.includes(detail)) parts.push(detail);
-    current = current.cause;
-  }
-
-  return parts.join(' <- ');
-}
-
-function isRetryableStatus(status) {
-  return status === 408 || status === 409 || status === 425 || status === 429 || status >= 500;
-}
-
-function isContextLimitError(status, responseText) {
-  if (status === 413) return true;
-  if (status !== 400) return false;
-  return /(context(?:_| )length|context window|too many tokens|token limit|maximum context|max(?:imum)? input)/i.test(responseText);
-}
-
-function getRetryAfterMs(response) {
-  const value = response.headers?.get?.('retry-after');
-  if (!value) return undefined;
-
-  const seconds = Number(value);
-  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1_000);
-
-  const date = Date.parse(value);
-  return Number.isNaN(date) ? undefined : Math.max(0, date - Date.now());
-}
-
-function wait(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-async function readStreamingCompletion(response, onActivity) {
-  if (!response.body) {
-    throw new LlmRequestError('Vercel AI API returned an empty streaming response.', { retryable: true });
-  }
-
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let content = '';
-  let finishReason;
-  let sawDoneEvent = false;
-
-  const processLine = (line) => {
-    const trimmedLine = line.trim();
-    if (!trimmedLine.startsWith('data:')) return;
-
-    const payload = trimmedLine.slice(5).trim();
-    if (!payload) return;
-    if (payload === '[DONE]') {
-      sawDoneEvent = true;
-      return;
-    }
-
-    let event;
-    try {
-      event = JSON.parse(payload);
-    } catch (error) {
-      throw new LlmRequestError(
-        `Vercel AI API returned an invalid streaming event: ${describeError(error)}`,
-        { cause: error, retryable: true }
-      );
-    }
-
-    if (event?.error) {
-      const message = event.error.message || JSON.stringify(event.error);
-      throw new LlmRequestError(`Vercel AI streaming error: ${message}`);
-    }
-
-    const choice = event?.choices?.[0];
-    const delta = choice?.delta?.content;
-    if (typeof delta === 'string') content += delta;
-    if (choice?.finish_reason) finishReason = choice.finish_reason;
-  };
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    onActivity();
-    buffer += decoder.decode(value, { stream: true });
-
-    const lines = buffer.split(/\r?\n/);
-    buffer = lines.pop() || '';
-    for (const line of lines) processLine(line);
-  }
-
-  buffer += decoder.decode();
-  if (buffer.trim()) processLine(buffer);
-
-  if (!sawDoneEvent && !finishReason) {
-    throw new LlmRequestError(
-      'Vercel AI streaming response ended before a completion event was received.',
-      { retryable: true }
-    );
-  }
-
-  return { content, finishReason };
-}
-
-// Calls the OpenAI-compatible Vercel AI Gateway endpoint with bounded retries.
-async function callLlm(prompt) {
-  const bodyData = {
-    model: MODEL,
-    messages: [
-      { role: 'user', content: prompt }
-    ],
-    max_tokens: LLM_MAX_OUTPUT_TOKENS,
-    temperature: 0.3,
-    stream: true
-  };
-
-  for (let attempt = 0; attempt <= LLM_MAX_RETRIES; attempt++) {
-    const controller = new AbortController();
-    let timedOut = false;
-    let timeoutId;
-    const resetInactivityTimeout = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        timedOut = true;
-        controller.abort();
-      }, LLM_REQUEST_TIMEOUT_MS);
-    };
-    resetInactivityTimeout();
-
-    let requestError;
-    try {
-      const response = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${VERCEL_API_KEY}`
-        },
-        body: JSON.stringify(bodyData),
-        signal: controller.signal
-      });
-      resetInactivityTimeout();
-
-      if (!response.ok) {
-        const responseText = await response.text();
-        const abbreviatedText = responseText.trim().slice(0, 1_000);
-        const contextLimitExceeded = isContextLimitError(response.status, responseText);
-        requestError = new LlmRequestError(
-          `Vercel AI API error: ${response.status}${abbreviatedText ? ` ${abbreviatedText}` : ''}`,
-          {
-            retryable: isRetryableStatus(response.status),
-            splittable: contextLimitExceeded,
-            splitReason: contextLimitExceeded
-              ? 'the API reported that the input exceeds the model context window'
-              : undefined,
-            retryAfterMs: getRetryAfterMs(response)
-          }
-        );
-      } else {
-        const contentType = response.headers?.get?.('content-type') || '';
-        let content;
-        let finishReason;
-
-        if (contentType.includes('text/event-stream')) {
-          ({ content, finishReason } = await readStreamingCompletion(response, resetInactivityTimeout));
-        } else {
-          let data;
-          try {
-            data = await response.json();
-          } catch (error) {
-            throw new LlmRequestError(
-              `Vercel AI API returned invalid JSON: ${describeError(error)}`,
-              { cause: error, retryable: true }
-            );
-          }
-          const choice = data?.choices?.[0];
-          content = choice?.message?.content;
-          finishReason = choice?.finish_reason;
-        }
-
-        if (finishReason === 'length') {
-          throw new LlmRequestError(
-            `Vercel AI API stopped because the configured ${LLM_MAX_OUTPUT_TOKENS}-token output limit was reached.`,
-            {
-              splittable: true,
-              splitReason: `the translation reached the configured ${LLM_MAX_OUTPUT_TOKENS}-token output limit`
-            }
-          );
-        }
-        if (typeof content !== 'string') {
-          throw new LlmRequestError('Vercel AI API returned a response without message content.');
-        }
-        return content.trim();
-      }
-    } catch (error) {
-      requestError = error instanceof LlmRequestError
-        ? error
-        : new LlmRequestError(
-          timedOut
-            ? `Vercel AI request received no data for ${LLM_REQUEST_TIMEOUT_MS}ms: ${describeError(error)}`
-            : `Vercel AI network request failed: ${describeError(error)}`,
-          { cause: error, retryable: true }
-        );
-    } finally {
-      clearTimeout(timeoutId);
-    }
-
-    if (!requestError.retryable || attempt === LLM_MAX_RETRIES) {
-      throw requestError;
-    }
-
-    const retryNumber = attempt + 1;
-    const retryDelay = Math.min(
-      requestError.retryAfterMs ?? LLM_RETRY_BASE_DELAY_MS * (2 ** attempt),
-      LLM_MAX_RETRY_DELAY_MS
-    );
-    console.warn(
-      `[Retry ${retryNumber}/${LLM_MAX_RETRIES}] ${requestError.message} Retrying in ${retryDelay}ms...`
-    );
-    await wait(retryDelay);
-  }
-
-  throw new LlmRequestError('Vercel AI request failed unexpectedly.');
-}
-
-// Clean up markdown output by stripping potential triple backticks wrap
+// Strip a ```markdown fence wrapped around the whole output
 function cleanMarkdownOutput(markdown) {
-  let cleaned = markdown.trim();
-  if (cleaned.startsWith('```')) {
-    cleaned = cleaned.replace(/^```[a-zA-Z]*\n/, '').replace(/```$/, '').trim();
-  }
-  return cleaned;
+  const match = markdown.trim().match(/^```(?:markdown|md)\s*\n([\s\S]*)\n```$/i);
+  return (match ? match[1] : markdown).trim();
 }
 
 // Split a large markdown document into sections at paragraph boundaries, keeping each under maxChunkSize
-function splitMarkdownIntoChunks(markdown, maxChunkSize = 4000) {
+function splitMarkdownIntoChunks(markdown, maxChunkSize) {
   const lines = markdown.split('\n');
   const chunks = [];
   let currentChunk = [];
   let currentLength = 0;
+  let inCodeFence = false;
 
   for (const line of lines) {
-    if (currentLength + line.length > maxChunkSize && (line.trim() === '' || line.startsWith('#')) && currentChunk.length > 0) {
+    if (/^\s*(?:```|~~~)/.test(line)) inCodeFence = !inCodeFence;
+    if (!inCodeFence && currentLength + line.length > maxChunkSize && (line.trim() === '' || line.startsWith('#')) && currentChunk.length > 0) {
       chunks.push(currentChunk.join('\n'));
       currentChunk = [];
       currentLength = 0;
@@ -392,66 +141,23 @@ function splitMarkdownIntoChunks(markdown, maxChunkSize = 4000) {
   return chunks;
 }
 
-function splitSnippetInHalf(snippet) {
-  const lines = snippet.split('\n');
-  if (lines.length > 1) {
-    const halfIndex = Math.ceil(lines.length / 2);
-    return [
-      lines.slice(0, halfIndex).join('\n'),
-      lines.slice(halfIndex).join('\n')
-    ];
-  }
-
-  const halfIndex = Math.ceil(snippet.length / 2);
-  return [snippet.slice(0, halfIndex), snippet.slice(halfIndex)];
-}
-
-// Recursively split only when the model rejects the context size or returns empty output.
-async function translateSnippet(snippet, depth = 0) {
-  if (!snippet.trim()) return '';
-
-  const translationPrompt = `You are a professional translator. Translate the following Markdown article snippet from English to Chinese (Simplified).
+const TRANSLATION_INSTRUCTIONS = `You are a professional translator. Translate the Markdown article snippet in the source file from English to Chinese (Simplified).
 Please follow these guidelines:
 1. Maintain all Markdown syntax, including headers, list items, bold/italic text, code blocks, blockquotes, and links.
 2. Keep the translation natural, fluent, and idiomatic in Chinese.
 3. Do not translate code blocks, formulas, inline code, or link URLs unless they contain translatable text in labels.
-4. Output ONLY the translated Markdown. Do not include any preamble, comments, or extra formatting (do not wrap in triple backticks unless the translated snippet itself requires it).
+4. Translate everything. Do not summarize, shorten, or skip any part.
+5. Write ONLY the translated Markdown. Do not include any preamble, comments, or extra formatting (do not wrap in triple backticks unless the translated snippet itself requires it).`;
 
-Snippet to translate:
-${snippet}`;
+const SUMMARY_INSTRUCTIONS = `Based on the article in the source file, generate:
+1. A concise and engaging English summary (about 100-150 characters), suitable for an Open Graph description.
+2. A concise and engaging Chinese (Simplified) summary (about 100-150 characters), suitable for an Open Graph description.
 
-  let splitReason = 'the model returned empty or unusually short output';
-  try {
-    const translated = await callLlm(translationPrompt);
-    const cleaned = cleanMarkdownOutput(translated);
-    
-    if (cleaned && cleaned.length > 10) {
-      return cleaned;
-    }
-  } catch (error) {
-    console.warn(`Translation attempt failed at depth ${depth}:`, error.message);
-    if (!error.splittable) {
-      throw error;
-    }
-    splitReason = error.splitReason || 'the API requested a smaller snippet';
-  }
-
-  if (depth >= 4) {
-    throw new Error('Recursive translation failed: Snippet cannot be translated even after multiple splits.');
-  }
-
-  console.log(`[Warning] Splitting in half because ${splitReason} (depth ${depth + 1})...`);
-
-  const [firstHalf, secondHalf] = splitSnippetInHalf(snippet);
-  if (!firstHalf.trim() || !secondHalf.trim()) {
-    throw new Error('Recursive translation failed: Snippet cannot be split into two non-empty parts.');
-  }
-
-  const firstTranslated = await translateSnippet(firstHalf, depth + 1);
-  const secondTranslated = await translateSnippet(secondHalf, depth + 1);
-
-  return firstTranslated + '\n\n' + secondTranslated;
-}
+Write the result as valid JSON, and nothing else:
+{
+  "en_summary": "...",
+  "zh_summary": "..."
+}`;
 
 // Safely extract and parse JSON from LLM response text
 function extractJson(text) {
@@ -474,7 +180,7 @@ function extractJson(text) {
   }
 }
 
-async function importMarkdown(markdownResponse, { fallbackTitle, originalSource, sourceDescription }) {
+function prepareImport(markdownResponse, { fallbackTitle, originalSource, sourceDescription }) {
   // Parse frontmatter
   const { metadata, body } = parseFrontmatter(markdownResponse);
   const englishTitle = metadata.title || extractTitleFromMarkdown(body) || fallbackTitle || 'Untitled';
@@ -487,7 +193,6 @@ async function importMarkdown(markdownResponse, { fallbackTitle, originalSource,
     console.error('Error: Could not generate a valid slug from the title.');
     process.exit(1);
   }
-  const targetDir = path.join(CONTENT_DIR, slug);
   console.log(`-> Target directory: content/${slug}`);
 
   // Create clean english markdown starting with `# Title` (ensuring it uses H1)
@@ -503,95 +208,111 @@ async function importMarkdown(markdownResponse, { fallbackTitle, originalSource,
     cleanEnglishMd = `# ${englishTitle}\n\n${cleanEnglishMd}`;
   }
 
-  // Call LLM to get translation chunk-by-chunk with recursive fallback
-  console.log(`[2/5] Translating content to Chinese (Simplified) chunk-by-chunk...`);
+  const jobDir = path.join(IMPORT_TASKS_DIR, slug);
+  resetDir(jobDir);
+
   const chunks = splitMarkdownIntoChunks(cleanEnglishMd, TRANSLATION_CHUNK_SIZE);
-  console.log(
-    `-> Split article into ${chunks.length} chunks (up to ${TRANSLATION_CHUNK_SIZE} characters each; `
-    + `up to ${LLM_MAX_OUTPUT_TOKENS} output tokens per request).`
+  console.log(`[2/3] Writing ${chunks.length} translation task(s) and 1 summary task...`);
+
+  const taskPaths = [];
+  const translations = chunks.map((chunk, i) => {
+    const name = `translate-${String(i + 1).padStart(2, '0')}`;
+    const outputPath = path.join(jobDir, `${name}.output.md`);
+    taskPaths.push(writeTask(jobDir, name, { instructions: TRANSLATION_INSTRUCTIONS, source: chunk, outputPath }));
+    return { source: `${name}.source.md`, output: `${name}.output.md` };
+  });
+  taskPaths.push(writeTask(jobDir, 'summary', {
+    instructions: SUMMARY_INSTRUCTIONS,
+    source: cleanEnglishMd.slice(0, 8000),
+    outputPath: path.join(jobDir, 'summary.output.json')
+  }));
+
+  fs.writeFileSync(path.join(jobDir, 'en.md'), cleanEnglishMd, 'utf-8');
+  fs.writeFileSync(
+    path.join(jobDir, 'job.json'),
+    JSON.stringify({ title: englishTitle, link: sourceLink, translations }, null, 2) + '\n',
+    'utf-8'
   );
 
-  const translatedChunks = [];
-  try {
-    for (let i = 0; i < chunks.length; i++) {
-      console.log(`-> Translating chunk ${i + 1}/${chunks.length} (length: ${chunks[i].length})...`);
-      const translated = await translateSnippet(chunks[i]);
-      translatedChunks.push(translated);
-    }
-  } catch (error) {
-    console.error('Error translating content:', error.message);
-    process.exit(1);
-  }
-  const chineseMarkdown = translatedChunks.join('\n\n');
-
-  const cleanedChinese = cleanMarkdownOutput(parseFrontmatter(chineseMarkdown).body);
-  if (!cleanedChinese || cleanedChinese.length < 50) {
-    console.error('Error: Translated Chinese content is empty or too short.');
-    process.exit(1);
-  }
-  const chineseTitle = extractTitleFromMarkdown(cleanedChinese) || englishTitle;
-
-  // Call LLM to generate summaries and get Chinese title confirmation
-  console.log(`[3/5] Generating English and Chinese summaries...`);
-  const summaryPrompt = `Based on the following article content, generate:
-1. A concise and engaging English summary (about 100-150 characters), suitable for an Open Graph description.
-2. A concise and engaging Chinese (Simplified) summary (about 100-150 characters), suitable for an Open Graph description.
-
-Return the result in JSON format:
-{
-  "en_summary": "...",
-  "zh_summary": "..."
+  printTasks(taskPaths, `npm run import:finish -- ${slug}`);
 }
 
-Do not include any other text, markdown wrapper, or formatting besides the JSON.
+function countMatches(text, pattern) {
+  return (text.match(pattern) || []).length;
+}
 
-Article content:
-${cleanEnglishMd.slice(0, 8000)}`;
+// Describes what looks wrong with a translated chunk, or returns '' when it looks complete.
+function checkTranslation(source, translated) {
+  if (!translated) return 'output is missing or empty';
+  if (/[a-z]{3}/i.test(source) && !/\p{Script=Han}/u.test(translated)) return 'output contains no Chinese';
 
-  let summariesJson;
+  for (const [label, pattern] of [
+    ['headings', /^#{1,6}\s/gm],
+    ['links/images', /\]\(/g],
+    ['code fences', /^\s*(?:```|~~~)/gm]
+  ]) {
+    const expected = countMatches(source, pattern);
+    const actual = countMatches(translated, pattern);
+    if (expected !== actual) return `source has ${expected} ${label}, output has ${actual}`;
+  }
+  return '';
+}
+
+function finishImport(slug, { force } = {}) {
+  const jobDir = path.join(IMPORT_TASKS_DIR, slug);
+  const jobPath = path.join(jobDir, 'job.json');
+  if (slug !== slugify(slug) || !fs.existsSync(jobPath)) {
+    throw new Error(`No prepared import named "${slug}". Run the import command first.`);
+  }
+  const { title: englishTitle, link: sourceLink, translations } = JSON.parse(fs.readFileSync(jobPath, 'utf-8'));
+  const cleanEnglishMd = fs.readFileSync(path.join(jobDir, 'en.md'), 'utf-8');
+
+  console.log(`[3/3] Assembling content/${slug}...`);
+  const problems = [];
+  const translatedChunks = translations.map(({ source, output }) => {
+    const translated = cleanMarkdownOutput(readOutput(path.join(jobDir, output)));
+    const problem = checkTranslation(fs.readFileSync(path.join(jobDir, source), 'utf-8'), translated);
+    if (problem && translated && force) console.warn(`Warning: ${output}: ${problem}`);
+    else if (problem) problems.push(`${output}: ${problem}`);
+    return translated;
+  });
+
+  let summaries = {};
   try {
-    const rawSummaries = await callLlm(summaryPrompt);
-    summariesJson = extractJson(rawSummaries);
+    summaries = extractJson(readOutput(path.join(jobDir, 'summary.output.json')));
+    if (!summaries.en_summary || !summaries.zh_summary) problems.push('summary.output.json: a summary is missing');
   } catch (error) {
-    console.warn('Error generating summaries, using empty values:', error.message);
-    summariesJson = { en_summary: '', zh_summary: '' };
+    problems.push(`summary.output.json: ${error.message}`);
   }
 
-  // Write files
-  console.log(`[4/5] Saving files to content/${slug}...`);
+  if (problems.length > 0) {
+    throw new Error(`Nothing was written. Redo these tasks, then finish again:\n- ${problems.join('\n- ')}\n`
+      + 'If a count mismatch is harmless, pass --force to accept it.');
+  }
+
+  const cleanedChinese = parseFrontmatter(translatedChunks.join('\n\n')).body.trim();
+  const chineseTitle = extractTitleFromMarkdown(cleanedChinese) || englishTitle;
+
+  const targetDir = path.join(CONTENT_DIR, slug);
   fs.mkdirSync(targetDir, { recursive: true });
-
-  const enMdPath = path.join(targetDir, 'en.md');
-  const zhMdPath = path.join(targetDir, 'zh.md');
-  const contentJsonPath = path.join(targetDir, 'content.json');
-
-  const finalEnglish = convertFootnotes(cleanEnglishMd);
-  const finalChinese = convertFootnotes(cleanedChinese);
-
-  fs.writeFileSync(enMdPath, finalEnglish + '\n', 'utf-8');
-  fs.writeFileSync(zhMdPath, finalChinese + '\n', 'utf-8');
+  fs.writeFileSync(path.join(targetDir, 'en.md'), convertFootnotes(cleanEnglishMd) + '\n', 'utf-8');
+  fs.writeFileSync(path.join(targetDir, 'zh.md'), convertFootnotes(cleanedChinese) + '\n', 'utf-8');
 
   // Format content.json metadata
   const contentJson = {
     date: new Date().toISOString().split('T')[0],
     i18n: {
-      en: {
-        title: englishTitle,
-        summary: summariesJson.en_summary || ''
-      },
-      zh: {
-        title: chineseTitle,
-        summary: summariesJson.zh_summary || ''
-      }
+      en: { title: englishTitle, summary: summaries.en_summary },
+      zh: { title: chineseTitle, summary: summaries.zh_summary }
     }
   };
   if (sourceLink) {
     contentJson.link = sourceLink;
   }
+  fs.writeFileSync(path.join(targetDir, 'content.json'), JSON.stringify(contentJson, null, 2) + '\n', 'utf-8');
 
-  fs.writeFileSync(contentJsonPath, JSON.stringify(contentJson, null, 2) + '\n', 'utf-8');
-
-  console.log(`[5/5] Success! Article imported and translated successfully into:
+  fs.rmSync(jobDir, { recursive: true, force: true });
+  console.log(`Success! Article written to:
 - content/${slug}/en.md
 - content/${slug}/zh.md
 - content/${slug}/content.json
@@ -655,7 +376,7 @@ async function importUrl(targetUrl, { service } = {}) {
     fetchUrl = 'https://' + fetchUrl;
   }
 
-  console.log(`\n[1/5] Fetching content for: ${fetchUrl}...`);
+  console.log(`\n[1/3] Fetching content for: ${fetchUrl}...`);
 
   let markdownResponse;
   let sourceDescription;
@@ -688,7 +409,7 @@ async function importUrl(targetUrl, { service } = {}) {
     }
   }
 
-  await importMarkdown(markdownResponse, {
+  prepareImport(markdownResponse, {
     originalSource: fetchUrl,
     sourceDescription
   });
@@ -707,13 +428,13 @@ async function importMarkdownFile(filePath) {
     throw new Error(`Local input must be a .md or .markdown file: ${resolvedPath}`);
   }
 
-  console.log(`\n[1/5] Reading local Markdown file: ${resolvedPath}...`);
+  console.log(`\n[1/3] Reading local Markdown file: ${resolvedPath}...`);
   const markdown = fs.readFileSync(resolvedPath, 'utf-8');
   if (!markdown.trim()) {
     throw new Error(`Markdown file is empty: ${resolvedPath}`);
   }
 
-  await importMarkdown(markdown, {
+  prepareImport(markdown, {
     fallbackTitle: path.basename(resolvedPath, path.extname(resolvedPath)),
     sourceDescription: `from ${resolvedPath}`
   });
@@ -725,10 +446,11 @@ function isLocalMarkdownInput(input) {
 }
 
 function printUsage() {
-  console.error('Usage: node scripts/cli.mjs import <url-or-markdown-file> [--service=<defuddle|firecrawl>]');
+  console.error('Usage: node scripts/cli.mjs <command>');
   console.error('Available commands:');
-  console.error('  import <url>            - Import and translate an article from a URL');
-  console.error('  import <file.md>        - Import and translate a local Markdown file');
+  console.error('  import <url>            - Fetch an article and write its AI task files');
+  console.error('  import <file.md>        - Same, from a local Markdown file');
+  console.error('  finish <slug> [--force] - Assemble the subagent outputs into content/<slug>');
   console.error('');
   console.error('Options:');
   console.error(`  --service=<name>        - Markdown service to use for URL imports (${MARKDOWN_SERVICES.join(', ')}).`);
@@ -785,7 +507,6 @@ async function main() {
       return;
     }
     try {
-      validateConfig();
       if (isLocalMarkdownInput(input)) {
         await importMarkdownFile(input);
       } else {
@@ -793,6 +514,20 @@ async function main() {
       }
     } catch (e) {
       console.error('An unexpected error occurred during execution:', e.message || e);
+      process.exitCode = 1;
+    }
+  } else if (command === 'finish') {
+    const slug = rawArgs.slice(1).find((arg) => !arg.startsWith('--'));
+    if (!slug) {
+      console.error('Error: Please provide the slug printed by the import command.');
+      printUsage();
+      process.exitCode = 1;
+      return;
+    }
+    try {
+      finishImport(slug, { force: rawArgs.includes('--force') });
+    } catch (e) {
+      console.error(e.message || e);
       process.exitCode = 1;
     }
   } else {

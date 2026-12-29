@@ -16,7 +16,8 @@
     "generate:summaries": "node scripts/generate-summaries.mjs",
     "cli": "node scripts/cli.mjs",
     "import:url": "node scripts/cli.mjs import",
-    "import:markdown": "node scripts/cli.mjs import"
+    "import:markdown": "node scripts/cli.mjs import",
+    "import:finish": "node scripts/cli.mjs finish"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.1.1",
