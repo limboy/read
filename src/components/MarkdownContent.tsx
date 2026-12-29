@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { Mounted } from "pele";
 import type { ArtworkImage } from "@/lib/content";
 import { getDomain } from "@/lib/domain";
 import { contentLang, langTag } from "@/lib/lang";
@@ -44,82 +45,54 @@ export function MarkdownContent({
   useEffect(() => {
     if (!html.includes('data-language="mermaid"')) return;
 
-    let isMounted = true;
+    let cancelled = false;
+    const diagrams: Mounted[] = [];
 
-    const renderMermaidBlocks = async () => {
-      const mermaid = (window as any).mermaid;
-      if (!mermaid || !isMounted) return;
+    const renderDiagrams = async () => {
+      const { detectType, load, mount } = await import("pele/lazy");
 
-      mermaid.initialize({ startOnLoad: false, theme: "default" });
+      const blocks =
+        contentRef.current?.querySelectorAll<HTMLElement>(
+          'pre[data-language="mermaid"]',
+        ) ?? [];
 
-      if (!contentRef.current) return;
-
-      const elements = contentRef.current.querySelectorAll('pre[data-language="mermaid"]');
-
-      for (let i = 0; i < elements.length; i++) {
-        const el = elements[i] as HTMLElement;
-
-        // If already processed, skip
-        if (el.dataset.mermaidProcessed) continue;
-        el.dataset.mermaidProcessed = 'true';
-
-        const id = `mermaid-${Date.now()}-${i}`;
-
-        let graphDefinition = '';
-        const lineElements = el.querySelectorAll('.line');
-        if (lineElements.length > 0) {
-          graphDefinition = Array.from(lineElements).map(l => l.textContent).join('\n');
-        } else {
-          graphDefinition = el.textContent || '';
-        }
-
-        if (!graphDefinition.trim()) continue;
+      for (const block of blocks) {
+        const source = block.textContent ?? "";
+        if (!source.trim()) continue;
 
         try {
-          const { svg } = await mermaid.render(id, graphDefinition);
-
-          if (!isMounted) return;
-
-          const container = document.createElement('div');
-          container.className = 'mermaid-rendered overflow-x-auto w-full my-6 flex justify-center';
-          container.innerHTML = svg;
-          if (el.parentNode) {
-            el.parentNode.replaceChild(container, el);
-          }
+          await load(detectType(source));
         } catch (err) {
-          console.error('Mermaid rendering failed for block', err);
+          console.error("Could not load the diagram renderer", err);
+          continue;
         }
+        if (cancelled) return;
+
+        // Mounting measures the container, so it has to be in the page first.
+        const container = document.createElement("div");
+        container.className = "diagram";
+        block.before(container);
+        const diagram = mount(container, source);
+
+        // Leave the source readable when it can't be drawn.
+        if (diagram.error) {
+          console.error("Could not draw the diagram", diagram.error);
+          diagram.destroy();
+          container.remove();
+          continue;
+        }
+        block.remove();
+        diagrams.push(diagram);
       }
     };
 
-    const initMermaid = () => {
-      if ((window as any).mermaid) {
-        renderMermaidBlocks();
-        return;
-      }
-
-      const scriptId = 'mermaid-script';
-      let script = document.getElementById(scriptId) as HTMLScriptElement;
-
-      if (!script) {
-        script = document.createElement('script');
-        script.id = scriptId;
-        script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
-        document.head.appendChild(script);
-      }
-
-      script.addEventListener('load', renderMermaidBlocks);
-    };
-
-    const timerId = setTimeout(initMermaid, 100);
+    renderDiagrams().catch((err) =>
+      console.error("Could not load the diagram renderer", err),
+    );
 
     return () => {
-      isMounted = false;
-      clearTimeout(timerId);
-      const script = document.getElementById('mermaid-script');
-      if (script) {
-        script.removeEventListener('load', renderMermaidBlocks);
-      }
+      cancelled = true;
+      diagrams.forEach((diagram) => diagram.destroy());
     };
   }, [html]);
 

@@ -436,6 +436,26 @@
         }
     }
 
+    /* Mermaid diagrams, drawn by Pele. */
+    & .diagram {
+        --pele-bg: var(--background);
+        --pele-fg: var(--foreground);
+        --pele-muted: var(--muted-foreground);
+        --pele-line: var(--faint);
+        --pele-surface: var(--background);
+        --pele-surface-alt: var(--muted);
+        --pele-border: var(--faint);
+        --pele-accent: var(--primary);
+
+        margin-block: 1.75em;
+        line-height: normal;
+        text-align: start;
+
+        & svg {
+            margin-inline: auto;
+        }
+    }
+
     & table {
         display: block;
         width: max-content;
