@@ -543,6 +543,8 @@ export interface SeriesMeta {
   slug: string;
   title: string;
   title_zh?: string;
+  summary?: string;
+  summary_zh?: string;
   date?: string;
   author?: string;
   domain?: string;
@@ -586,6 +588,8 @@ export function getAllSeriesMeta(): SeriesMeta[] {
       slug,
       title,
       title_zh,
+      summary: meta.i18n?.en?.summary,
+      summary_zh: meta.i18n?.zh?.summary,
       date,
       createdAt,
       author,
@@ -595,7 +599,7 @@ export function getAllSeriesMeta(): SeriesMeta[] {
 
   return metas
     .sort((a, b) => b.createdAt - a.createdAt)
-    .map(({ slug, title, title_zh, date, author, domain }) => ({ slug, title, title_zh, date, author, domain }));
+    .map(({ createdAt, ...meta }) => meta);
 }
 
 export function getAllSeriesSlugs(): string[] {

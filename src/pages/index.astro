@@ -1,58 +1,130 @@
 ---
+import { ChevronDown } from "lucide-react";
 import Layout from "../layouts/Layout.astro";
 import { getAllSeriesMeta } from "@/lib/content";
 import { titleLang } from "@/lib/lang";
 
-const allSeriesMeta = getAllSeriesMeta();
+const formatDate = (date: string, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(new Date(date));
 
-const seriesMeta = allSeriesMeta;
+// Newest first, so articles of one month are already next to each other.
+const months = [
+    ...Map.groupBy(getAllSeriesMeta(), (series) => (series.date ?? "").slice(0, 7)),
+];
 ---
 
 <Layout title="Limboy's Reading List">
     <div
-        class="mx-auto max-w-3xl px-4 pb-12 pt-[calc(2rem+env(safe-area-inset-top,0px))] sm:py-12"
+        class="mx-auto max-w-3xl px-4 pb-12 pt-[calc(2rem+env(safe-area-inset-top,0px))] sm:py-12 lg:max-w-6xl"
     >
-        <div class="sm:pl-32">
-            <h1 class="text-2xl font-bold mb-8">Limboy's Reading List</h1>
-            <p id="domain-filter-banner" class="hidden mb-6 text-sm text-muted-foreground">
-                Filtered by{" "}
-                <span id="active-domain-text" class="font-mono"></span>
-                {" · "}
-                <a
-                    href="/"
-                    class="underline underline-offset-4 decoration-border hover:decoration-foreground"
-                >
-                    clear filter
-                </a>
-            </p>
-            <ul class="space-y-3">
-                {
-                    seriesMeta.map((series) => (
-                        <li class="relative flex items-center" data-domain={series.domain ?? ""}>
-                            <span class="hidden sm:block sm:absolute sm:right-full sm:mr-4 text-muted-foreground/40 font-mono text-sm whitespace-nowrap top-1/2 -translate-y-1/2">
-                                {series.date ?? ""}
-                            </span>
-                            <a
-                                href={`/${series.slug}`}
-                                lang={titleLang(series.title_zh || series.title)}
-                                class="text-foreground/80 hover:text-foreground transition-colors hover:underline underline-offset-2 line-clamp-1"
-                            >
-                                {series.title_zh || series.title}
-                            </a>
-                            {series.domain && (
-                                <a
-                                    href={`/?domain=${encodeURIComponent(series.domain)}`}
-                                    class="ml-2 shrink-0 text-xs text-muted-foreground/60 hover:text-muted-foreground hover:underline underline-offset-2"
+        <h1 class="text-2xl font-bold mb-8">Limboy's Reading List</h1>
+        <p id="domain-filter-banner" class="hidden mb-6 text-sm text-muted-foreground">
+            Filtered by{" "}
+            <span id="active-domain-text" class="font-mono"></span>
+            {" · "}
+            <a
+                href="/"
+                class="underline underline-offset-4 decoration-border hover:decoration-foreground"
+            >
+                clear filter
+            </a>
+        </p>
+        {/* A table on large screens; below that, a plain list under month headings. */}
+        <table class="block w-full [--border:#e6e2d9] lg:table lg:table-fixed lg:text-[0.9375rem]">
+            <thead class="hidden font-mono text-xs uppercase lg:table-header-group">
+                <tr class="border-b border-border text-left">
+                    <th class="w-[39%] pb-4 font-normal">Title</th>
+                    <th class="pb-4 font-normal">Description</th>
+                    <th class="w-[17%] pb-4 font-normal">Source</th>
+                    <th class="w-26 pb-4 font-normal">Date</th>
+                </tr>
+            </thead>
+            {
+                months.map(([month, articles]) => (
+                    <tbody data-month class="mb-9 block space-y-3 lg:table-row-group">
+                        <tr class="block lg:hidden">
+                            <th class="block text-left text-sm font-normal text-muted-foreground">
+                                {formatDate(month, { month: "short" })}{" "}
+                                <span class="opacity-60">{month.slice(0, 4)}</span>
+                            </th>
+                        </tr>
+                        {articles.map((series) => {
+                            const title = series.title_zh || series.title;
+                            const summary = series.summary_zh || series.summary;
+                            return (
+                                <tr
+                                    data-domain={series.domain ?? ""}
+                                    class="relative flex items-center border-border lg:table-row lg:border-b lg:align-top"
                                 >
-                                    ({series.domain})
-                                </a>
-                            )}
-                        </li>
-                    ))
-                }
-            </ul>
-        </div>
+                                    <td class="min-w-0 lg:py-3.5 lg:pr-8">
+                                        {/* On large screens the link covers the row, except the controls above it. */}
+                                        <a
+                                            href={`/${series.slug}`}
+                                            lang={titleLang(title)}
+                                            title={title}
+                                            class="block text-foreground/80 underline-offset-4 hover:text-foreground hover:underline lg:text-foreground lg:after:absolute lg:after:inset-0 lg:after:z-1"
+                                        >
+                                            <span class="line-clamp-1">{title}</span>
+                                        </a>
+                                    </td>
+                                    <td class="hidden lg:table-cell lg:py-3.5 lg:pr-8">
+                                        {summary && (
+                                            <button
+                                                type="button"
+                                                aria-expanded="false"
+                                                data-description
+                                                class="group relative z-10 -my-3.5 flex w-full cursor-pointer items-start gap-2 py-3.5 text-left"
+                                            >
+                                                <span
+                                                    lang={titleLang(summary)}
+                                                    class="min-w-0 flex-1 truncate group-aria-expanded:whitespace-normal"
+                                                >
+                                                    {summary}
+                                                </span>
+                                                <ChevronDown
+                                                    aria-hidden="true"
+                                                    className="mt-1 size-3.5 shrink-0 text-muted-foreground/50 transition-transform group-hover:text-foreground group-aria-expanded:rotate-180"
+                                                />
+                                            </button>
+                                        )}
+                                    </td>
+                                    <td class="ml-2 shrink-0 text-xs lg:py-3.5 lg:pr-8 lg:text-[length:inherit]">
+                                        {series.domain && (
+                                            <a
+                                                href={`/?domain=${encodeURIComponent(series.domain)}`}
+                                                title={`Only show ${series.domain}`}
+                                                class="relative z-10 text-muted-foreground/60 underline-offset-4 hover:text-muted-foreground hover:underline max-lg:inline-flex max-lg:before:content-['('] max-lg:after:content-[')'] lg:block lg:truncate lg:text-foreground lg:hover:text-foreground"
+                                            >
+                                                {series.domain}
+                                            </a>
+                                        )}
+                                    </td>
+                                    <td class="hidden whitespace-nowrap tabular-nums lg:table-cell lg:py-3.5">
+                                        {series.date && (
+                                            <time datetime={series.date}>
+                                                {formatDate(series.date, {
+                                                    month: "short",
+                                                    day: "numeric",
+                                                    year: "numeric",
+                                                })}
+                                            </time>
+                                        )}
+                                    </td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                ))
+            }
+        </table>
     <script>
+        document.querySelectorAll("[data-description]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const expanded = button.getAttribute("aria-expanded") === "true";
+                button.setAttribute("aria-expanded", String(!expanded));
+            });
+        });
+
         const activeDomain = new URLSearchParams(window.location.search).get("domain");
         if (activeDomain) {
             const banner = document.getElementById("domain-filter-banner");
@@ -61,11 +133,11 @@ const seriesMeta = allSeriesMeta;
                 domainText.textContent = activeDomain;
                 banner.classList.remove("hidden");
             }
-            const items = document.querySelectorAll<HTMLLIElement>("li[data-domain]");
-            items.forEach((item) => {
-                if (item.dataset.domain !== activeDomain) {
-                    item.style.display = "none";
-                }
+            document.querySelectorAll<HTMLElement>("[data-month]").forEach((month) => {
+                const items = [...month.querySelectorAll<HTMLElement>("[data-domain]")];
+                const others = items.filter((item) => item.dataset.domain !== activeDomain);
+                others.forEach((item) => (item.style.display = "none"));
+                if (others.length === items.length) month.style.display = "none";
             });
         }
     </script>
