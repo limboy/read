@@ -436,6 +436,13 @@
         }
     }
 
+    /* Long formulas scroll on their own instead of widening the page. */
+    & .katex-display {
+        padding-block: 0.25em;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
     /* Mermaid diagrams, drawn by Pele. */
     & .diagram {
         --pele-bg: var(--background);
