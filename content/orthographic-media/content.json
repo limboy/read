@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Orthographic media",
+      "summary": "Like an orthographic camera, social media renders every event at full size, making it harder to judge scale, distance, and what truly matters."
+    },
+    "zh": {
+      "title": "正交媒体",
+      "summary": "社交媒体如同一台正交投影相机：无论事件远近大小，都在屏幕上以同样尺寸呈现，消解了过去靠传播摩擦与新闻判断建立的“远近与轻重感”。面对漂浮在同一时间线上的新闻方块，作者探讨了平台重塑透视感的可能，也提醒我们自问：这件事究竟有多大，又是否真正与我有关？"
+    }
+  },
+  "link": "https://www.robinsloan.com/notes/orthographic/"
+}

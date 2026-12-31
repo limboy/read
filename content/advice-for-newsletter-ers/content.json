@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Advice for newsletter-ers",
+      "summary": "Personal newsletters work best in TV-style seasons: building momentum, inviting breaks and reinvention, and offering a graceful way to stop."
+    },
+    "zh": {
+      "title": "给邮件通讯作者的一点建议",
+      "summary": "作者建议像电视剧一样将个人邮件通讯划分为“季”。这一框架不仅带来推进感，以及休整反思、调整主题与风格的契机，更珍贵的是让创作者能体面地停下，避免通讯陷入“好久不见！”后再度沉寂的尴尬循环。文中结合自身案例，说明了预设终点带来的动力，并回应了常见质疑。"
+    }
+  },
+  "link": "https://www.robinsloan.com/notes/newsletter-seasons/"
+}

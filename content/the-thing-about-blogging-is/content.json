@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "The thing about blogging is",
+      "summary": "Unlike critics managing aesthetic worldviews, bloggers can simply love a thing and write about it, building an encyclopedia of appreciations."
+    },
+    "zh": {
+      "title": "写博客这件事",
+      "summary": "作者从两篇盛赞美剧《奔腾年代》与马友友等人三重奏演出的博客出发，指出博客无需像“专业评论家”那样维系审美体系、权衡比较，只需热爱一件事并写下来。无论是由衷的赞叹，还是入木三分的艺术剖析，这些博客与通讯交织成的公共空间，都是一部令人欣喜的“欣赏百科全书”。"
+    }
+  },
+  "link": "https://www.robinsloan.com/notes/things-you-love/"
+}

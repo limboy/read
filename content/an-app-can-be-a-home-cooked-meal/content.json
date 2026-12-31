@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "An app can be a home-cooked meal",
+      "summary": "Robin Sloan built a tiny messaging app just for his family, making the case that software can be like a home-cooked meal—not a product."
+    },
+    "zh": {
+      "title": "应用也可以是一顿家常菜",
+      "summary": "Tapstack 关闭后，Robin Sloan 为家人亲手打造了极简通讯应用 BoopSnoop：无需登录、阅后即焚，只有四位日常活跃用户。借此他提出，学编程不必只为职业与市场价值，就像学做饭一样，软件也可以是一顿为家人而作的家常菜。"
+    }
+  },
+  "link": "https://www.robinsloan.com/notes/home-cooked-app/"
+}
