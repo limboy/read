@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Being creative requires taking risks",
+      "summary": "Like AI mode collapse, we trade wild curiosity for safe habits. Staying creative, like Brian Eno, means repeatedly risking past success."
+    },
+    "zh": {
+      "title": "保持创造力需要承担风险",
+      "summary": "就像 AI 模型遭遇“模式坍缩”，人一旦找到“够用”的套路便容易陷入重复，失去最初的创造力。文章结合 Karpathy 的观点与 Brian Eno 五十年的职业轨迹指出，对抗模式坍缩的关键，是不断放弃既有回报、甘愿冒着失去一切的风险去探索无人问津的新事物。"
+    }
+  },
+  "link": "https://www.henrikkarlsson.xyz/p/being-creative-requires-taking-risks"
+}
