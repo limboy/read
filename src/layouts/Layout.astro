@@ -10,9 +10,14 @@ interface Props {
 	demos?: string;
 	/** Shows the page in light text on black. */
 	theme?: "dark";
+	type?: "website" | "article";
 }
 
-const { title, ogTitle = title, description, lang = "en", demos, theme } = Astro.props;
+const { title, ogTitle = title, description, lang = "en", demos, theme, type = "article" } = Astro.props;
+
+// Shared links need full addresses. The image comes from scripts/generate-og-image.mjs.
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og-image.png", Astro.site);
 ---
 
 <!doctype html>
@@ -34,7 +39,14 @@ const { title, ogTitle = title, description, lang = "en", demos, theme } = Astro
 		<meta property="og:title" content={ogTitle} />
 		{description && <meta name="description" content={description} />}
 		{description && <meta property="og:description" content={description} />}
-		<meta property="og:type" content="article" />
+		<meta property="og:type" content={type} />
+		<meta property="og:url" content={pageUrl} />
+		<meta property="og:site_name" content="Limboy's Reading List" />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="An open book beside the words Limboy's Reading List" />
+		<meta name="twitter:card" content="summary_large_image" />
 
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
 		<script is:inline>

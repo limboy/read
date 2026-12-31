@@ -38,6 +38,7 @@ function serveContentImages() {
 }
 
 export default defineConfig({
+  site: 'https://read.limboy.me',
   output: 'static',
   server: { port: 8077 },
   integrations: [
