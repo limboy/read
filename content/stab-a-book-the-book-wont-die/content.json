@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Stab a Book, the Book Won't Die",
+      "summary": "Printed books endure because of clear, immutable contracts—unlike ad-driven apps and attention monsters that trap users in endless loops."
+    },
+    "zh": {
+      "title": "刺书一刀，书也不会死",
+      "summary": "纸质书为何历久弥新？作者从“媒介账目”切入，对比实体书清晰、不可篡改且有终点的用户契约，与靠广告驱动、不断攫取注意力的“注意力怪兽”应用和媒体。正是这种简单透明、无需追踪且不受第三方控制的契约，让实体书在算法与无尽信息流充斥的数字时代反而愈发迷人。"
+    }
+  },
+  "link": "https://craigmod.com/essays/media_accounting/"
+}

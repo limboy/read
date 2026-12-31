@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Tools and Creative Permission",
+      "summary": "From Robert Frank's Leica IIIf to a tiny GF1 in Nepal, see how a tool's form shapes perception and grants creative permission."
+    },
+    "zh": {
+      "title": "工具与创作许可",
+      "summary": "从罗伯特·弗兰克用徕卡 IIIf 拍下《美国人》，到作者携松下 GF1 徒步尼泊尔安纳普尔纳大本营，本文探讨工具的形态与感知之间的反馈循环：恰当的工具如何消解距离感与戒备，赋予创作者去记录、去表达的“创作许可”。"
+    }
+  },
+  "link": "https://craigmod.com/essays/creative_tools/"
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Fast Software, the Best Software",
+      "summary": "Why speed is software's most undervalued asset: how it shapes trust, perceived engineering quality, and usability in tools like nvALT and Figma."
+    },
+    "zh": {
+      "title": "快软件，最好的软件",
+      "summary": "速度或许是软件最宝贵却最易被低估的特质。从轻快的 nvALT、Sublime Text 与 Figma，到日渐臃肿的 Photoshop、Lightroom 和 Google Maps，本文探讨响应速度如何塑造用户对工程质量、可靠性与日常体验的信任和感知。"
+    }
+  },
+  "link": "https://craigmod.com/essays/fast_software/"
+}

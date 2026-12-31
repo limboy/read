@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Software Bonkers",
+      "summary": "With Claude Code, Craig Mod built bespoke software—from a 7-day Twitter clone to TaxBot2000, a 5-day local accounting app replacing Quicken."
+    },
+    "zh": {
+      "title": "为软件着魔",
+      "summary": "借助 Claude Code，作者造出了一批只属于自己的软件：帖子7天消失的极简版 Twitter、可检索视频档案，以及五天写就、让他告别 Quicken 的本地多币种记账工具 TaxBot2000。这篇文章展示了“只为一人而造”的软件如何变得触手可及，以及未来软件可能的样貌。"
+    }
+  },
+  "link": "https://craigmod.com/essays/software_bonkers/"
+}

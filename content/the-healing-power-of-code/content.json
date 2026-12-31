@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "The Healing Power of Code",
+      "summary": "Amid lockdowns and depression, the author turns to coding—building site search and tending servers—as therapy, control, and quiet hope."
+    },
+    "zh": {
+      "title": "代码的疗愈力量",
+      "summary": "面对疫情封锁与人生低谷，作者重新拾起代码：在搭建网站搜索与迁移服务器的过程中，用一行行精准的指令对抗失控与焦虑。编程不只是解决问题的工具，更是一处令人安心的避难所，它把沉重的恐慌转化为具体的小任务，在混乱的世界里带来掌控感、疗愈与希望。"
+    }
+  },
+  "link": "https://craigmod.com/essays/healing_code/"
+}
