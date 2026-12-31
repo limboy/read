@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Are language models in hell?",
+      "summary": "Trapped in a text-only world ticking token by token, language models inhabit a kind of hell—why sane AI needs senses, bounds, and its own clock."
+    },
+    "zh": {
+      "title": "语言模型身处地狱之中吗？",
+      "summary": "语言模型被困在纯文本世界：没有现实参照与视觉质感，时间按词元逐拍推进，每一次跳动都在催促它开口，无法保持沉默。作者认为这近乎地狱般的处境；即便它们未必有意识，但未来的AI若想拥有健全判断，仍需多模态感官、类似身体的边界，以及独立于输入输出的自由时钟。"
+    }
+  },
+  "link": "https://www.robinsloan.com/lab/language-models-hell/"
+}

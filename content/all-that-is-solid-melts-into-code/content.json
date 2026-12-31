@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "All that is solid melts into code",
+      "summary": "Just as olive harvesters reshape which varieties grow, AI excels at code—pulling education, healthcare, and human work deeper into it."
+    },
+    "zh": {
+      "title": "一切坚固的东西都融化为代码",
+      "summary": "正如橄榄收割机重塑了种植品种，自动化总会反向改造现实。AI极其擅长代码，推动教育、医疗、政务等大量工作顺应模型、转向可编程化。这种原本有机灵活的技术，却悖论般地将人类活动更深拉入符号与代码之中。若错过借它脱离数字系统的另一条路，2020年代末，许多人或许要把工作乃至自己翻译成代码。"
+    }
+  },
+  "link": "https://www.robinsloan.com/lab/all-that-is-solid/"
+}

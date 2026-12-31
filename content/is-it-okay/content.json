@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Is it okay?",
+      "summary": "Setting aside copyright and human-learning analogies: is it okay to build language models on the entire irreplaceable commons of human writing?"
+    },
+    "zh": {
+      "title": "这样可以吗？",
+      "summary": "抛开版权法与“人类学习”的类比，文章追问一个虽无现实阻碍却仍具道德紧迫性的问题：语言模型首次把互联网上几乎全部人类书写——即“一切”——付诸运作。没有数据，代码与算力只是空壳，而人工合成内容难以复刻真实书写的质地与底蕴。拿整个人类公共遗产去训练模型，这样做真的可以吗？"
+    }
+  },
+  "link": "https://www.robinsloan.com/lab/is-it-okay/"
+}

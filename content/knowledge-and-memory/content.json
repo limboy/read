@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Knowledge and memory",
+      "summary": "Why do LLMs hallucinate while humans know when they're guessing? True memory requires lived experience, not just weights or context windows."
+    },
+    "zh": {
+      "title": "知识与记忆",
+      "summary": "为什么大语言模型会频频编造不存在的方法，人类却能察觉自己只是在猜测？文章认为，人类不仅知道知识，还记得学习它的过程；模型权重更像 DNA，上下文窗口则像醒来后看到的陌生便签。唯有具备随时间累积、扎根真实世界的记忆，AI 幻觉才可能真正消失。"
+    }
+  },
+  "link": "https://www.robinsloan.com/lab/knowledge-and-memory/"
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Manic technology",
+      "summary": "Language models are a manic technology: tireless and energizing, yet unable to tell us to slow down. We still need real friends for that."
+    },
+    "zh": {
+      "title": "躁狂技术",
+      "summary": "大语言模型本质上是一种“躁狂技术”：不知疲倦、滔滔不绝，契合资本主义对狂热的偏好，也确实能激发创意。但对人而言，一个好项目远胜十个粗糙之作。AI 编程伙伴永远不会问你“之前那个后来怎么样了”，这正是我们仍需要朋友的原因——他们知道你何时说得太快、该缓一缓了。"
+    }
+  },
+  "link": "https://www.robinsloan.com/lab/manic-technology/"
+}

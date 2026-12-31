@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Thinking modes",
+      "summary": "AI models “think” by spooling out longer text loops; humans think harder in silence—seeking new analogies, reality, and clarity beyond language."
+    },
+    "zh": {
+      "title": "思考模式",
+      "summary": "大语言模型的“思考”模式只是通过不断生成更多文本来完成语言循环，本质上是“想得更久”而非“想得更深”。人类真正的思考往往退回沉默，在语言之外寻找新类比、调动感官并锚定现实；即便多模态训练将图像切分为 token，也仍难以抵达超越语言的想象、洞察与明晰。"
+    }
+  },
+  "link": "https://www.robinsloan.com/lab/ungrounded/"
+}

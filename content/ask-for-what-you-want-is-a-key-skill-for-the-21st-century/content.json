@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "'Ask for what you want' is a key skill for the 21st century",
+      "summary": "Robin Sloan revisits home-cooked apps in the AI era: ask for the native tool you want, build it with an agent, then stuff the genie back."
+    },
+    "zh": {
+      "title": "“说出你想要什么”是 21 世纪的一项关键技能",
+      "summary": "Robin Sloan 重访 2020 年“家常菜应用”理念：AI 代理并未消解个人软件的匠心，反而让编程从翻阅 API 文档变成“说出你想要什么”。他建议哪怕对 AI 保持警惕，也不妨用顶级模型花一个月为自己做一个原生桌面应用，从写下愿景文档开始，实现愿望后就把精灵塞回神灯。"
+    }
+  },
+  "link": "https://www.robinsloan.com/lab/ask-for-what-you-want/"
+}
