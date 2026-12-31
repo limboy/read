@@ -552,7 +552,10 @@ export interface SeriesMeta {
   title_zh?: string;
   summary?: string;
   summary_zh?: string;
+  /** When the article was published, e.g. "2023-07-04", or "2023-07" when the day is unknown. */
   date?: string;
+  /** When the article joined this list: a day, or a full UTC time. */
+  added?: string;
   author?: string;
   domain?: string;
   /** Root URL of the source site; unlike `domain`, it keeps any `www.`. */
@@ -602,6 +605,7 @@ export function getAllSeriesMeta(): SeriesMeta[] {
       summary: meta.i18n?.en?.summary,
       summary_zh: meta.i18n?.zh?.summary,
       date,
+      added: meta.added,
       createdAt,
       author,
       domain,

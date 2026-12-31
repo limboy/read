@@ -326,9 +326,14 @@ function finishImport(slug, { force } = {}) {
   fs.writeFileSync(path.join(targetDir, 'zh.md'), convertFootnotes(cleanedChinese) + '\n', 'utf-8');
 
   // Format content.json metadata
+  const contentPath = path.join(targetDir, 'content.json');
+  const previous = fs.existsSync(contentPath) ? JSON.parse(fs.readFileSync(contentPath, 'utf-8')) : {};
+  const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   const contentJson = {
     // The article's own date (YYYY-MM when the day is unknown), or the import date.
-    date: date || new Date().toISOString().split('T')[0],
+    date: date || now.split('T')[0],
+    // When the article joined the list. Importing it again does not change that.
+    added: previous.added || now,
     i18n: {
       en: { title: englishTitle, summary: summaries.en_summary },
       zh: { title: chineseTitle, summary: summaries.zh_summary }
@@ -338,7 +343,7 @@ function finishImport(slug, { force } = {}) {
   if (sourceLink) {
     contentJson.link = sourceLink;
   }
-  fs.writeFileSync(path.join(targetDir, 'content.json'), JSON.stringify(contentJson, null, 2) + '\n', 'utf-8');
+  fs.writeFileSync(contentPath, JSON.stringify(contentJson, null, 2) + '\n', 'utf-8');
 
   fs.rmSync(jobDir, { recursive: true, force: true });
   console.log(`Success! Article written to:

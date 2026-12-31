@@ -1,5 +1,5 @@
 ---
-import { ChevronDown } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import Layout from "../layouts/Layout.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { getAllSeriesMeta } from "@/lib/content";
@@ -9,10 +9,18 @@ import { cn } from "@/lib/utils";
 const formatDate = (date: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(new Date(date));
 
-// Newest first, so articles of one month are already next to each other.
-const months = [
-    ...Map.groupBy(getAllSeriesMeta(), (series) => (series.date ?? "").slice(0, 7)),
-];
+// Last added first; articles with equal added dates stay newest published first.
+// ISO dates sort as text. The script below sorts the same way.
+const allSeries = getAllSeriesMeta().sort((a, b) => {
+    const [x, y] = [a.added ?? "", b.added ?? ""];
+    return x === y ? 0 : x < y ? 1 : -1;
+});
+const months = [...Map.groupBy(allSeries, (series) => (series.added ?? "").slice(0, 7))];
+
+const sortColumns = [
+    { key: "published", label: "Published", sorted: "none" },
+    { key: "added", label: "Added", sorted: "descending" },
+] as const;
 ---
 
 <Layout title="Limboy's Reading List">
@@ -37,30 +45,47 @@ const months = [
         </p>
         {/* A table on large screens; below that, a plain list under month headings. */}
         <table class="block w-full [--border:#e6e2d9] lg:table lg:table-fixed lg:text-[0.9375rem]">
-            <thead class="hidden font-mono text-xs uppercase lg:table-header-group">
-                <tr class="border-b border-border text-left">
-                    <th class="w-[39%] pb-4 font-normal">Title</th>
-                    <th class="pb-4 font-normal">Description</th>
-                    <th class="w-[17%] pb-4 font-normal">Source</th>
-                    <th class="w-26 pb-4 font-normal">Date</th>
+            <thead class="mb-6 block font-mono text-xs uppercase lg:table-header-group">
+                <tr class="flex gap-5 border-border text-left lg:table-row lg:border-b">
+                    <th class="hidden pb-4 font-normal lg:table-cell">Title</th>
+                    <th class="hidden w-[20%] pb-4 font-normal lg:table-cell">Source</th>
+                    {sortColumns.map(({ key, label, sorted }) => (
+                        <th
+                            data-sort={key}
+                            aria-sort={sorted}
+                            class="group font-normal text-muted-foreground aria-[sort=ascending]:text-foreground aria-[sort=descending]:text-foreground lg:w-34 lg:pb-4"
+                        >
+                            <button
+                                type="button"
+                                class="inline-flex cursor-pointer items-center gap-1 uppercase hover:text-foreground"
+                            >
+                                {label}
+                                <ArrowDown
+                                    aria-hidden="true"
+                                    className="size-3 opacity-0 group-aria-[sort=ascending]:rotate-180 group-aria-[sort=ascending]:opacity-100 group-aria-[sort=descending]:opacity-100"
+                                />
+                            </button>
+                        </th>
+                    ))}
                 </tr>
             </thead>
             {
                 months.map(([month, articles]) => (
-                    <tbody data-month class="mb-9 block space-y-3 lg:table-row-group">
+                    <tbody class="mb-9 block space-y-3 lg:table-row-group">
                         <tr class="block lg:hidden">
-                            <th class="block text-left text-sm font-normal text-muted-foreground">
-                                {formatDate(month, { month: "short" })}{" "}
+                            <th data-month-heading class="block text-left text-sm font-normal text-muted-foreground">
+                                <span>{month && formatDate(month, { month: "short" })}</span>{" "}
                                 <span class="opacity-60">{month.slice(0, 4)}</span>
                             </th>
                         </tr>
                         {articles.map((series) => {
                             const title = series.title_zh || series.title;
-                            const summary = series.summary_zh || series.summary;
                             return (
                                 <tr
                                     data-domain={series.domain ?? ""}
                                     data-origin={series.origin}
+                                    data-published={series.date}
+                                    data-added={series.added}
                                     class="relative flex items-center border-border lg:table-row lg:border-b lg:align-top"
                                 >
                                     <td class="min-w-0 lg:py-3.5 lg:pr-8">
@@ -74,27 +99,6 @@ const months = [
                                             <span class="line-clamp-1">{title}</span>
                                         </a>
                                     </td>
-                                    <td class="hidden lg:table-cell lg:py-3.5 lg:pr-8">
-                                        {summary && (
-                                            <button
-                                                type="button"
-                                                aria-expanded="false"
-                                                data-description
-                                                class="group relative z-10 -my-3.5 flex w-full cursor-pointer items-start gap-2 py-3.5 text-left"
-                                            >
-                                                <span
-                                                    lang={titleLang(summary)}
-                                                    class="min-w-0 flex-1 truncate text-foreground/70 group-aria-expanded:whitespace-normal"
-                                                >
-                                                    {summary}
-                                                </span>
-                                                <ChevronDown
-                                                    aria-hidden="true"
-                                                    className="mt-1 size-3.5 shrink-0 text-muted-foreground/50 transition-transform group-hover:text-foreground group-aria-expanded:rotate-180"
-                                                />
-                                            </button>
-                                        )}
-                                    </td>
                                     <td class="ml-2 shrink-0 text-xs lg:py-3.5 lg:pr-8 lg:text-[length:inherit]">
                                         {series.domain && (
                                             <a
@@ -106,18 +110,20 @@ const months = [
                                             </a>
                                         )}
                                     </td>
-                                    <td class="hidden whitespace-nowrap tabular-nums lg:table-cell lg:py-3.5">
-                                        {series.date && (
-                                            <time datetime={series.date}>
-                                                {formatDate(series.date, {
-                                                    month: "short",
-                                                    // The day is unknown in dates like "2023-07".
-                                                    day: series.date.length > 7 ? "numeric" : undefined,
-                                                    year: "numeric",
-                                                })}
-                                            </time>
-                                        )}
-                                    </td>
+                                    {[series.date, series.added].map((date) => (
+                                        <td class="hidden whitespace-nowrap tabular-nums lg:table-cell lg:py-3.5">
+                                            {date && (
+                                                <time datetime={date}>
+                                                    {formatDate(date, {
+                                                        month: "short",
+                                                        // The day is unknown in dates like "2023-07".
+                                                        day: date.length > 7 ? "numeric" : undefined,
+                                                        year: "numeric",
+                                                    })}
+                                                </time>
+                                            )}
+                                        </td>
+                                    ))}
                                 </tr>
                             );
                         })}
@@ -126,12 +132,44 @@ const months = [
             }
         </table>
     <script>
-        document.querySelectorAll("[data-description]").forEach((button) => {
-            button.addEventListener("click", () => {
-                const expanded = button.getAttribute("aria-expanded") === "true";
-                button.setAttribute("aria-expanded", String(!expanded));
+        type SortKey = "published" | "added";
+        type Direction = "ascending" | "descending";
+
+        const table = document.querySelector("table")!;
+        const headers = [...table.querySelectorAll<HTMLElement>("[data-sort]")];
+        const monthTemplate = table.tBodies[0];
+        let rows = [...table.querySelectorAll<HTMLElement>("[data-published]")];
+
+        // Rebuilds the month groups, since each sort key puts an article in a different month.
+        const showSorted = (key: SortKey, direction: Direction) => {
+            const sign = direction === "ascending" ? 1 : -1;
+            // ISO dates sort as text. Articles with equal dates stay newest published first.
+            const sorted = [...rows].sort((a, b) => {
+                const [x, y] = [a.dataset[key] ?? "", b.dataset[key] ?? ""];
+                return x === y ? 0 : x < y ? -sign : sign;
             });
-        });
+            const groups = new Map<string, HTMLElement[]>();
+            for (const row of sorted) {
+                const month = (row.dataset[key] ?? "").slice(0, 7);
+                groups.set(month, [...(groups.get(month) ?? []), row]);
+            }
+            const months = [...groups].map(([month, articles]) => {
+                const body = monthTemplate.cloneNode() as HTMLElement;
+                const heading = monthTemplate.rows[0].cloneNode(true) as HTMLElement;
+                const [name, year] = heading.querySelectorAll("[data-month-heading] span");
+                name.textContent = month
+                    ? new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" }).format(new Date(month))
+                    : "";
+                year.textContent = month.slice(0, 4);
+                body.append(heading, ...articles);
+                return body;
+            });
+            [...table.tBodies].forEach((body) => body.remove());
+            table.append(...months);
+            headers.forEach((header) => {
+                header.setAttribute("aria-sort", header.dataset.sort === key ? direction : "none");
+            });
+        };
 
         const activeDomain = new URLSearchParams(window.location.search).get("domain");
         if (activeDomain) {
@@ -146,12 +184,23 @@ const months = [
                 if (origin) domainLink.href = origin;
                 banner.classList.remove("hidden");
             }
-            document.querySelectorAll<HTMLElement>("[data-month]").forEach((month) => {
-                const items = [...month.querySelectorAll<HTMLElement>("[data-domain]")];
-                const others = items.filter((item) => item.dataset.domain !== activeDomain);
-                others.forEach((item) => (item.style.display = "none"));
-                if (others.length === items.length) month.style.display = "none";
+            rows = rows.filter((row) => row.dataset.domain === activeDomain);
+        }
+
+        headers.forEach((header) => {
+            header.querySelector("button")!.addEventListener("click", () => {
+                const direction = header.getAttribute("aria-sort") === "descending" ? "ascending" : "descending";
+                showSorted(header.dataset.sort as SortKey, direction);
+                // Remembered, so the order survives opening an article or filtering by source.
+                localStorage.setItem("sort", `${header.dataset.sort} ${direction}`);
             });
+        });
+
+        const [key, direction] = (localStorage.getItem("sort") ?? "").split(" ");
+        if ((key === "published" || key === "added") && (direction === "ascending" || direction === "descending")) {
+            showSorted(key, direction);
+        } else if (activeDomain) {
+            showSorted("added", "descending");
         }
     </script>
     </div>
