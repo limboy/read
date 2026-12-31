@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "A Rocket To Nowhere",
+      "summary": "Born from Cold War compromises, the Space Shuttle became an expensive dead end in low orbit while robotic probes quietly did the real exploring."
+    },
+    "zh": {
+      "title": "通往虚无的火箭",
+      "summary": "航天飞机是冷战政治与预算妥协的畸形产物：设计危险、维护昂贵，且被困在近地轨道，与空间站构成了昂贵的自我证明闭环。它吞噬了NASA一半预算，却只在近地轨道原地打转，而真正带来突破性科学探索的，始终是那些无人探测器。"
+    }
+  },
+  "link": "https://idlewords.com/2005/08/a_rocket_to_nowhere.htm"
+}

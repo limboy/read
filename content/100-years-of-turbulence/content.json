@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "100 Years of Turbulence",
+      "summary": "The Wright brothers made history with powered flight, only to stall innovation in bitter patent wars—revealing how patents can hinder real progress."
+    },
+    "zh": {
+      "title": "动荡的一百年",
+      "summary": "莱特兄弟凭借科学方法开创了动力飞行，却因痴迷专利诉讼陷入长年内耗，甚至让美国航空业一度落后于欧洲。本文通过莱特兄弟与柯蒂斯的专利战争，反思专利制度如何从保护创新沦为扼杀创新的枷锁，并揭示了重大技术进步往往始于放下专利纷争的历史规律。"
+    }
+  },
+  "link": "https://idlewords.com/2003/12/100_years_of_turbulence.htm"
+}

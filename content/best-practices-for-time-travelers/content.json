@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Best Practices for Time Travelers",
+      "summary": "Inspired by the famous John Titor hoax, this witty guide reveals how to convincingly pose as a time traveler on the internet."
+    },
+    "zh": {
+      "title": "时间旅行者最佳实践",
+      "summary": "取材于著名的约翰·提托（John Titor）时间旅行者骗局，本文以幽默风趣的笔调，戏谑总结了在互联网上伪装成未来人的“最佳实践”：从巧借平行宇宙规避预言失灵，到搬出真实物理与Unix 2038问题以假乱真，读来让人忍俊不禁。"
+    }
+  },
+  "link": "https://idlewords.com/2003/09/best_practices_for_time_travelers.htm"
+}
