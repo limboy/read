@@ -156,7 +156,11 @@ function ParallelContent({
       />
       <div>
         {rows.map((row, index) => (
-          <div className="bilingual-row" key={index}>
+          <div
+            className="bilingual-row"
+            data-continues={row.continues}
+            key={index}
+          >
             <div
               className="prose bilingual-cell"
               lang="en"

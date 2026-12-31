@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { pairBlocks, splitHtmlBlocks } from "./bilingual-align.ts";
+import {
+  pairBlocks,
+  splitFootnotes,
+  splitHtmlBlocks,
+  splitListItems,
+  splitQuote,
+} from "./bilingual-align.ts";
 
 const en = (words: number) => `<p>${"word ".repeat(words)}</p>`;
 const zh = (chars: number) => `<p>${"字".repeat(chars)}</p>`;
@@ -53,4 +59,105 @@ test("keeps everything after an attribute that contains markup", () => {
   );
   assert.equal(blocks.length, 2);
   assert.equal(blocks[1].html, "<p>After</p>");
+});
+
+test("pairs lists item by item, nested items included", () => {
+  const rows = pair(
+    [`<ul><li>${"word ".repeat(60)}<ul><li>One</li><li>Two</li></ul></li><li>Last</li></ul>`],
+    [`<ul><li>${"字".repeat(100)}<ul><li>一</li><li>二</li></ul></li><li>末</li></ul>`],
+  );
+  assert.equal(rows.length, 4);
+  assert.deepEqual(
+    rows.slice(1).map((row) =>
+      [row.original, row.translation].map((h) => h.replace(/<[^>]*>/g, "")),
+    ),
+    [["One", "一"], ["Two", "二"], ["Last", "末"]],
+  );
+  assert.deepEqual(rows.map((row) => row.continues), [true, true, true, undefined]);
+});
+
+test("list parts keep their level and number", () => {
+  const parts = splitListItems(
+    '<ol start="3"><li id="a">A<ul><li>B</li></ul>tail</li><li><p>C</p></li></ol>',
+  );
+  assert.deepEqual(
+    parts.map((part) => part.html),
+    [
+      '<ol data-list-part start="3"><li value="3" id="a">A</li></ol>',
+      '<ol data-list-part start="3"><li data-continued value="3"><ul><li>B</li></ul></li></ol>',
+      '<ol data-list-part start="3"><li data-continued value="3">tail</li></ol>',
+      '<ol data-list-part start="3"><li value="4"><p>C</p></li></ol>',
+    ],
+  );
+});
+
+test("pairs quotes paragraph by paragraph", () => {
+  const rows = pair(
+    [`<blockquote>\n${en(60)}\n${en(1)}\n${en(90)}\n</blockquote>`],
+    [`<blockquote>\n${zh(110)}\n${zh(2)}\n${zh(170)}\n</blockquote>`],
+  );
+  assert.deepEqual(rows.map((row) => row.continues), [true, true, undefined]);
+  assert.equal(
+    rows[1].translation,
+    `<blockquote data-quote-part="paragraph">${zh(2)}</blockquote>`,
+  );
+});
+
+test("quote parts say what follows them", () => {
+  const parts = splitQuote(
+    "<blockquote><p>A</p><ul><li>B</li><li>C</li></ul><p>D</p></blockquote>",
+  );
+  assert.deepEqual(
+    parts.map((part) => part.html.match(/data-quote-part="(\w+)"/)?.[1]),
+    ["paragraph", "item", "paragraph", "end"],
+  );
+});
+
+test("a quote with loose text stays whole", () => {
+  const quote = "<blockquote>Loose<p>A</p></blockquote>";
+  assert.deepEqual(splitQuote(quote).map((part) => part.html), [quote]);
+});
+
+test("splits footnotes into notes, with the heading on the first", () => {
+  const parts = splitFootnotes(
+    '<section data-footnotes="" class="footnotes"><h2 id="footnote-label">Footnotes</h2>\n<ol>\n<li id="fn-1">\n<p>A</p>\n</li>\n<li id="fn-2">\n<p>B</p>\n</li>\n</ol>\n</section>',
+  );
+  assert.deepEqual(
+    parts.map((part) => part.html),
+    [
+      '<section data-footnotes="" class="footnotes"><h2 id="footnote-label">Footnotes</h2><ol data-list-part><li value="1" id="fn-1"><p>A</p></li></ol></section>',
+      '<section data-notes-continued data-footnotes="" class="footnotes"><ol data-list-part><li value="2" id="fn-2"><p>B</p></li></ol></section>',
+    ],
+  );
+});
+
+test("pairs footnotes note by note", () => {
+  const notes = (items: string[]) =>
+    `<section data-footnotes="" class="footnotes"><h2>Notes</h2><ol>${items.map((item) => `<li>${item}</li>`).join("")}</ol></section>`;
+  const rows = pair(
+    [notes([en(40), en(5), en(80)])],
+    [notes([zh(75), zh(9), zh(150)])],
+  );
+  assert.deepEqual(rows.map((row) => row.continues), [true, true, undefined]);
+  assert.ok(rows[2].original.includes('value="3"'));
+  assert.ok(rows[2].translation.includes('value="3"'));
+});
+
+test("pairs footnotes by label, whatever their length", () => {
+  const notes = (side: string, items: Record<string, string>) =>
+    `<section data-footnotes="" class="footnotes"><h2>Notes</h2><ol>${Object.entries(
+      items,
+    )
+      .map(([label, text]) => `<li id="${side}-user-content-fn-${label}">${text}</li>`)
+      .join("")}</ol></section>`;
+  const rows = pair(
+    [notes("en", { a: en(20), b: en(200), d: en(20) })],
+    [notes("zh", { a: zh(300), b: zh(4), c: zh(40), d: zh(40) })],
+  );
+  const labels = (html: string) =>
+    [...html.matchAll(/user-content-fn-(\w+)/g)].map((match) => match[1]).join();
+  assert.deepEqual(
+    rows.map((row) => [labels(row.original), labels(row.translation)]),
+    [["a", "a"], ["b", "b"], ["", "c"], ["d", "d"]],
+  );
 });

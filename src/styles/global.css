@@ -176,7 +176,9 @@
         background: var(--faint);
     }
 
-    &:last-child {
+    /* Parts of one list, quote or footnotes bring their own space. */
+    &:last-child,
+    &[data-continues] {
         padding-bottom: 0;
     }
 
@@ -534,6 +536,50 @@
 
 .bilingual-cell .footnotes {
     margin-top: 0;
+
+    /* One row per note, with the rule above the first only. */
+    &[data-notes-continued] {
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+/* Lists are cut into one row per item. A nested item brings along the items it
+   sits in, for the indent only. */
+.bilingual-cell [data-list-part] {
+    margin-bottom: 0;
+}
+
+.bilingual-cell [data-continued] {
+    list-style: none;
+
+    & > :is(ol, ul) {
+        margin-top: 0;
+    }
+}
+
+/* Quotes are cut the same way. Each part reaches down to the next one, whichever
+   language is longer, so the bar beside the quote has no gaps. */
+.bilingual-cell:has(> [data-quote-part]) {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+.bilingual-cell [data-quote-part] {
+    margin-block: 0;
+
+    &:last-child:not([data-quote-part="end"]) {
+        flex-grow: 1;
+    }
+
+    &[data-quote-part="paragraph"] {
+        padding-bottom: 1.1em;
+    }
+
+    &[data-quote-part="end"]:not(:last-child) {
+        margin-bottom: 1.5em;
+    }
 }
 
 /* ---------- Callouts ---------- */
