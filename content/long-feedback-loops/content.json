@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "long feedback loops",
+      "summary": "Tight feedback loops speed up early learning, but true mastery means enduring the incoherent slog of long feedback loops after the thrill fades."
+    },
+    "zh": {
+      "title": "长反馈循环",
+      "summary": "紧凑的反馈循环能带来快速进步的快感，适合入门阶段；但进入熟练期后，这类反馈逐渐失效，刺激感也会消退，创作中期往往混乱而枯燥。作者结合 Brian Lui、弗洛伊德与佛学视角，探讨为何真正的精通必须熬过漫长的反馈循环，借由习惯与外部支持突破平台期。"
+    }
+  },
+  "link": "https://www.avabear.xyz/p/long-feedback-loops"
+}

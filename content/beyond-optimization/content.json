@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Beyond optimization",
+      "summary": "Ava Huang traces Silicon Valley from 2010s apps to AI labs shaped by effective altruism, asking whether utilitarian optimization is enough."
+    },
+    "zh": {
+      "title": "超越优化",
+      "summary": "Ava Huang 回顾了硅谷从反主流文化、2010年代消费级应用到由有效利他主义深刻塑造的 AI 实验室的演变历程。文章反思了技术如何改变我们的注意力与道德观念，探讨在“技术社会不透明性”与古德哈特定律日益凸显的当下，仅靠功利主义式的优化逻辑是否足以应对 AI 带来的未来挑战。"
+    }
+  },
+  "link": "https://theexistentialhope.substack.com/p/beyond-optimization"
+}
