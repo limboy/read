@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "The fourth age of personal computing",
+      "summary": "Entering the fourth age of personal computing: asking AI agents to pool their own logs previews a protean computer that reshapes itself for you."
+    },
+    "zh": {
+      "title": "个人计算的第四个时代",
+      "summary": "个人计算正迈入第四个时代——“千变计算机”。继个人电脑、互联网电脑和智能手机之后，作者在尝试让不同 AI 智能体汇总共享对话日志时发现，真正的变化在于构建方式：如今我们只需向电脑提出需求，就能让它重塑自己，变成我们想要的专属工具。"
+    }
+  },
+  "link": "https://www.robinsloan.com/lab/fourth-age-computing/"
+}
