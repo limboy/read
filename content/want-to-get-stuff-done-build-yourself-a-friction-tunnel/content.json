@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Want to Get Stuff Done? Build Yourself a “Friction Tunnel”",
+      "summary": "When tech removes all resistance, focus suffers. Here's why adding intentional friction—like using a 2012 MacBook Pro—helps reclaim creative work."
+    },
+    "zh": {
+      "title": "想把事做成？给自己建一条“摩擦隧道”",
+      "summary": "当数字界面把一切变得过于顺滑，我们更容易滑向无意识的消遣，而 AI 则可能进一步消解创作本身。作者从流媒体、社交媒体和 WordPress 的 AI 文本生成功能出发，主张在日常计算中重新引入“摩擦力”，甚至启用旧款 2012 MacBook Pro 来隔离干扰、找回专注与意图。"
+    }
+  },
+  "link": "https://tedium.co/2023/06/10/productivity-friction-theory/"
+}

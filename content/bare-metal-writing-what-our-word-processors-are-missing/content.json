@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Bare-Metal Writing: What Our Word Processors Are Missing",
+      "summary": "From IBM's Jim Henson ad to Electric Pencil and WordStar, Tedium revisits early word processors to see what useful ideas modern writing apps lost."
+    },
+    "zh": {
+      "title": "裸机写作：我们的文字处理器缺少了什么",
+      "summary": "从 IBM 磁带打字机与 Jim Henson 的诡异广告《纸张爆炸》，到 Joan Didion 形容如雕塑般的电脑写作体验，再到 Electric Pencil 与 WordStar 等早期先驱，本文回溯文字处理器的演变，探寻现代写作工具在桌面出版浪潮中遗失了哪些好设计。"
+    }
+  },
+  "link": "https://tedium.co/2016/08/18/bare-metal-writing-word-processor-history/"
+}

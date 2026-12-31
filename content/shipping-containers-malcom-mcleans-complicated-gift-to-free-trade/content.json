@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Shipping Containers: Malcom McLean’s Complicated Gift To Free Trade",
+      "summary": "How trucking pioneer Malcom McLean merged trucks and ships into container shipping—reshaping global freight and giving Docker its metaphor."
+    },
+    "zh": {
+      "title": "集装箱：马尔科姆·麦克莱恩献给自由贸易的复杂礼物",
+      "summary": "从北卡罗来纳州受限的交通环境中走出，卡车运输先驱 Malcom McLean 将卡车与轮船结合并申请专利，开创了集装箱航运时代。这一创意重塑了全球货运体系，成为 Docker 等软件的“容器化”隐喻，也给自由贸易留下了复杂而深远的影响。"
+    }
+  },
+  "link": "https://tedium.co/2025/12/09/shipping-container-history/"
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Planned Obsolescence: We’re Killing Old Technology With New Technology",
+      "summary": "From AirPods to HP TouchPads and ChromeOS, sealed batteries and expiring updates turn usable devices into bricks, threatening tech preservation."
+    },
+    "zh": {
+      "title": "计划性报废：我们正在用新技术扼杀旧技术",
+      "summary": "从 AirPods、HP TouchPad 到只有 6.5 年自动更新的 ChromeOS，无法自行更换的锂电池衰减与不断缩短的软件支持周期，正在把本可继续使用的设备变成“砖头”。新技术不断挤压旧硬件与老电脑的生存空间，让科技保存变得愈发艰难。"
+    }
+  },
+  "link": "https://tedium.co/2019/09/03/planned-obsolescence-technology-problem/"
+}

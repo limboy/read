@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Second Sleep History: A Tale of Medieval Insomniacs",
+      "summary": "Before artificial light, people slept in two blocks split by a midnight waking hour. How segmented sleep worked—and why modernity erased it."
+    },
+    "zh": {
+      "title": "第二段睡眠史：中世纪失眠者的故事",
+      "summary": "前工业时代的欧洲人普遍采用“分段式睡眠”：先睡三四小时“第一觉”，午夜醒来聊天、劳作、祈祷或读书一小时以上，再睡“第二觉”。随着煤气路灯与白炽灯普及，人造光延长了白昼，这一古老节律逐渐消逝。而生物钟实验显示，受试者连续四周每天置身14小时黑暗后，会自然恢复两段睡眠。"
+    }
+  },
+  "link": "https://tedium.co/2020/10/30/segmented-sleep-history/"
+}
