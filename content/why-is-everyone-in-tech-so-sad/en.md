@@ -2,7 +2,7 @@
 
 On a recent morning commute, I sat on a train in one of those awkward four-person configurations with a shared table. Across from me sat a typical commuter: early 30s, slacks, dress shirt, dirty white sneakers, hair a little disheveled, AirPods in, basking in the glow of an open MacBook.
 
-For over half an hour, I listened to this young man as he was on a call explaining, in painfully monotone detail, EBITDAs, margin expansion opportunities, cost structures, ARR, etc. On and on he went until the screeching of the train’s brakes signaled our arrival at the final station. But as everyone else around us began shuffling to disembark, I watched the man begin digging frantically through a leather bag at his side. Intriguing! I wondered what he’d pull out. A copy of “ [Atomic Habits](https://jamesclear.com/atomic-habits) ”? A framed portrait of Gary V? A Mac mini running OpenClaw?
+For over half an hour, I listened to this young man as he was on a call explaining, in painfully monotone detail, EBITDAs, margin expansion opportunities, cost structures, ARR, etc. On and on he went until the screeching of the train’s brakes signaled our arrival at the final station. But as everyone else around us began shuffling to disembark, I watched the man begin digging frantically through a leather bag at his side. Intriguing! I wondered what he’d pull out. A copy of “[Atomic Habits](https://jamesclear.com/atomic-habits)”? A framed portrait of Gary V? A Mac mini running OpenClaw?
 
 None of the above. Instead, he took out two long knitting needles. Between them dangled a mound of pink yarn. He explained to me that he was making a winter hat for a niece. And for the first time that morning, I noticed a glint of pride and excitement in his eyes.
 
@@ -24,7 +24,7 @@ To that I say: fair enough. But this sweeping disenchantment begs a fascinating 
 
 ## Workism: Praise Thee
 
-In 2019, Derek Thompson wrote in The Atlantic about “ [American Workism](https://www.theatlantic.com/ideas/archive/2019/02/religion-workism-making-americans-miserable/583441/) ” where he described a trend among Knowledge Workers, particularly in the U.S., of increasingly seeking fulfillment, community and a sense of meaning from work that previous generations had garnered from religion. As Thompson wrote, Workism is “emotional — even spiritual. The best-educated and highest-earning Americans, who can have whatever they want, have chosen the office for the same reason that devout Christians attend church on Sundays: It’s where they feel most themselves.”
+In 2019, Derek Thompson wrote in The Atlantic about “[American Workism](https://www.theatlantic.com/ideas/archive/2019/02/religion-workism-making-americans-miserable/583441/)” where he described a trend among Knowledge Workers, particularly in the U.S., of increasingly seeking fulfillment, community and a sense of meaning from work that previous generations had garnered from religion. As Thompson wrote, Workism is “emotional — even spiritual. The best-educated and highest-earning Americans, who can have whatever they want, have chosen the office for the same reason that devout Christians attend church on Sundays: It’s where they feel most themselves.”
 
 People have long held careers from which they’ve derived a deep sense of meaning. Traditionally, we’ve referred to those careers as *vocations*: a calling, a way of life. More than a job: a purpose.
 
