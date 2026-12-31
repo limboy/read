@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "How not to forget what matters",
+      "summary": "Insights fade fast amid daily noise. How the Roman practice of hypomnēmata turns fleeting epiphanies into character through daily meditation."
+    },
+    "zh": {
+      "title": "如何不忘记真正重要的事",
+      "summary": "我们常因顿悟而短暂振奋，却很快被日常噪音淹没，回到老样子——拉丁语称之为 stultitia。光有领悟不足以重塑品格，就像只靠决心学不会弹钢琴。古罗马人用 hypomnēmata 笔记法应对此事：收集触动自己的引言、原则与故事，每日挑选贴合当下处境的片段沉思，将真理逐渐转化为品格。"
+    }
+  },
+  "link": "https://www.henrikkarlsson.xyz/p/hypomnemata"
+}
