@@ -325,7 +325,7 @@ async function fetchViaFirecrawl(fetchUrl) {
     throw new Error('FIRECRAWL_API_KEY is not set.');
   }
 
-  const res = await fetch('https://api.firecrawl.dev/v1/scrape', {
+  const res = await fetch('https://api.firecrawl.dev/v2/scrape', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -345,7 +345,8 @@ async function fetchViaFirecrawl(fetchUrl) {
     throw new Error('Firecrawl response did not include markdown content.');
   }
 
-  const title = data?.data?.metadata?.title || '';
+  // v2 metadata fields can be a string or an array of strings.
+  const title = [data?.data?.metadata?.title].flat()[0] || '';
   const sourceUrl = data?.data?.metadata?.sourceURL || fetchUrl;
 
   // Normalize into the same reader-style header format defuddle.md returns,
