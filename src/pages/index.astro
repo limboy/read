@@ -111,7 +111,8 @@ const months = [
                                             <time datetime={series.date}>
                                                 {formatDate(series.date, {
                                                     month: "short",
-                                                    day: "numeric",
+                                                    // The day is unknown in dates like "2023-07".
+                                                    day: series.date.length > 7 ? "numeric" : undefined,
                                                     year: "numeric",
                                                 })}
                                             </time>

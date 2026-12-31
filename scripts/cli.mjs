@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { findArticleDate } from './article-date.mjs';
 import { TASKS_DIR, printTasks, readOutput, resetDir, writeTask } from './ai-tasks.mjs';
 
 // .env is optional: it only holds the key for the Firecrawl fetch fallback.
@@ -79,6 +80,8 @@ function parseFrontmatter(markdown) {
         metadata.title = line.slice(6).trim();
       } else if (line.startsWith('URL Source:')) {
         metadata.source = line.slice(11).trim();
+      } else if (line.startsWith('Published Time:')) {
+        metadata.published = line.slice(15).trim();
       } else if (line.startsWith('Markdown Content:')) {
         bodyIndex = i + 1;
         break;
@@ -192,7 +195,10 @@ function prepareImport(markdownResponse, { fallbackTitle, originalSource, source
   const englishTitle = metadata.title || extractTitleFromMarkdown(body) || fallbackTitle || 'Untitled';
   const sourceLink = metadata.source || metadata.url || metadata.link || originalSource;
 
+  const date = findArticleDate({ published: metadata.published || metadata.date, url: sourceLink, body });
+
   console.log(`-> Extracted English Title: "${englishTitle}" (${sourceDescription})`);
+  console.log(`-> Article date: ${date || 'not found, the import date will be used'}`);
   
   const slug = slugify(englishTitle);
   if (!slug) {
@@ -236,7 +242,7 @@ function prepareImport(markdownResponse, { fallbackTitle, originalSource, source
   fs.writeFileSync(path.join(jobDir, 'en.md'), cleanEnglishMd, 'utf-8');
   fs.writeFileSync(
     path.join(jobDir, 'job.json'),
-    JSON.stringify({ title: englishTitle, link: sourceLink, translations }, null, 2) + '\n',
+    JSON.stringify({ title: englishTitle, link: sourceLink, date, translations }, null, 2) + '\n',
     'utf-8'
   );
 
@@ -270,7 +276,7 @@ function finishImport(slug, { force } = {}) {
   if (slug !== slugify(slug) || !fs.existsSync(jobPath)) {
     throw new Error(`No prepared import named "${slug}". Run the import command first.`);
   }
-  const { title: englishTitle, link: sourceLink, translations } = JSON.parse(fs.readFileSync(jobPath, 'utf-8'));
+  const { title: englishTitle, link: sourceLink, date, translations } = JSON.parse(fs.readFileSync(jobPath, 'utf-8'));
   const cleanEnglishMd = fs.readFileSync(path.join(jobDir, 'en.md'), 'utf-8');
 
   console.log(`[3/3] Assembling content/${slug}...`);
@@ -306,7 +312,8 @@ function finishImport(slug, { force } = {}) {
 
   // Format content.json metadata
   const contentJson = {
-    date: new Date().toISOString().split('T')[0],
+    // The article's own date (YYYY-MM when the day is unknown), or the import date.
+    date: date || new Date().toISOString().split('T')[0],
     i18n: {
       en: { title: englishTitle, summary: summaries.en_summary },
       zh: { title: chineseTitle, summary: summaries.zh_summary }
@@ -354,10 +361,11 @@ async function fetchViaFirecrawl(fetchUrl) {
   // v2 metadata fields can be a string or an array of strings.
   const title = [data?.data?.metadata?.title].flat()[0] || '';
   const sourceUrl = data?.data?.metadata?.sourceURL || fetchUrl;
+  const published = [data?.data?.metadata?.publishedTime ?? data?.data?.metadata?.['article:published_time']].flat()[0] || '';
 
   // Normalize into the same reader-style header format defuddle.md returns,
   // so it flows through the shared parseFrontmatter() logic downstream.
-  return `Title: ${title}\nURL Source: ${sourceUrl}\nMarkdown Content:\n${markdown}`;
+  return `Title: ${title}\nURL Source: ${sourceUrl}\nPublished Time: ${published}\nMarkdown Content:\n${markdown}`;
 }
 
 // Fetch the page from this machine and extract it with the defuddle package.
