@@ -1,0 +1,15 @@
+{
+  "date": "2018-11-24",
+  "added": "2026-12-31T11:55:27Z",
+  "i18n": {
+    "en": {
+      "title": "Navigating the high seas",
+      "summary": "With only a 12-mile horizon, early sailors relied on the sky—using Polaris, the Sun, and sighting tools to determine direction and latitude."
+    },
+    "zh": {
+      "title": "在公海上航行",
+      "summary": "远洋航行最大的挑战不是风暴或坏血病，而是知道自己身在何处。站在百英尺高的瞭望台上，地平线也不过12英里远。本文带你了解早期水手如何在看不到陆地时，借助北极星、太阳、指南针，以及十字杖、星盘等观测工具，以天空为参照确定方向与纬度，并揭示达到精确导航所需的严苛测量精度。"
+    }
+  },
+  "link": "https://blog.rootsofprogress.org/navigating-the-high-seas"
+}

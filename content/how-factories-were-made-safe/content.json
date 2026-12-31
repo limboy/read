@@ -1,0 +1,15 @@
+{
+  "date": "2021-09-12",
+  "added": "2026-12-31T11:55:27Z",
+  "i18n": {
+    "en": {
+      "title": "How factories were made safe",
+      "summary": "Iron and steel fatalities fell nearly 90% from 1907 to 2019. Explore early factory hazards, liability lessons, and the lack of systems thinking."
+    },
+    "zh": {
+      "title": "工厂是如何变得安全的",
+      "summary": "从1907年每十万名全职工人约220人死亡，到2019年下降近90%至26.3人，钢铁行业的安全巨变折射出进步带来的新风险与应对之道。工业革命大幅提升了生产率，却也带来无防护机械、高压锅炉与高温金属等致命隐患。而高事故率的根源，在于缺乏系统性思维，将安全责任归于工人个人。"
+    }
+  },
+  "link": "https://blog.rootsofprogress.org/history-of-factory-safety"
+}

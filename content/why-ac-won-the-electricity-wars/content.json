@@ -1,0 +1,15 @@
+{
+  "date": "2019-03-09",
+  "added": "2026-12-31T11:55:27Z",
+  "i18n": {
+    "en": {
+      "title": "Why AC won the Electricity Wars",
+      "summary": "Despite Thomas Edison's backing, DC was doomed from the start: its half-mile limit lost to AC's long-distance transmission and Tesla's AC motor."
+    },
+    "zh": {
+      "title": "交流电为何赢得电力战争",
+      "summary": "19世纪末的“电流大战”中，直流电虽有爱迪生力挺，却从一开始就注定败北。文章回顾电池、发电机与白炽灯的发展，剖析电力如何迈向集中供电：面对输电损耗造成的半英里半径限制，特斯拉发明的多相交流电机抹平了直流电的动力优势，而交流电破解远距离输电难题的能力，最终确立了它作为电力标准的地位。"
+    }
+  },
+  "link": "https://blog.rootsofprogress.org/why-ac-won"
+}

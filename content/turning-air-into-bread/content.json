@@ -1,0 +1,15 @@
+{
+  "date": "2017-08-12",
+  "added": "2026-12-31T11:55:27Z",
+  "i18n": {
+    "en": {
+      "title": "Turning air into bread",
+      "summary": "How the Haber-Bosch process turned air into ammonia for fertilizer and explosives, saving billions from famine while prolonging World War I."
+    },
+    "zh": {
+      "title": "化空气为面包",
+      "summary": "植物生长离不开固氮，但天然鸟粪与智利硝石资源有限，19世纪末世界一度面临饥荒危机。本文回顾哈伯与博施如何克服氮气三键的化学难题，突破高温高压与催化剂瓶颈，发明从空气中合成氨的哈伯-博施法。它不仅制成廉价化肥养活了数十亿人，也成为炸药原料，延长了一战并助长了希特勒的崛起。"
+    }
+  },
+  "link": "https://blog.rootsofprogress.org/turning-air-into-bread"
+}

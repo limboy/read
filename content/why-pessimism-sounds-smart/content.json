@@ -1,0 +1,15 @@
+{
+  "date": "2022-04-25",
+  "added": "2026-12-31T11:55:27Z",
+  "i18n": {
+    "en": {
+      "title": "Why pessimism sounds smart",
+      "summary": "Pessimism sounds smart by sticking to known limits, while optimism bets on unknown breakthroughs driven by human agency, not luck."
+    },
+    "zh": {
+      "title": "为什么悲观主义听起来很聪明",
+      "summary": "悲观论之所以听起来聪明，是因为它只依赖已知资源与成熟技术；乐观则需要相信尚未诞生的突破。从石油峰值到技术 S 曲线瓶颈，历史一再证明新思路与替代方案会开辟全新领域。持续进步并非侥幸碰运气，而是源于人类作为“通用解释者”的能动性与主动选择——进步能否延续，最终取决于我们自己。"
+    }
+  },
+  "link": "https://blog.rootsofprogress.org/why-pessimism-sounds-smart"
+}

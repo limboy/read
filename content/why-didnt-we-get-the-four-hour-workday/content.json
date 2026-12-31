@@ -1,0 +1,15 @@
+{
+  "date": "2023-01-06",
+  "added": "2026-12-31T11:55:27Z",
+  "i18n": {
+    "en": {
+      "title": "Why didn't we get the four-hour workday?",
+      "summary": "Why didn't 1930s forecasts of a 15-hour week come true? We traded extra leisure for new goods, better jobs, longer schooling, and retirement."
+    },
+    "zh": {
+      "title": "为什么我们没迎来四小时工作日？",
+      "summary": "1930年代，凯恩斯、富勒等人纷纷预言未来每周只需工作15小时，甚至每天2小时。为何40小时工作制仍是主流？文章回顾了这些预测，并指出生产力红利被用于消费新商品与改善生活，加上脑力工作增多、假期拉长，以及求学与退休制度出现，终身总工时其实已大幅下降。"
+    }
+  },
+  "link": "https://blog.rootsofprogress.org/the-four-hour-workday-prediction"
+}
