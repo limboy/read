@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Notes on Puzzles",
+      "summary": "Chess grandmasters spend 4x longer disproving their ideas than finding them. Why falsification excels in puzzles, yet can stall startups."
+    },
+    "zh": {
+      "title": "关于谜题的札记",
+      "summary": "国际象棋特级大师会花四倍于寻找走法的时间来试图证伪自己的想法，而业余棋手往往急于落子。本文从解谜出发，探讨证伪思维的威力，也指出在创业等没有标准答案、且信念影响成败的现实场景中，过度怀疑反而可能让人错失机会，以及解题书自带“必有答案”这一前提所带来的隐蔽错觉。"
+    }
+  },
+  "link": "https://nabeelqu.substack.com/p/notes-on-puzzles"
+}

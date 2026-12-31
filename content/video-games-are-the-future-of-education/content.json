@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Video Games are the Future of Education",
+      "summary": "What you learn yourself sticks; rigid schooling rarely does. Why video games and simulations build deeper intuition than lectures and exams."
+    },
+    "zh": {
+      "title": "电子游戏是教育的未来",
+      "summary": "真正留下来的往往是自学的内容，而非传统学校的灌输。文章从国际象棋的“力线”直觉和费曼的身体模拟切入，对比应试教育死记硬背的弊端，再以《宝可梦》和《坎巴拉太空计划》为例，论证电子游戏和模拟环境如何带来深层理解，并预测它们将成为未来教育的核心。"
+    }
+  },
+  "link": "https://nabeelqu.substack.com/p/education"
+}

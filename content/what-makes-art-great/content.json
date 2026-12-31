@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "What Makes Art Great?",
+      "summary": "Why is Shakespeare great while AI writing feels dull? An essay on how surprise, high information, and violated expectations define great art."
+    },
+    "zh": {
+      "title": "是什么造就了伟大的艺术？",
+      "summary": "为什么莎士比亚令人着迷，而AI写作却往往平淡无奇？本文从美学与信息论出发，探讨伟大艺术的核心——“意外感”。作者结合弗拉·安杰利科的画作、托尔斯泰的陌生化手法，以及《麦克白》《哈姆雷特》中的意外用词与句法，剖析高信息密度与打破大脑预测如何造就动人的作品。"
+    }
+  },
+  "link": "https://nabeelqu.substack.com/p/what-makes-art-great"
+}

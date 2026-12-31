@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "The Serendipity Machine",
+      "summary": "Practical rules for turning Twitter into a serendipity machine: curate a high-signal feed, use search filters, and tweet as a free option."
+    },
+    "zh": {
+      "title": "机缘制造机",
+      "summary": "作者分享将 Twitter 打造成“机缘巧合机器”的实战法则：如何从优质索引账号出发筛选信息流、果断屏蔽情绪噪音、善用搜索过滤器挖掘宝藏内容，以及克服表达焦虑，把发推文当作低成本高上限的“免费期权”和公开笔记，从而吸引同频好友并激发长文写作灵感。"
+    }
+  },
+  "link": "https://nabeelqu.substack.com/p/the-serendipity-machine"
+}
