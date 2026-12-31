@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Becoming perceptive",
+      "summary": "Perception is a controlled hallucination. Learn how to see through mental models, catch prediction errors, and build feedback loops with reality."
+    },
+    "zh": {
+      "title": "变得敏锐",
+      "summary": "感知本质上是大脑“受控的幻觉”：它会预测现实并过滤微小误差，使人困于既有心智模型。本文结合马斯洛对自我实现者的观察，探讨如何通过主动假设自己是错的、追问反常细节，并借助绘画、写作和检验理解等紧凑反馈循环，看穿自身预设、更清晰地洞察真实世界。"
+    }
+  },
+  "link": "https://www.henrikkarlsson.xyz/p/perceptive"
+}
