@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Scott And Scurvy",
+      "summary": "How did Scott's 1911 expedition lose an 18th-century scurvy cure? Lemon-to-lime swaps and steam power helped erase it for fifty years."
+    },
+    "zh": {
+      "title": "斯科特与坏血病",
+      "summary": "18世纪英国海军已凭柠檬汁根除坏血病，为何1911年斯科特的南极探险队却毫无防备？本文回溯了柠檬与青柠的混淆、蒸汽船掩盖问题及血液“酸中毒”假说，剖析意外与技术进步如何在五十年间让既有的疗法失传，直至1932年维生素C被分离，真正病因才被重新发现。"
+    }
+  },
+  "link": "https://idlewords.com/2010/03/scott_and_scurvy.htm"
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Dabblers And Blowhards",
+      "summary": "A programmer and former oil painter dismantles Paul Graham's Hackers and Painters, arguing coding is engineering and critiquing his art claims."
+    },
+    "zh": {
+      "title": "半吊子与吹嘘者",
+      "summary": "一位兼具职业油画背景的程序员发文反驳保罗·格雷厄姆《黑客与画家》的核心论点。作者指出，编程必须服从客观约束与实际功能，本质上更接近工程而非绘画；所谓“都是创作者”的比喻空洞无物，既忽略了两者截然不同的目的与方法，其关于绘画史与技法的诸多论断也失实颇多。"
+    }
+  },
+  "link": "https://idlewords.com/2005/04/dabblers_and_blowhards.htm"
+}

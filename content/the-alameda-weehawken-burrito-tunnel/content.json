@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "The Alameda-Weehawken Burrito Tunnel",
+      "summary": "How a 2,500-mile gravity tunnel begun in 1913 for mail shoots flash-frozen Mission burritos from San Francisco to New York in 42 minutes."
+    },
+    "zh": {
+      "title": "阿拉米达-威霍肯卷饼隧道",
+      "summary": "阿拉米达-威霍肯卷饼隧道将旧金山Mission区的现做卷饼经气动管送至转运站，液氮速冻后经电磁加速射入近真空直线隧道，借重力42分钟直达东海岸。这条始建于1913年的2500英里巨型隧道原为跨洲邮递而建，1933年通车却因航空邮件兴起于1936年停运，随后引发种种改造设想。"
+    }
+  },
+  "link": "https://idlewords.com/2007/04/the_alameda_weehawken_burrito_tunnel.htm"
+}

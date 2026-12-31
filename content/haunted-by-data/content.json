@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Haunted By Data",
+      "summary": "Comparing personal data to radioactive waste, this 2015 talk warns how lasting records outlive companies and empower future surveillance."
+    },
+    "zh": {
+      "title": "被数据纠缠",
+      "summary": "这篇 2015 年的演讲将个人数据比作放射性核废料：它不像“数据湖”那样无害，而是会在企业消亡后长期留存。无论是琐碎的行踪记录，还是曾经无害的言行，一旦落入未来政府或监控者手中，都可能成为长期伤害个人的武器，而盲目收集数据正是在为大规模监控铺路。"
+    }
+  },
+  "link": "https://idlewords.com/talks/haunted_by_data.htm"
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Remarks at the SASE Panel On The Moral Economy of Tech",
+      "summary": "A programmer critiques how treating the world as software breeds hubris, selfish leverage, control fantasies, and surveillance capitalism."
+    },
+    "zh": {
+      "title": "在 SASE“科技的道德经济”专题讨论会上的发言",
+      "summary": "一名程序员在2016年SASE会议上剖析科技行业的思维弊病：把现实世界当作软件去优化，助长了盲目自信、宏大方案执念、利己主义与无需担责的控制幻想，甚至让机器学习沦为偏见的“洗钱工具”。这种冲动最终催生了监控资本主义，以工业化规模收割个人数据，彻底动摇了原有的隐私与同意观念。"
+    }
+  },
+  "link": "https://idlewords.com/talks/sase_panel.htm"
+}

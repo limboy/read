@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Notes From Atop the AI Summit",
+      "summary": "At Cornell's AI summit, Maciej Ceglowski argues AI destroys proof of effort and reality, warning of a new medieval trust order."
+    },
+    "zh": {
+      "title": "AI 峰会之巅笔记",
+      "summary": "程序员兼作家 Maciej Ceglowski 回顾康奈尔大学 AI 峰会发言：类比 90 年代互联网，他指出 AI 瓦解了写作的“努力证明”与影像文本的“现实证明”，将社会推向依赖人身担保的中世纪式信任结构，并揭示了 AI 编程使用者与人文学者间的认知鸿沟。"
+    }
+  },
+  "link": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm"
+}

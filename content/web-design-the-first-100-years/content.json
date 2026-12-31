@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Web Design: The First 100 Years",
+      "summary": "Using a parable of the Boeing 747, supersonic dreams, and the 787, this 2014 web design talk asks what happened to the future."
+    },
+    "zh": {
+      "title": "网页设计：最初的 100 年",
+      "summary": "这篇整理自 2014 年网页设计演讲的文章以航空史寓言开篇：从伊尔-62、作为超音速客机过渡品的波音 747（逾 7.5 万张手绘图纸与全尺寸胶合板模型），到六十年代对速度指数级增长的狂热预期，再到六十年后飞得比 707 还慢的 787，追问曾经的未来究竟去了哪里。"
+    }
+  },
+  "link": "https://idlewords.com/talks/web_design_first_100_years.htm"
+}

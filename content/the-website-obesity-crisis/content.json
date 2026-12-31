@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "The Website Obesity Crisis",
+      "summary": "A 2015 talk exposing absurd web bloat, arguing text-based sites shouldn't outweigh Russian novels—yet even anti-bloat articles top War and Peace."
+    },
+    "zh": {
+      "title": "网站肥胖危机",
+      "summary": "这篇 2015 年的演讲探讨以文字为主的网页为何日益臃肿，并提出幽默标尺：文字网站的体积不应超过俄罗斯文学名著。现实却充满讽刺——单条推文已大过《大师与玛格丽特》，当地新闻仅 JS 就超过普鲁斯特的九卷巨著，连警告网页过大的文章也比《战争与和平》更沉重。"
+    }
+  },
+  "link": "https://idlewords.com/talks/website_obesity.htm"
+}

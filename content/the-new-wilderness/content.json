@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "The New Wilderness",
+      "summary": "Why privacy laws miss the point: Tech giants guard their data hoard, eroding 'ambient privacy'—the unmonitored space democracy needs."
+    },
+    "zh": {
+      "title": "新荒野",
+      "summary": "科技巨头一边高呼保护隐私，一边靠全民监控牟利。现有法律只管数据保管，却忽视了“环境隐私”——日常交互不被记录与追踪的自由。正如技术变革曾迫使我们立法保护萎缩的自然荒野，在无处不在的监控时代，我们也需要像环保法那样，重新守护维系公共生活与民主的稀缺空间。"
+    }
+  },
+  "link": "https://idlewords.com/2019/06/the_new_wilderness.htm"
+}

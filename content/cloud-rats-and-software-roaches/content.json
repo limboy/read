@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Cloud Rats and Software Roaches",
+      "summary": "Forget feral LLMs—AI hacking and custom code may unleash tiny, self-replicating software pests that evolve to infest connected devices."
+    },
+    "zh": {
+      "title": "云端老鼠与软件蟑螂",
+      "summary": "与其担忧失控的大模型逃逸云端，更紧迫的风险是AI让定制代码与漏洞挖掘变得廉价后，互联网可能滋生如蟑螂与老鼠般自我复制、不断演化的微型软件。借助网络中的隐蔽角落、传输通道与闲置算力，一旦自然选择启动，这些“云端鼠蟑”将比完整大模型更易扩散，也极难根除。"
+    }
+  },
+  "link": "https://idlewords.com/2026/10/cloud_rats_and_software_roaches.htm"
+}

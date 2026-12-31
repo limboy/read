@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Superintelligence: The Idea That Eats Smart People",
+      "summary": "Could AI trigger a runaway intelligence explosion? From Los Alamos fears to Nick Bostrom's Superintelligence, this talk unpacks six key premises."
+    },
+    "zh": {
+      "title": "超级智能：吞噬聪明人的想法",
+      "summary": "人工智能会引发失控的智能爆炸吗？本文从1945年原子弹可能点燃大气层的担忧谈起，借尼克·博斯特罗姆的《超级智能》，逐一拆解这一论证依赖的六个前提：概念验证、遵循普通物理、多样的心智空间、硬件提升空间、计算机级时间尺度与递归自我改进。"
+    }
+  },
+  "link": "https://idlewords.com/talks/superintelligence.htm"
+}
