@@ -261,6 +261,7 @@ function MultiLayout({
           onViewChange={handleViewChange}
           link={series.link}
           author={series.author}
+          demos={series.demos}
         />
       </div>
     );

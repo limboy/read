@@ -161,3 +161,21 @@ test("pairs footnotes by label, whatever their length", () => {
     [["a", "a"], ["b", "b"], ["", "c"], ["d", "d"]],
   );
 });
+
+test("a demo gets a row of its own and keeps the text around it in step", () => {
+  const demo = (name: string) =>
+    `<div data-demo="${name}"><div data-id="${name}"></div></div>`;
+  // The translation merges the first two paragraphs.
+  const original = [en(30), en(30), demo("gears"), en(60), demo("spring")];
+  const translation = [zh(115), demo("gears"), zh(115), demo("spring")];
+  const rows = pair(original, translation);
+  assert.deepEqual(
+    rows.filter((row) => row.demo),
+    ["gears", "spring"].map((name) => ({
+      original: demo(name),
+      translation: demo(name),
+      demo: true,
+    })),
+  );
+  assert.deepEqual(rows[2], { original: en(60), translation: zh(115) });
+});

@@ -6,9 +6,11 @@ interface Props {
 	ogTitle?: string;
 	description?: string;
 	lang?: string;
+	/** Public folder of the article's interactive demos, for their styles. */
+	demos?: string;
 }
 
-const { title, ogTitle = title, description, lang = "en" } = Astro.props;
+const { title, ogTitle = title, description, lang = "en", demos } = Astro.props;
 ---
 
 <!doctype html>
@@ -41,6 +43,7 @@ const { title, ogTitle = title, description, lang = "en" } = Astro.props;
 				}
 			})();
 		</script>
+		{demos && <link rel="stylesheet" href={`${demos}/article.css`} />}
 	</head>
 	<body>
 		<slot />

@@ -11,6 +11,8 @@ export interface BilingualRow {
   translation: string;
   /** The next row carries on the same list, quote or footnotes. */
   continues?: true;
+  /** Both sides are the same interactive demo, which is shown once. */
+  demo?: true;
 }
 
 const VOID_TAGS = new Set([
@@ -243,7 +245,8 @@ function visibleText(html: string): string {
 }
 
 function createBlock(html: string, kind = getBlockKind(html)): HtmlBlock {
-  const text = visibleText(html);
+  // The captions inside a demo are not running text.
+  const text = kind.startsWith("demo-") ? "" : visibleText(html);
   // Weighed per character: parts of a translation, such as references, are
   // often left in English.
   const cjk = text.match(/[\u3000-\u9fff\uff00-\uffef]/g)?.length ?? 0;
@@ -256,6 +259,8 @@ function getBlockKind(html: string): string {
   if (/^h[1-6]$/.test(tagName)) return "heading";
   if (tagName === "ul" || tagName === "ol" || tagName === "dl") return "list";
   if (tagName === "p" && /<img\b/.test(html)) return "image";
+  const demo = html.match(/^<div data-demo="([^"]+)"/)?.[1];
+  if (demo) return `demo-${demo}`;
   return tagName;
 }
 
@@ -277,6 +282,8 @@ const TEXT_KINDS = new Set([
 function kindCost(a: string, b: string): number {
   if (a === b) return 0;
   if (a.startsWith("note-") && b.startsWith("note-")) return Infinity;
+  // A demo only ever belongs with itself.
+  if (a.startsWith("demo-") || b.startsWith("demo-")) return Infinity;
   const isItemA = a.startsWith("item-");
   const isItemB = b.startsWith("item-");
   // List items at different levels.
@@ -344,7 +351,14 @@ function isList(block: HtmlBlock): boolean {
 }
 
 function toRow({ original, translation }: BlockPair): BilingualRow {
-  return { original: joinHtml(original), translation: joinHtml(translation) };
+  const row = {
+    original: joinHtml(original),
+    translation: joinHtml(translation),
+  };
+  const isDemo = [original, translation].every(
+    (blocks) => blocks.length === 1 && blocks[0].kind.startsWith("demo-"),
+  );
+  return isDemo ? { ...row, demo: true } : row;
 }
 
 function alignBlocks(

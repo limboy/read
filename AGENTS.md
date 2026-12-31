@@ -23,6 +23,16 @@ When asked to import or translate a URL or a Markdown file:
 
 If the `subagent` tool is not available, stop and say the project must be opened in Raku.
 
+### Articles from ciechanow.ski
+
+`import:url` keeps their interactive demos: `scripts/ciechanowski.mjs` converts the page and
+saves the demo files under `public/demos/<slug>/`, and `src/lib/demos.ts` runs them. It has only
+been used on Mechanical Watch, and stops with an error on markup it does not know. Extend the
+converter then, rather than passing `--service`, which would silently drop the demos.
+
+Colored names match parts in the drawings. Before running the finish command, check that each
+one is translated the same way in every output file.
+
 ## Fill in missing summaries
 
 Run `npm run generate:summaries`, delegate the task files the same way, then run

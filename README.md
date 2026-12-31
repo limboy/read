@@ -65,6 +65,9 @@ the hosted defuddle.md service (rate limited), then Firecrawl. Pass
 `--service=defuddle`, `--service=defuddle.md`, or `--service=firecrawl` to use only
 that one.
 
+Articles from ciechanow.ski skip those services and keep their interactive demos, whose
+scripts and models are saved under `public/demos/<slug>/`.
+
 Two optional settings can go in `.env`: `FIRECRAWL_API_KEY`, used only when neither
 defuddle option can fetch a page, and `TRANSLATION_CHUNK_SIZE`, the number of
 characters per translation task (default 15,000).

@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { pairBlocks, splitHtmlBlocks } from "@/lib/bilingual-align";
 import type { FileContent } from "@/lib/content";
+import { showDemos } from "@/lib/demos";
 import type { Lang } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 import { MarkdownContent, prepareMarkdownHtml } from "./MarkdownContent";
@@ -66,6 +67,7 @@ export function BilingualMarkdownContent({
   onViewChange,
   link,
   author,
+  demos,
 }: {
   original: FileContent;
   translation: FileContent;
@@ -74,11 +76,19 @@ export function BilingualMarkdownContent({
   onViewChange: (view: BilingualView) => void;
   link?: string;
   author?: string;
+  demos?: string;
 }) {
   const active = language === "zh" ? translation : original;
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Before painting, so that the demos never show up empty.
+  useLayoutEffect(() => {
+    if (!demos || !rootRef.current) return;
+    return showDemos(rootRef.current, demos);
+  }, [demos, active, parallel]);
 
   return (
-    <div>
+    <div ref={rootRef}>
       <ViewSwitch
         views={["en", "zh"]}
         active={language}
@@ -155,24 +165,35 @@ function ParallelContent({
         hideContent
       />
       <div>
-        {rows.map((row, index) => (
-          <div
-            className="bilingual-row"
-            data-continues={row.continues}
-            key={index}
-          >
+        {rows.map((row, index) =>
+          row.demo ? (
             <div
-              className="prose bilingual-cell"
-              lang="en"
-              dangerouslySetInnerHTML={{ __html: row.original }}
+              className="bilingual-row"
+              data-demo-row
+              key={index}
+              dangerouslySetInnerHTML={{
+                __html: row.original + row.translation,
+              }}
             />
+          ) : (
             <div
-              className="prose bilingual-cell"
-              lang="zh-Hans"
-              dangerouslySetInnerHTML={{ __html: row.translation }}
-            />
-          </div>
-        ))}
+              className="bilingual-row"
+              data-continues={row.continues}
+              key={index}
+            >
+              <div
+                className="prose bilingual-cell"
+                lang="en"
+                dangerouslySetInnerHTML={{ __html: row.original }}
+              />
+              <div
+                className="prose bilingual-cell"
+                lang="zh-Hans"
+                dangerouslySetInnerHTML={{ __html: row.translation }}
+              />
+            </div>
+          ),
+        )}
       </div>
     </>
   );

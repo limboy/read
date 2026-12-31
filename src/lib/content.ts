@@ -70,6 +70,8 @@ export interface MultiSeries {
   isBilingual?: boolean;
   link?: string;
   author?: string;
+  /** Public folder with the scripts of the article's interactive demos. */
+  demos?: string;
 }
 
 export interface SubdirsSeries {
@@ -401,6 +403,7 @@ export async function loadSeries(slug: string, activePath?: string): Promise<Ser
         isBilingual,
         link: seriesLink,
         author: isBilingualOnly ? seriesMeta.author : undefined,
+        demos: isBilingualOnly ? seriesMeta.demos : undefined,
       };
     }
 

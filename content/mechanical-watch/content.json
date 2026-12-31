@@ -1,0 +1,16 @@
+{
+  "date": "2022-05-04",
+  "i18n": {
+    "en": {
+      "title": "Mechanical Watch",
+      "summary": "Explore how a battery-free mechanical watch movement works via interactive, color-coded demos covering its core parts, mainspring, and barrel."
+    },
+    "zh": {
+      "title": "机械表",
+      "summary": "无需电池与电子元件，机械表如何让秒针按正确节奏持续转动？本文通过可拖拽调整视角、支持滑块查看内部且以颜色标记部件的交互演示，带你探索表壳内的机芯与七大核心计时组件，并从动力源头讲起，解析发条、发条盒与发条轴等机械结构如何储存并释放能量。"
+    }
+  },
+  "author": "Bartosz Ciechanowski",
+  "demos": "/demos/mechanical-watch",
+  "link": "https://ciechanow.ski/mechanical-watch/"
+}

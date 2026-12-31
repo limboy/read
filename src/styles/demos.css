@@ -1,0 +1,197 @@
+/* Interactive demos of imported articles. The controls follow the source site's base.css,
+   whose scripts create them; public/demos/<slug>/article.css adds colors and sizes.
+   :where() keeps these rules weak enough for that file to override. */
+
+[data-demo] {
+    margin-block: 1.75rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: start;
+}
+
+/* A demo waiting to be shown elsewhere, and the text for the other animation state. */
+.bilingual-row [data-demo] ~ [data-demo],
+[data-caption]:not([class]),
+:root:not([data-demos-paused]) [data-demo-when="paused"],
+:root[data-demos-paused] [data-demo-when="playing"] {
+    display: none;
+}
+
+[data-demo] [data-caption] {
+    background: color-mix(in srgb, var(--background) 80%, transparent);
+}
+
+[data-demo-action] {
+    cursor: pointer;
+    color: var(--primary);
+    text-decoration: underline dotted;
+    text-underline-offset: 0.22em;
+
+    &:hover {
+        text-decoration-style: solid;
+    }
+}
+
+/* Side by side, a demo spans both columns and interrupts the rule between them. */
+.bilingual-row[data-demo-row] {
+    display: block;
+
+    &::after {
+        display: none;
+    }
+}
+
+:where([data-demo]) {
+    & .drawer_container {
+        position: relative;
+        width: 100%;
+        margin-inline: auto;
+        user-select: none;
+        -webkit-user-select: none;
+
+        &::after {
+            content: "";
+            display: block;
+            padding-top: 66%;
+        }
+    }
+
+    & .ratio_40::after {
+        padding-top: 40%;
+    }
+
+    & .ratio_50::after {
+        padding-top: 50%;
+    }
+
+    & .ratio_60::after {
+        padding-top: 60%;
+    }
+
+    & .ratio_100::after {
+        padding-top: 100%;
+    }
+
+    & .canvas_container {
+        position: absolute;
+        inset: 0;
+        cursor: move;
+    }
+
+    & .non_selectable {
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    /* Room for controls that the scripts have yet to add. */
+    & [data-id*="_sl"] {
+        min-height: 25px;
+        /* The knob is centered on the top edge. */
+        margin-top: 2.25rem;
+    }
+
+    & [data-id*="_sl"] + [data-id*="_sl"] {
+        margin-top: 1.75rem;
+    }
+
+    & [data-id*="_seg"] {
+        min-height: 60px;
+        /* Padding, because article.css sets the margins. */
+        padding-top: 20px;
+    }
+
+    & .slider_container {
+        /* Leaves room for half a knob at either end. */
+        max-width: min(380px, 100% - 40px);
+        margin: 0 auto;
+        padding-bottom: 25px;
+    }
+
+    & .long_slider .slider_container {
+        max-width: min(600px, 100% - 40px);
+    }
+
+    & .slider_left_gutter,
+    & .slider_right_gutter,
+    & .slider_knob {
+        position: absolute;
+        background: #777;
+    }
+
+    & .slider_left_gutter,
+    & .slider_right_gutter {
+        top: -2px;
+        height: 4px;
+        border-radius: 2px;
+    }
+
+    & .slider_right_gutter {
+        opacity: 0.2;
+    }
+
+    & .slider_knob {
+        top: -20px;
+        left: -20px;
+        width: 40px;
+        height: 40px;
+        border-radius: 20px;
+        cursor: grab;
+        touch-action: none;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    & .segmented_control_container {
+        position: relative;
+        height: 40px;
+        border-radius: 10px;
+        background: #e4e4e4;
+    }
+
+    & .segmented_control_on,
+    & .segmented_control_off {
+        position: absolute;
+        height: 36px;
+        border-radius: 7px;
+        font-size: 1.125rem;
+        font-weight: 500;
+        line-height: 36px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    & .segmented_control_on {
+        background: var(--background);
+    }
+
+    & .segmented_control_off:hover {
+        background: #eee;
+    }
+
+    & .play_pause_button,
+    & .restart_button {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 6px;
+        background: rgb(0 0 0 / 5%) url("/demos/play_pause.png") -44px 0 / 132px 44px no-repeat;
+        cursor: pointer;
+        touch-action: manipulation;
+
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+
+    & .play_pause_button.playing {
+        background-position: 0 0;
+    }
+
+    & .restart_button {
+        background-position: -88px 0;
+    }
+}

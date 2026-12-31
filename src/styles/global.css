@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 @import "photoswipe/style.css";
+@import "./demos.css";
 
 @custom-variant dark (&:is(.dark *));
 

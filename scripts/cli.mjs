@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { findArticleDate } from './article-date.mjs';
+import { importCiechanowski, isCiechanowskiUrl } from './ciechanowski.mjs';
 import { TASKS_DIR, printTasks, readOutput, resetDir, writeTask } from './ai-tasks.mjs';
 
 // .env is optional: it only holds the key for the Firecrawl fetch fallback.
@@ -156,7 +157,8 @@ Please follow these guidelines:
 2. Keep the translation natural, fluent, and idiomatic in Chinese.
 3. Do not translate code blocks, formulas, inline code, or link URLs unless they contain translatable text in labels.
 4. Translate everything. Do not summarize, shorten, or skip any part.
-5. Write ONLY the translated Markdown. Do not include any preamble, comments, or extra formatting (do not wrap in triple backticks unless the translated snippet itself requires it).`;
+5. Copy HTML tags and their attributes exactly as they are, and translate only the text between them. Keep every \`<div data-demo="...">\` line, in its place and on a single line.
+6. Write ONLY the translated Markdown. Do not include any preamble, comments, or extra formatting (do not wrap in triple backticks unless the translated snippet itself requires it).`;
 
 const SUMMARY_INSTRUCTIONS = `Based on the article in the source file, generate:
 1. A concise and engaging English summary (about 100-150 characters), suitable for an Open Graph description.
@@ -189,7 +191,7 @@ function extractJson(text) {
   }
 }
 
-function prepareImport(markdownResponse, { fallbackTitle, originalSource, sourceDescription }) {
+function prepareImport(markdownResponse, { fallbackTitle, originalSource, sourceDescription, details }) {
   // Parse frontmatter
   const { metadata, body } = parseFrontmatter(markdownResponse);
   const englishTitle = metadata.title || extractTitleFromMarkdown(body) || fallbackTitle || 'Untitled';
@@ -242,7 +244,7 @@ function prepareImport(markdownResponse, { fallbackTitle, originalSource, source
   fs.writeFileSync(path.join(jobDir, 'en.md'), cleanEnglishMd, 'utf-8');
   fs.writeFileSync(
     path.join(jobDir, 'job.json'),
-    JSON.stringify({ title: englishTitle, link: sourceLink, date, translations }, null, 2) + '\n',
+    JSON.stringify({ title: englishTitle, link: sourceLink, date, details, translations }, null, 2) + '\n',
     'utf-8'
   );
 
@@ -253,6 +255,13 @@ function countMatches(text, pattern) {
   return (text.match(pattern) || []).length;
 }
 
+// The demo lines without the text of their captions, which is all that translation may change.
+function demoMarkup(text) {
+  return (text.match(/^<div data-demo=.*$/gm) || [])
+    .map((line) => line.replace(/(<div data-caption="[^"]*">).*?(<\/div>)/g, '$1$2'))
+    .join('\n');
+}
+
 // Describes what looks wrong with a translated chunk, or returns '' when it looks complete.
 function checkTranslation(source, translated) {
   if (!translated) return 'output is missing or empty';
@@ -261,12 +270,15 @@ function checkTranslation(source, translated) {
   for (const [label, pattern] of [
     ['headings', /^#{1,6}\s/gm],
     ['links/images', /\]\(/g],
-    ['code fences', /^\s*(?:```|~~~)/gm]
+    ['code fences', /^\s*(?:```|~~~)/gm],
+    ['colored names', /<b class="color_/g],
+    ['demo buttons', /<button [^>]*data-demo-action=/g]
   ]) {
     const expected = countMatches(source, pattern);
     const actual = countMatches(translated, pattern);
     if (expected !== actual) return `source has ${expected} ${label}, output has ${actual}`;
   }
+  if (demoMarkup(source) !== demoMarkup(translated)) return 'a demo line was changed, moved or dropped';
   return '';
 }
 
@@ -276,7 +288,7 @@ function finishImport(slug, { force } = {}) {
   if (slug !== slugify(slug) || !fs.existsSync(jobPath)) {
     throw new Error(`No prepared import named "${slug}". Run the import command first.`);
   }
-  const { title: englishTitle, link: sourceLink, date, translations } = JSON.parse(fs.readFileSync(jobPath, 'utf-8'));
+  const { title: englishTitle, link: sourceLink, date, details, translations } = JSON.parse(fs.readFileSync(jobPath, 'utf-8'));
   const cleanEnglishMd = fs.readFileSync(path.join(jobDir, 'en.md'), 'utf-8');
 
   console.log(`[3/3] Assembling content/${slug}...`);
@@ -317,7 +329,8 @@ function finishImport(slug, { force } = {}) {
     i18n: {
       en: { title: englishTitle, summary: summaries.en_summary },
       zh: { title: chineseTitle, summary: summaries.zh_summary }
-    }
+    },
+    ...details
   };
   if (sourceLink) {
     contentJson.link = sourceLink;
@@ -414,6 +427,12 @@ async function importUrl(targetUrl, { service } = {}) {
   }
 
   console.log(`\n[1/3] Fetching content for: ${fetchUrl}...`);
+
+  if (!service && isCiechanowskiUrl(fetchUrl)) {
+    const { markdown, details } = await importCiechanowski(fetchUrl);
+    prepareImport(markdown, { originalSource: fetchUrl, sourceDescription: 'with its demos', details });
+    return;
+  }
 
   let markdownResponse;
   let sourceDescription;
