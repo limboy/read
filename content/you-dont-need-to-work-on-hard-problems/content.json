@@ -1,0 +1,15 @@
+{
+  "date": "2020-02-23",
+  "added": "2026-12-31T13:26:10Z",
+  "i18n": {
+    "en": {
+      "title": "You don't need to work on hard problems",
+      "summary": "School rewards chasing hard puzzles, not real impact. Simple fixes to important problems offer far more leverage—and turn out to be more fun."
+    },
+    "zh": {
+      "title": "你不必去做难题",
+      "summary": "学校只奖励解决定义清晰的难题，让许多聪明毕业生误以为技术越难越有价值，甚至把简单问题复杂化。但在真实世界里，目标模糊且回报差距悬殊。与其执着于高难度问题，不如聚焦真正重要的问题——用简单甚至“无聊”的技术快速解决，往往能撬动更大的影响力，而且其实更有趣。"
+    }
+  },
+  "link": "https://www.benkuhn.net/hard/"
+}

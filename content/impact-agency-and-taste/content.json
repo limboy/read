@@ -1,0 +1,15 @@
+{
+  "date": "2025-04-19",
+  "added": "2026-12-31T13:26:09Z",
+  "i18n": {
+    "en": {
+      "title": "Impact, agency, and taste",
+      "summary": "Among top engineers, leverage beats raw skill. This essay breaks down how agency and taste drive high-impact work, with lessons from Anthropic."
+    },
+    "zh": {
+      "title": "影响力、能动性与品味",
+      "summary": "在顶尖团队中，拉开差距的关键往往不再是技术能力，而是寻找高杠杆工作的能力。本文结合 Anthropic 的一线实践，拆解了高杠杆产出背后的两大核心——能动性与品味，并分享了如何从根本目标倒推、减少对许可的依赖，把非显而易见的高回报机会当作押注去推进。"
+    }
+  },
+  "link": "https://www.benkuhn.net/impact/"
+}

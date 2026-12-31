@@ -1,0 +1,15 @@
+{
+  "date": "2022-03-20",
+  "added": "2026-12-31T13:24:05Z",
+  "i18n": {
+    "en": {
+      "title": "Searching for outliers",
+      "summary": "From blog hits to income, heavy-tailed distributions drive life's biggest outcomes—learn why outliers matter and which mistakes to avoid."
+    },
+    "zh": {
+      "title": "寻找离群值",
+      "summary": "从写作150篇博客仅少数爆款出发，本文剖析重尾分布为何反直觉：在收入、粉丝与职业等重要领域，极少数异常值往往决定大部分结果。理解乘性过程与自我强化如何造就重尾，并借此避开抽样不足、低估上限与过早气馁三大误区，才能在寻找突破性结果时做出更明智的选择。"
+    }
+  },
+  "link": "https://www.benkuhn.net/outliers/"
+}

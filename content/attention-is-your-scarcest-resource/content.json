@@ -1,0 +1,15 @@
+{
+  "date": "2020-07-29",
+  "added": "2026-12-31T13:26:09Z",
+  "i18n": {
+    "en": {
+      "title": "Attention is your scarcest resource",
+      "summary": "You can only give 50%+ focus to one thing at a time. Guard your attention: care viscerally, monotask, evade obligations, and timebox chores."
+    },
+    "zh": {
+      "title": "注意力是你最稀缺的资源",
+      "summary": "知识工作的产出高度取决于专注度，但你一次只能对一件事投入超过50%的专注力。作者结合三次担任管理者的经历，阐释注意力为何是最稀缺的资源，并给出四个实用策略：发自内心地在意结果、坚持单任务推进、规避多余的对他人义务，以及用固定时间盒集中处理日常琐事。"
+    }
+  },
+  "link": "https://www.benkuhn.net/attention/"
+}
