@@ -1,8 +1,10 @@
 ---
 import { ChevronDown } from "lucide-react";
 import Layout from "../layouts/Layout.astro";
+import { buttonVariants } from "@/components/ui/button";
 import { getAllSeriesMeta } from "@/lib/content";
 import { titleLang } from "@/lib/lang";
+import { cn } from "@/lib/utils";
 
 const formatDate = (date: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(new Date(date));
@@ -20,13 +22,17 @@ const months = [
         <h1 class="text-2xl font-bold mb-8">Limboy's Reading List</h1>
         <p id="domain-filter-banner" class="hidden mb-6 text-sm text-muted-foreground">
             Filtered by{" "}
-            <span id="active-domain-text" class="font-mono"></span>
-            {" · "}
+            <a
+                id="active-domain-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono underline-offset-4 decoration-border [&[href]]:underline hover:decoration-foreground"
+            ></a>
             <a
                 href="/"
-                class="underline underline-offset-4 decoration-border hover:decoration-foreground"
+                class={cn(buttonVariants({ variant: "outline", size: "xs" }), "ml-2 align-middle")}
             >
-                clear filter
+                Clear filter
             </a>
         </p>
         {/* A table on large screens; below that, a plain list under month headings. */}
@@ -54,6 +60,7 @@ const months = [
                             return (
                                 <tr
                                     data-domain={series.domain ?? ""}
+                                    data-origin={series.origin}
                                     class="relative flex items-center border-border lg:table-row lg:border-b lg:align-top"
                                 >
                                     <td class="min-w-0 lg:py-3.5 lg:pr-8">
@@ -128,9 +135,14 @@ const months = [
         const activeDomain = new URLSearchParams(window.location.search).get("domain");
         if (activeDomain) {
             const banner = document.getElementById("domain-filter-banner");
-            const domainText = document.getElementById("active-domain-text");
-            if (banner && domainText) {
-                domainText.textContent = activeDomain;
+            const domainLink = document.querySelector<HTMLAnchorElement>("#active-domain-link");
+            if (banner && domainLink) {
+                domainLink.textContent = activeDomain;
+                // Only link to sites that are in the list, not to whatever the URL says.
+                const origin = document.querySelector<HTMLElement>(
+                    `[data-domain="${CSS.escape(activeDomain)}"]`,
+                )?.dataset.origin;
+                if (origin) domainLink.href = origin;
                 banner.classList.remove("hidden");
             }
             document.querySelectorAll<HTMLElement>("[data-month]").forEach((month) => {

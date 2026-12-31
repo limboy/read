@@ -548,6 +548,8 @@ export interface SeriesMeta {
   date?: string;
   author?: string;
   domain?: string;
+  /** Root URL of the source site; unlike `domain`, it keeps any `www.`. */
+  origin?: string;
 }
 
 export function getAllSeriesMeta(): SeriesMeta[] {
@@ -561,7 +563,9 @@ export function getAllSeriesMeta(): SeriesMeta[] {
 
     let title = meta.i18n?.en?.title || meta.title || slug;
     let title_zh = meta.i18n?.zh?.title || meta.title_zh;
-    const domain = getDomain(meta.link || meta.i18n?.link);
+    const link = meta.link || meta.i18n?.link;
+    const domain = getDomain(link);
+    const origin = domain ? new URL(link).origin : undefined;
 
     const type = categorize(seriesDir);
     let isSingleArticle = false;
@@ -594,6 +598,7 @@ export function getAllSeriesMeta(): SeriesMeta[] {
       createdAt,
       author,
       domain,
+      origin,
     };
   });
 
