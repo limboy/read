@@ -54,14 +54,14 @@ const hasEnTitle = series.title && series.title !== slug;
 const title = ((isZh || !hasEnTitle) && series.title_zh) ? series.title_zh : series.title;
 const ogTitle = isEnglishRoute ? series.title : (series.title_zh ?? series.title);
 const description = isEnglishRoute ? series.summary : (series.summary_zh ?? series.summary);
-const demos = series.type === 'multi' ? series.demos : undefined;
+const { demos, theme } = series.type === 'multi' ? series : {};
 const isBilingualArticle = series.type === 'multi' &&
   series.files.length === 2 &&
   series.files.some(file => file.filename.toLowerCase() === 'en.md') &&
   series.files.some(file => file.filename.toLowerCase() === 'zh.md');
 ---
 
-<Layout title={title} ogTitle={ogTitle} description={description} lang={isZh ? 'zh' : 'en'} demos={demos}>
+<Layout title={title} ogTitle={ogTitle} description={description} lang={isZh ? 'zh' : 'en'} demos={demos} theme={theme}>
   {isSubdirs ? (
     <SeriesContent client:load series={series} initialPath={initialPath} />
   ) : (

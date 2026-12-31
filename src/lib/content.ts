@@ -72,6 +72,8 @@ export interface MultiSeries {
   author?: string;
   /** Public folder with the scripts of the article's interactive demos. */
   demos?: string;
+  /** Set for articles whose colors only work on a black page. */
+  theme?: "dark";
 }
 
 export interface SubdirsSeries {
@@ -404,6 +406,7 @@ export async function loadSeries(slug: string, activePath?: string): Promise<Ser
         link: seriesLink,
         author: isBilingualOnly ? seriesMeta.author : undefined,
         demos: isBilingualOnly ? seriesMeta.demos : undefined,
+        theme: seriesMeta.theme,
       };
     }
 

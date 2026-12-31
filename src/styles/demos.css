@@ -11,17 +11,17 @@
 
 /* A demo waiting to be shown elsewhere, and the text for the other animation state. */
 .bilingual-row [data-demo] ~ [data-demo],
-[data-caption]:not([class]),
+[data-caption]:not([data-caption=""], [class]),
 :root:not([data-demos-paused]) [data-demo-when="paused"],
 :root[data-demos-paused] [data-demo-when="playing"] {
     display: none;
 }
 
-[data-demo] [data-caption] {
+[data-demo] [data-caption]:not([data-caption=""]) {
     background: color-mix(in srgb, var(--background) 80%, transparent);
 }
 
-[data-demo-action] {
+[data-demo-action]:not(.unit_switch) {
     cursor: pointer;
     color: var(--primary);
     text-decoration: underline dotted;
@@ -38,6 +38,12 @@
 
     &::after {
         display: none;
+    }
+
+    /* As wide as in a single language, or the largest would not fit the screen. */
+    & > [data-demo] {
+        max-width: 45rem;
+        margin-inline: auto;
     }
 }
 
@@ -56,6 +62,18 @@
         }
     }
 
+    & .ratio_20::after {
+        padding-top: 20%;
+    }
+
+    & .ratio_25::after {
+        padding-top: 25%;
+    }
+
+    & .ratio_30::after {
+        padding-top: 30%;
+    }
+
     & .ratio_40::after {
         padding-top: 40%;
     }
@@ -68,8 +86,32 @@
         padding-top: 60%;
     }
 
+    & .ratio_70::after {
+        padding-top: 70%;
+    }
+
+    & .ratio_80::after {
+        padding-top: 80%;
+    }
+
+    & .ratio_90::after {
+        padding-top: 90%;
+    }
+
     & .ratio_100::after {
         padding-top: 100%;
+    }
+
+    & .ratio_110::after {
+        padding-top: 110%;
+    }
+
+    & .ratio_120::after {
+        padding-top: 120%;
+    }
+
+    & .ratio_130::after {
+        padding-top: 130%;
     }
 
     & .canvas_container {
@@ -170,6 +212,18 @@
         background: #eee;
     }
 
+    & .dark .segmented_control_container {
+        background: #111;
+    }
+
+    & .dark .segmented_control_on {
+        background: #333;
+    }
+
+    & .dark .segmented_control_off:hover {
+        background: #222;
+    }
+
     & .play_pause_button,
     & .restart_button {
         position: absolute;
@@ -191,7 +245,132 @@
         background-position: 0 0;
     }
 
+    & .white {
+        background-color: rgb(255 255 255 / 8%);
+        background-image: url("/demos/play_pause_white.png");
+    }
+
     & .restart_button {
         background-position: -88px 0;
+    }
+}
+
+/* Tables that hold a demo are laid out by article.css alone. */
+:where([data-demo]) table {
+    margin-inline: auto;
+    border-collapse: collapse;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+
+    /* The longest number has to fit its column on a phone. */
+    @media (max-width: 40rem) {
+        & td.item_index {
+            padding-inline: 0.15em;
+            font-size: 0.75rem;
+        }
+    }
+}
+
+/* ---------- Text of these articles ---------- */
+
+/* Units: a word in one system is followed by its twin in the other. */
+.imperial_word,
+.show_imperial .metric_word,
+.tap_word {
+    display: none;
+}
+
+.show_imperial .imperial_word {
+    display: inline;
+}
+
+@media (pointer: coarse) {
+    .click_word {
+        display: none;
+    }
+
+    .tap_word {
+        display: inline;
+    }
+}
+
+.unit_switch {
+    padding-inline: 0.3em;
+    border-radius: 0.3em;
+    background: color-mix(in srgb, var(--foreground) 7%, transparent);
+    cursor: pointer;
+
+    &::after {
+        content: "⇅";
+        margin-left: 0.25em;
+        font-size: 0.75em;
+        opacity: 0.5;
+    }
+
+    &:hover {
+        background: color-mix(in srgb, var(--foreground) 14%, transparent);
+    }
+}
+
+/* Words in the colors of a scale, which article.css or the text itself sets. */
+.speed_gradient,
+.elevation_gradient,
+.gradient_word {
+    background: linear-gradient(to right, var(--colors)) text;
+    color: transparent;
+}
+
+/* Drawn on the page color of the source site. */
+.dashed_circle.dashed_circle::after {
+    background: var(--background);
+}
+
+:where(.equation) {
+    margin-block: 1.5rem;
+    overflow-x: auto;
+    padding-block: 0.25em;
+    font-size: 1.3em;
+    font-weight: 500;
+    line-height: 1.9;
+    text-align: center;
+    white-space: nowrap;
+
+    & sup,
+    & sub {
+        font-size: 0.6em;
+    }
+}
+
+:where(.equation_frac) {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1.5;
+
+    & > span {
+        display: block;
+    }
+
+    & > .equation_div_symbol {
+        height: 2px;
+        background: currentColor;
+        font-size: 0;
+    }
+}
+
+/* Articles whose colors were chosen for a black page. */
+:root.dark-article {
+    --background: #000;
+    --foreground: #ddd;
+    --muted-foreground: #a3a3a3;
+    --border: #333;
+    color-scheme: dark;
+
+    & :is(.prose, .bilingual-row) {
+        --muted: #1c1c1c;
+        --muted-foreground: #a3a3a3;
+        --faint: #808080;
+        --border: #333;
+        --primary: #ede4d1;
     }
 }

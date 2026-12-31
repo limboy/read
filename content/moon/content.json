@@ -1,0 +1,17 @@
+{
+  "date": "2024-12-17",
+  "i18n": {
+    "en": {
+      "title": "Moon",
+      "summary": "Explore the Moon's phases, path across the sky, hidden far side, gravity, ocean tides, and eclipses through interactive simulations."
+    },
+    "zh": {
+      "title": "月球",
+      "summary": "月球是地球最近的天体邻居，其盈亏与轨迹既熟悉又迷人。本文通过交互式模拟，带你从太空与地球不同视角观察月相变化、明暗界线移动、表面晃动与难以窥见的背面，并借助引力沙盒直观理解天体轨道运行、海洋潮汐与日食月食背后的原理。"
+    }
+  },
+  "author": "Bartosz Ciechanowski",
+  "demos": "/demos/moon",
+  "theme": "dark",
+  "link": "https://ciechanow.ski/moon/"
+}

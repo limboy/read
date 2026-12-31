@@ -8,13 +8,15 @@ interface Props {
 	lang?: string;
 	/** Public folder of the article's interactive demos, for their styles. */
 	demos?: string;
+	/** Shows the page in light text on black. */
+	theme?: "dark";
 }
 
-const { title, ogTitle = title, description, lang = "en", demos } = Astro.props;
+const { title, ogTitle = title, description, lang = "en", demos, theme } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class:list={[theme === "dark" && "dark-article"]}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -25,7 +27,7 @@ const { title, ogTitle = title, description, lang = "en", demos } = Astro.props;
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		<meta name="apple-mobile-web-app-title" content="Read" />
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content={theme === "dark" ? "#000000" : "#ffffff"} />
 		<meta name="generator" content={Astro.generator} />
 		
 		<title>{title}</title>
@@ -43,9 +45,10 @@ const { title, ogTitle = title, description, lang = "en", demos } = Astro.props;
 				}
 			})();
 		</script>
-		{demos && <link rel="stylesheet" href={`${demos}/article.css`} />}
 	</head>
 	<body>
+		{/* Here rather than in the head, where it would come before our own styles and lose to them. */}
+		{demos && <link rel="stylesheet" href={`${demos}/article.css`} />}
 		<slot />
 		<script is:inline>
 			// Cleanup stale service workers from previous PWA installation

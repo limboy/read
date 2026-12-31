@@ -466,7 +466,7 @@
         }
     }
 
-    & table {
+    & table:where(:not([data-demo] *)) {
         display: block;
         width: max-content;
         max-width: 100%;
@@ -478,7 +478,7 @@
         text-align: start;
     }
 
-    & :is(th, td) {
+    & :is(th, td):where(:not([data-demo] *)) {
         padding: 0.5rem 1.25rem 0.5rem 0;
         border-bottom: 1px solid var(--border);
         text-align: start;

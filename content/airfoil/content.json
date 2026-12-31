@@ -1,0 +1,16 @@
+{
+  "date": "2024-02-27",
+  "i18n": {
+    "en": {
+      "title": "Airfoil",
+      "summary": "Explore how airplanes fly through interactive demos covering airfoil shape, fluid properties, and clever ways to visualize invisible airflow."
+    },
+    "zh": {
+      "title": "翼型",
+      "summary": "是什么让飞机得以翱翔天空？本文通过一系列可交互的演示，从机翼横截面（翼型）的形状与姿态出发，探讨空气与其他流体的性质如何影响流动，并借由草叶、落叶引出速度箭头、示踪标记和流速场等可视化方法，带你直观理解看不见的气流运动。"
+    }
+  },
+  "author": "Bartosz Ciechanowski",
+  "demos": "/demos/airfoil",
+  "link": "https://ciechanow.ski/airfoil/"
+}

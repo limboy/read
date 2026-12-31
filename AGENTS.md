@@ -26,12 +26,13 @@ If the `subagent` tool is not available, stop and say the project must be opened
 ### Articles from ciechanow.ski
 
 `import:url` keeps their interactive demos: `scripts/ciechanowski.mjs` converts the page and
-saves the demo files under `public/demos/<slug>/`, and `src/lib/demos.ts` runs them. It has only
-been used on Mechanical Watch, and stops with an error on markup it does not know. Extend the
-converter then, rather than passing `--service`, which would silently drop the demos.
+saves the demo files under `public/demos/<slug>/`, and `src/lib/demos.ts` runs them. It has been
+used on Mechanical Watch, Moon and Airfoil, and stops with an error on markup it does not know.
+Extend the converter then, rather than passing `--service`, which would silently drop the demos.
 
-Colored names match parts in the drawings. Before running the finish command, check that each
-one is translated the same way in every output file.
+Colored names match parts in the drawings, so every part of an article has to translate them the
+same way. Before delegating, add a list of the article's terms and their translations to each
+`translate-*.task.md`. Before running the finish command, check that the outputs follow it.
 
 ## Fill in missing summaries
 

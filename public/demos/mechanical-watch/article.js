@@ -3266,7 +3266,7 @@ let gear_train5_explainers;
             ctx.lineJoin = "round";
             ctx.lineWidth = base_line_width;
 
-            ctx.font = font_size + "px IBM Plex Sans";
+            ctx.font = font_size + "px IBM Plex Sans, sans-serif";
             ctx.textAlign = "center";
             ctx.globalAlpha = 1.0;
             ctx.globalCompositeOperation = "source-over";
@@ -8441,7 +8441,7 @@ let gear_train5_explainers;
             this.set_paused(false);
 
         if (load_text)
-            document.fonts.load("10px IBM Plex Sans").then(function () { request_repaint() });
+            document.fonts.load("10px IBM Plex Sans, sans-serif").then(function () { request_repaint() });
 
         window.addEventListener("resize", this.on_resize, true);
         window.addEventListener("load", this.on_resize, true);

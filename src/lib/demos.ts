@@ -6,7 +6,7 @@
  * by side). So each demo exists once and moves to wherever it is currently visible.
  */
 
-type DemoActions = Record<string, ((value?: boolean) => void) | undefined>;
+type DemoActions = Record<string, ((value: boolean | Event) => void) | undefined>;
 
 /** Where each running demo currently is. */
 const homes = new Map<string, HTMLElement>();
@@ -23,7 +23,9 @@ function adopt(slot: HTMLElement) {
   for (const el of slot.querySelectorAll<HTMLElement>("[data-id]")) {
     el.id = el.dataset.id!;
   }
-  for (const el of captionsIn(slot)) el.classList.add(el.dataset.caption!);
+  for (const el of captionsIn(slot)) {
+    if (el.dataset.caption) el.classList.add(el.dataset.caption);
+  }
 }
 
 function placeDemos(root: HTMLElement) {
@@ -100,7 +102,8 @@ function runAction(event: MouseEvent) {
 
   const [name, value] = button.dataset.demoAction!.split(":");
   const action = (window as unknown as DemoActions)[name];
-  action?.(value === undefined ? undefined : value === "true");
+  // One of them expects the event that it would get as a click handler.
+  action?.(value === undefined ? event : value === "true");
   if (name === "global_animate") {
     document.documentElement.toggleAttribute("data-demos-paused", value === "false");
   }

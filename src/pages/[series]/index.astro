@@ -32,11 +32,11 @@ const isBilingualArticle = series.type === 'multi' &&
 const title = ((isBilingualArticle || !hasEnTitle) && series.title_zh) ? series.title_zh : series.title;
 const ogTitle = series.title_zh ?? series.title;
 const description = series.summary_zh ?? series.summary;
-const demos = series.type === 'multi' ? series.demos : undefined;
+const { demos, theme } = series.type === 'multi' ? series : {};
 const lang = ((isBilingualArticle || !hasEnTitle) && series.title_zh) ? 'zh' : 'en';
 ---
 
-<Layout title={title} ogTitle={ogTitle} description={description} lang={lang} demos={demos}>
+<Layout title={title} ogTitle={ogTitle} description={description} lang={lang} demos={demos} theme={theme}>
   {isSubdirs ? (
     <SeriesContent client:load series={series} />
   ) : (

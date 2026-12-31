@@ -157,7 +157,7 @@ Please follow these guidelines:
 2. Keep the translation natural, fluent, and idiomatic in Chinese.
 3. Do not translate code blocks, formulas, inline code, or link URLs unless they contain translatable text in labels.
 4. Translate everything. Do not summarize, shorten, or skip any part.
-5. Copy HTML tags and their attributes exactly as they are, and translate only the text between them. Keep every \`<div data-demo="...">\` line, in its place and on a single line.
+5. Copy HTML tags and their attributes exactly as they are, and translate only the text between them. Keep every line that starts with \`<div\` or \`<table\` in its place and on a single line.
 6. Write ONLY the translated Markdown. Do not include any preamble, comments, or extra formatting (do not wrap in triple backticks unless the translated snippet itself requires it).`;
 
 const SUMMARY_INSTRUCTIONS = `Based on the article in the source file, generate:
@@ -255,10 +255,12 @@ function countMatches(text, pattern) {
   return (text.match(pattern) || []).length;
 }
 
-// The demo lines without the text of their captions, which is all that translation may change.
-function demoMarkup(text) {
-  return (text.match(/^<div data-demo=.*$/gm) || [])
-    .map((line) => line.replace(/(<div data-caption="[^"]*">).*?(<\/div>)/g, '$1$2'))
+// Demos, tables and equations without the words in them, which are all that translation may change.
+function blockMarkup(text) {
+  return (text.match(/^<(?:div|table)\b.*$/gm) || [])
+    .map((line) => (line.startsWith('<table')
+      ? line.replace(/>[^<]+/g, '>')
+      : line.replace(/(<(div|td)\b[^>]* data-caption="[^"]*">).*?(<\/\2>)/g, '$1$3')))
     .join('\n');
 }
 
@@ -271,14 +273,15 @@ function checkTranslation(source, translated) {
     ['headings', /^#{1,6}\s/gm],
     ['links/images', /\]\(/g],
     ['code fences', /^\s*(?:```|~~~)/gm],
-    ['colored names', /<b class="color_/g],
+    ['colored names', /<b\b/g],
+    ['<span> tags', /<span\b/g],
     ['demo buttons', /<button [^>]*data-demo-action=/g]
   ]) {
     const expected = countMatches(source, pattern);
     const actual = countMatches(translated, pattern);
     if (expected !== actual) return `source has ${expected} ${label}, output has ${actual}`;
   }
-  if (demoMarkup(source) !== demoMarkup(translated)) return 'a demo line was changed, moved or dropped';
+  if (blockMarkup(source) !== blockMarkup(translated)) return 'a line with a demo, table or equation was changed, moved or dropped';
   return '';
 }
 
