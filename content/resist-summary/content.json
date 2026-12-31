@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-31",
+  "i18n": {
+    "en": {
+      "title": "Resist Summary",
+      "summary": "Summaries and AI save time but strip context and erode complex mental models. Favor primary sources, narrative, and attention to detail."
+    },
+    "zh": {
+      "title": "抗拒摘要",
+      "summary": "新闻、畅销非虚构乃至历史书，如今再叠加 AI，我们读的大多都是摘要。它能迅速给出答案，却剥离上下文，阻碍复杂心智模型与推理链的建立，削弱对细节的注意力，甚至驯化我们的提问方式。叙事与好写作都抗拒压缩：回到一手资料、亲身观察与完整故事，条件允许时，不妨走得慢一点。"
+    }
+  },
+  "link": "https://map.simonsarris.com/p/resist-summary"
+}
