@@ -1,9 +1,15 @@
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { TASKS_DIR, printTasks, readOutput, resetDir, writeTask } from './ai-tasks.mjs';
 
 // .env is optional: it only holds the key for the Firecrawl fetch fallback.
 if (fs.existsSync('.env')) process.loadEnvFile('.env');
+
+const execFileAsync = promisify(execFile);
+const DEFUDDLE_BIN = fileURLToPath(new URL('../node_modules/.bin/defuddle', import.meta.url));
 
 const FIRECRAWL_API_KEY = process.env.FIRECRAWL_API_KEY;
 const TRANSLATION_CHUNK_SIZE = readIntegerSetting('TRANSLATION_CHUNK_SIZE', 15_000, 1);
@@ -319,7 +325,7 @@ function finishImport(slug, { force } = {}) {
 `);
 }
 
-// Fetch markdown via the Firecrawl scrape API (fallback markdown service).
+// Fetch markdown via the Firecrawl scrape API (last resort: it costs credits and keeps more page clutter).
 async function fetchViaFirecrawl(fetchUrl) {
   if (!FIRECRAWL_API_KEY) {
     throw new Error('FIRECRAWL_API_KEY is not set.');
@@ -354,8 +360,24 @@ async function fetchViaFirecrawl(fetchUrl) {
   return `Title: ${title}\nURL Source: ${sourceUrl}\nMarkdown Content:\n${markdown}`;
 }
 
-// Fetch markdown via defuddle.md (default markdown service).
-async function fetchViaDefuddle(fetchUrl) {
+// Fetch the page from this machine and extract it with the defuddle package.
+async function fetchViaLocalDefuddle(fetchUrl) {
+  try {
+    const { stdout } = await execFileAsync(
+      DEFUDDLE_BIN,
+      ['parse', fetchUrl, '--markdown', '--frontmatter'],
+      { timeout: 60_000, maxBuffer: 50 * 1024 * 1024 }
+    );
+    return stdout;
+  } catch (error) {
+    if (error.code === 'ENOENT') throw new Error('defuddle is not installed. Run npm install.');
+    if (error.killed) throw new Error('Timed out.');
+    throw new Error(error.stderr?.trim().replace(/^Error:\s*/, '') || error.message);
+  }
+}
+
+// Fetch markdown via the hosted defuddle.md service, which is rate limited.
+async function fetchViaDefuddleMd(fetchUrl) {
   const defuddleUrl = `https://defuddle.md/${fetchUrl}`;
   const res = await fetch(defuddleUrl);
   if (!res.ok) {
@@ -364,11 +386,17 @@ async function fetchViaDefuddle(fetchUrl) {
   return res.text();
 }
 
-const MARKDOWN_SERVICES = ['defuddle', 'firecrawl'];
+// In the order they are tried.
+const MARKDOWN_SERVICES = {
+  'defuddle': { label: 'local defuddle', fetchMarkdown: fetchViaLocalDefuddle },
+  'defuddle.md': { label: 'defuddle.md', fetchMarkdown: fetchViaDefuddleMd },
+  'firecrawl': { label: 'Firecrawl', fetchMarkdown: fetchViaFirecrawl }
+};
+const SERVICE_NAMES = Object.keys(MARKDOWN_SERVICES);
 
 async function importUrl(targetUrl, { service } = {}) {
-  if (service && !MARKDOWN_SERVICES.includes(service)) {
-    throw new Error(`Unknown markdown service "${service}". Valid options: ${MARKDOWN_SERVICES.join(', ')}.`);
+  if (service && !SERVICE_NAMES.includes(service)) {
+    throw new Error(`Unknown markdown service "${service}". Valid options: ${SERVICE_NAMES.join(', ')}.`);
   }
 
   // Normalize URL
@@ -381,33 +409,23 @@ async function importUrl(targetUrl, { service } = {}) {
 
   let markdownResponse;
   let sourceDescription;
+  const failures = [];
 
-  if (service === 'defuddle') {
-    console.log(`Using defuddle.md (explicitly selected)...`);
-    markdownResponse = await fetchViaDefuddle(fetchUrl);
-    sourceDescription = 'via defuddle.md';
-  } else if (service === 'firecrawl') {
-    console.log(`Using Firecrawl (explicitly selected)...`);
-    markdownResponse = await fetchViaFirecrawl(fetchUrl);
-    sourceDescription = 'via Firecrawl';
-  } else {
-    // Default: defuddle.md first, falling back to Firecrawl.
+  for (const name of service ? [service] : SERVICE_NAMES) {
+    const { label, fetchMarkdown } = MARKDOWN_SERVICES[name];
+    console.log(`Trying ${label}...`);
     try {
-      console.log(`Trying defuddle.md...`);
-      markdownResponse = await fetchViaDefuddle(fetchUrl);
-      sourceDescription = 'via defuddle.md';
-    } catch (defuddleError) {
-      console.warn(`defuddle.md fetch failed: ${defuddleError.message}`);
-      console.log(`Falling back to Firecrawl...`);
-      try {
-        markdownResponse = await fetchViaFirecrawl(fetchUrl);
-        sourceDescription = 'via Firecrawl';
-      } catch (firecrawlError) {
-        throw new Error(
-          `Both markdown services failed. defuddle.md: ${defuddleError.message}; Firecrawl: ${firecrawlError.message}`
-        );
-      }
+      markdownResponse = await fetchMarkdown(fetchUrl);
+      sourceDescription = `via ${label}`;
+      break;
+    } catch (error) {
+      console.warn(`${label} failed: ${error.message}`);
+      failures.push(`${label}: ${error.message}`);
     }
+  }
+
+  if (!sourceDescription) {
+    throw new Error(`Could not fetch the page. ${failures.join('; ')}`);
   }
 
   prepareImport(markdownResponse, {
@@ -454,8 +472,8 @@ function printUsage() {
   console.error('  finish <slug> [--force] - Assemble the subagent outputs into content/<slug>');
   console.error('');
   console.error('Options:');
-  console.error(`  --service=<name>        - Markdown service to use for URL imports (${MARKDOWN_SERVICES.join(', ')}).`);
-  console.error('                            Defaults to trying defuddle first, falling back to firecrawl.');
+  console.error(`  --service=<name>        - Markdown service to use for URL imports (${SERVICE_NAMES.join(', ')}).`);
+  console.error('                            Defaults to trying them in that order.');
 }
 
 // Splits CLI args into positional args and `--flag`/`--flag=value` options.

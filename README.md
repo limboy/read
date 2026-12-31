@@ -60,8 +60,13 @@ For local files, the title is read from frontmatter or the first Markdown headin
 falling back to the filename. A `source`, `url`, or `link` frontmatter field is
 carried into `content.json` when present.
 
-Two optional settings can go in `.env`: `FIRECRAWL_API_KEY`, used only when
-defuddle.md cannot fetch a page, and `TRANSLATION_CHUNK_SIZE`, the number of
+URLs are fetched with the first of these that works: the local `defuddle` package,
+the hosted defuddle.md service (rate limited), then Firecrawl. Pass
+`--service=defuddle`, `--service=defuddle.md`, or `--service=firecrawl` to use only
+that one.
+
+Two optional settings can go in `.env`: `FIRECRAWL_API_KEY`, used only when neither
+defuddle option can fetch a page, and `TRANSLATION_CHUNK_SIZE`, the number of
 characters per translation task (default 15,000).
 
 ## 👀 Want to learn more?
