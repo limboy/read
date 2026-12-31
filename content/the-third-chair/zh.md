@@ -2,7 +2,7 @@
 
 [![](https://substackcdn.com/image/fetch/$s_!IhLe!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdafdc2d4-4607-4e47-bd44-13f552f6594b_960x720.jpeg)](https://substackcdn.com/image/fetch/$s_!IhLe!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdafdc2d4-4607-4e47-bd44-13f552f6594b_960x720.jpeg)
 
-_2月22日。_ 周三晚上，我去我们刚搬到岛上时所住村庄的商店办点事。因为还有些空闲时间，我去了图书馆。四年前，我曾常坐在那里写作，或者说，尝试写作。
+*2月22日。* 周三晚上，我去我们刚搬到岛上时所住村庄的商店办点事。因为还有些空闲时间，我去了图书馆。四年前，我曾常坐在那里写作，或者说，尝试写作。
 
 在丹麦，你可以用社保卡打开所有公共图书馆的门，所以尽管图书馆已经闭馆，我还是走了进去。书架上的灯亮了。这感觉就像进入了普鲁斯特式的记忆中。那陈旧、干燥的空气唤醒了我早已遗忘或压抑的情感。我想起了自己的孤独；我以一种当时我拒绝承认的无助感感受到了它。手里提着杂货站在那里，那种强烈的情感让我感到意外。那种觉得写作是不可能的、觉得我永远无法在这个世界上找到归属感、觉得除了我妻子之外，再也不会有人关心我、关心那些对我而言意义重大的事物的感受。
 
