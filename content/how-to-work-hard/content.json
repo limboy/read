@@ -1,0 +1,15 @@
+{
+  "date": "2021-06",
+  "added": "2026-12-31T13:00:08Z",
+  "i18n": {
+    "en": {
+      "title": "How to Work Hard",
+      "summary": "Great work needs talent, practice, and effort. Discover how to spot real work, pursue self-defined goals, and find your daily limit."
+    },
+    "zh": {
+      "title": "如何努力工作",
+      "summary": "杰出的工作离不开天赋、练习与努力，再聪明也无法跳过苦功。相比按部就班完成学校布置的任务，真正的考验是在没有外部目标时驱动自己：学会辨别“伪工作”并找到值得投入的真工作，再诚实地觉察产出质量的变化，摸索出每日投入的合理上限。"
+    }
+  },
+  "link": "https://paulgraham.com/hwh.html"
+}

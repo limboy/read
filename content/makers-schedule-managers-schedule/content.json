@@ -1,0 +1,15 @@
+{
+  "date": "2009-07",
+  "added": "2026-12-31T13:06:11Z",
+  "i18n": {
+    "en": {
+      "title": "Maker's Schedule, Manager's Schedule",
+      "summary": "Why one meeting can wreck a whole day: the clash between hourly manager schedules and half-day maker blocks, and how office hours ease the cost."
+    },
+    "zh": {
+      "title": "创造者日程，管理者日程",
+      "summary": "为什么程序员如此厌恶开会？文章区分了以小时切分的“管理者日程”与需要整块半天的“创造者日程”。一场会议足以切碎半天甚至影响全天，试探性“约咖啡”更是代价高昂。作者以 Y Combinator 为例，分享了用集中接待时段等方式缓冲冲突的做法，并呼吁管理者理解打断的真正代价。"
+    }
+  },
+  "link": "https://paulgraham.com/makersschedule.html"
+}

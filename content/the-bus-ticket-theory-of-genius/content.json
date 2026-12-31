@@ -1,0 +1,15 @@
+{
+  "date": "2019-11",
+  "added": "2026-12-31T13:00:07Z",
+  "i18n": {
+    "en": {
+      "title": "The Bus Ticket Theory of Genius",
+      "summary": "Beyond talent and grit lies genius's third ingredient: a disinterested obsession with something that matters—taking you down paths others miss."
+    },
+    "zh": {
+      "title": "公交车票天才理论",
+      "summary": "做出伟大成就除了天赋与毅力，还需第三种要素：像公交车票收藏家那样，对真正重要的事怀有无功利的痴迷。这种兴趣既是天赋的映射，也能减少对刻意坚持的依赖，带你走上别人眼中毫无前景却通往新想法的隐秘路径——但正如牛顿的经历所示，追求伟大可能也意味着承担时间白费的风险。"
+    }
+  },
+  "link": "https://paulgraham.com/genius.html"
+}

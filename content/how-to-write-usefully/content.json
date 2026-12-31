@@ -1,0 +1,15 @@
+{
+  "date": "2020-02",
+  "added": "2026-12-31T13:12:30Z",
+  "i18n": {
+    "en": {
+      "title": "How to Write Usefully",
+      "summary": "Useful essays share something true, important, new, and bold—achieved by ruthless editing, writing what matters to you, and careful qualification."
+    },
+    "zh": {
+      "title": "如何写出有用的文章",
+      "summary": "有用的文章不止要令人信服，更要同时做到真实、重要、新颖，并尽可能表达得明确而有力。作者拆解了四要素的实操方法：先快速写初稿再反复打磨、果断删掉不确信或无新意的内容，以自身为读者代理判断重要性和新颖性，并用恰当的限定词精准校准表达的确定程度。"
+    }
+  },
+  "link": "https://paulgraham.com/useful.html"
+}

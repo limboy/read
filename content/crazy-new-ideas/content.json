@@ -1,0 +1,15 @@
+{
+  "date": "2021-05",
+  "added": "2026-12-31T13:12:30Z",
+  "i18n": {
+    "en": {
+      "title": "Crazy New Ideas",
+      "summary": "Implausible ideas from reasonable domain experts are often high-value bets. Here's why paradigms blind critics and why curiosity beats dismissal."
+    },
+    "zh": {
+      "title": "疯狂的新想法",
+      "summary": "理性领域专家提出听起来荒谬的想法，往往不是无知，而是高期望值的押注。本文探讨人们为何受困于嫉妒、利益与既有范式，急于否定那些刚诞生时显得脆弱的新想法，并指出真正明智的回应不是轻率攻击，而是保持好奇、提出问题，并鼓励孤独的探索者。"
+    }
+  },
+  "link": "https://paulgraham.com/newideas.html"
+}

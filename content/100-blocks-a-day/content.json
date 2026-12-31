@@ -1,0 +1,15 @@
+{
+  "date": "2016-10-22",
+  "added": "2026-12-31T12:58:48Z",
+  "i18n": {
+    "en": {
+      "title": "100 Blocks a Day",
+      "summary": "Every waking day gives you 100 10-minute blocks. Compare how you'd label an ideal grid with how you spent yesterday, and ask why they differ."
+    },
+    "zh": {
+      "title": "一天 100 个格子",
+      "summary": "扣除每天七八小时睡眠，你清醒的时间大约有1000分钟，也就是100个10分钟的时间块。试着把它们排成一张格子图，给每一格标上理想用途：做饭、冥想、读书、和朋友小酌，或是留白；再画一张记录昨天真实花费的格子图。对照两张图的差异，想想自己把时间花在了哪里，又为什么会有不同。"
+    }
+  },
+  "link": "https://waitbutwhy.com/2016/10/100-blocks-day.html"
+}

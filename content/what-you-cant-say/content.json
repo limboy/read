@@ -1,0 +1,15 @@
+{
+  "date": "2004-01",
+  "added": "2026-12-31T13:00:08Z",
+  "i18n": {
+    "en": {
+      "title": "What You Can't Say",
+      "summary": "Every era has invisible moral fashions. Explore the conformist test, trouble, and heresy labels to spot today's taboo ideas that might be true."
+    },
+    "zh": {
+      "title": "你不能说的话",
+      "summary": "每个时代都有难以察觉的“道德时尚”，违背它远比穿着过时危险得多。本文提出“从众测试”，并教我们观察惹人麻烦的言论以及“异端”“分裂”等压制讨论的标签，去追问那些当下不敢说却可能为真的想法——正如我们笑看前人的荒谬信念一样，未来人或许也会如此看待今天的某些共识。"
+    }
+  },
+  "link": "https://paulgraham.com/say.html"
+}

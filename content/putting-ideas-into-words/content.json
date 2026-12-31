@@ -1,0 +1,15 @@
+{
+  "date": "2022-02",
+  "added": "2026-12-31T13:06:11Z",
+  "i18n": {
+    "en": {
+      "title": "Putting Ideas into Words",
+      "summary": "Writing is more than recording thoughts: it tests them against a neutral reader, revealing gaps and shaping half-formed ideas into complete ones."
+    },
+    "zh": {
+      "title": "把想法化作语言",
+      "summary": "写作不只是记录想法，更是检验和完善思考的严苛过程。把念头落成文字，从陌生读者的视角反复审视，才能发现盲区、补全漏洞，将不完整的想法打磨成清晰的观点。即便在熟知的领域，不经写作也难以真正想透；写作虽不能保证想法正确，却是形成完整思想的必要条件。"
+    }
+  },
+  "link": "https://paulgraham.com/words.html"
+}

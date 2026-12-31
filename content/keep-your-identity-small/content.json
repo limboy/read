@@ -1,0 +1,15 @@
+{
+  "date": "2009-02",
+  "added": "2026-12-31T13:00:08Z",
+  "i18n": {
+    "en": {
+      "title": "Keep Your Identity Small",
+      "summary": "Why do politics and religion breed useless debates? Because identity kills fruitful discussion. Keep fewer labels to think more clearly."
+    },
+    "zh": {
+      "title": "让身份认同尽量小",
+      "summary": "为什么政治和宗教总能引发毫无结果的争论？关键不在于问题本身没有答案，而在于它们成了人们身份认同的一部分。一旦议题触及于此，讨论就会沦为站队之争，编程语言的优劣之辩亦然。想进行有益的对话、更清晰地思考，最好的办法就是精简身份认同——给自己的标签越多，人就越容易变笨。"
+    }
+  },
+  "link": "https://paulgraham.com/identity.html"
+}

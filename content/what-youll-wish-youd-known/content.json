@@ -1,0 +1,15 @@
+{
+  "date": "2005-01",
+  "added": "2026-12-31T13:06:11Z",
+  "i18n": {
+    "en": {
+      "title": "What You'll Wish You'd Known",
+      "summary": "Skip rigid plans for your future. Stay upwind instead: pick paths that keep options open, seek out smart people, and tackle hard problems."
+    },
+    "zh": {
+      "title": "你会希望自己当初就知道的事",
+      "summary": "写给高中生却未曾讲出口的忠告：不必急着决定一生要做什么，“永不放弃梦想”更像是过早优化。与其倒推固定目标，不如像滑翔机一样保持在“上风”位置，从有前景的处境出发，选择能带来更多可能性的路径，去寻找聪明人并挑战真正有难度的事。"
+    }
+  },
+  "link": "https://paulgraham.com/hs.html"
+}

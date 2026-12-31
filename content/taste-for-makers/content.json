@@ -1,0 +1,15 @@
+{
+  "date": "2002-02",
+  "added": "2026-12-31T13:00:08Z",
+  "i18n": {
+    "en": {
+      "title": "Taste for Makers",
+      "summary": "Why taste isn't purely subjective: shared principles of good design—simplicity, timelessness, and substance—across math, engineering, and art."
+    },
+    "zh": {
+      "title": "创作者的品味",
+      "summary": "品味并非纯粹的主观偏好。从数学、工程、编程、建筑到绘画与写作，不同领域的杰出创作者在谈论“美”时往往指向同一套设计原则。本文探讨为何好的创作者必须辨识美，并剖析了简洁（用实质取代装饰）、永恒（超越时尚以逼近最优解）以及解决正确的问题等跨领域共通的品味法则，帮助你做出真正优秀的作品。"
+    }
+  },
+  "link": "https://paulgraham.com/taste.html"
+}

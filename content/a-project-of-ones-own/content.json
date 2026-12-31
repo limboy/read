@@ -1,0 +1,15 @@
+{
+  "date": "2021-06",
+  "added": "2026-12-31T13:00:08Z",
+  "i18n": {
+    "en": {
+      "title": "A Project of One's Own",
+      "summary": "Working on your own project feels like skating, not walking. Why school sidelines it, and how the original Macintosh team kept that thrill alive."
+    },
+    "zh": {
+      "title": "属于自己的项目",
+      "summary": "做属于自己的项目就像滑冰而非步行：未必时时快乐，却让人清醒、投入且高产。文章从孩子搭树屋写起，剖析学校教育如何削弱这种状态，界定项目“属于自己”的两层含义——自愿与独立，并以初代 Macintosh 团队为例，探讨协作如何延续这份热情，以及为何不该僵化地看待“工作与生活平衡”。"
+    }
+  },
+  "link": "https://paulgraham.com/own.html"
+}

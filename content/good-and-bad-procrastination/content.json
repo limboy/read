@@ -1,0 +1,15 @@
+{
+  "date": "2005-12",
+  "added": "2026-12-31T13:06:11Z",
+  "i18n": {
+    "en": {
+      "title": "Good and Bad Procrastination",
+      "summary": "Procrastination is unavoidable, so do it well: put off errands for work that matters, and beware busywork disguised as crossing off to-do lists."
+    },
+    "zh": {
+      "title": "好的拖延与坏的拖延",
+      "summary": "拖延其实无法根除，关键在于学会“好好拖延”。最令人钦佩的人往往推掉剃须、家务、回信等琐事，为真正重要的工作腾出大块不受打扰的时间和灵感状态。相比之下，最危险的反而是那种看似忙碌、不断划掉待办清单的 B 类拖延——它让你误以为自己在做事，却悄悄挤掉了最值得投入的大问题。"
+    }
+  },
+  "link": "https://paulgraham.com/procrastination.html"
+}

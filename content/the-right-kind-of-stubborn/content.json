@@ -1,0 +1,15 @@
+{
+  "date": "2024-07",
+  "added": "2026-12-31T13:12:30Z",
+  "i18n": {
+    "en": {
+      "title": "The Right Kind of Stubborn",
+      "summary": "Persistence stays attached to the goal; obstinacy clings to the method. How they differ, and five traits for solving hard problems."
+    },
+    "zh": {
+      "title": "正确的固执",
+      "summary": "坚持与固执的本质区别在于：前者执着于目标并随时调整路径，后者却执着于最初的方法且拒绝倾听。本文剖析了二者面对难题时的行为差异——坚持像无法减速的引擎，固执像无法转向的船舵——并拆解了解决难题所需的五种特质：精力、想象力、韧性、良好判断力与总体目标。"
+    }
+  },
+  "link": "https://paulgraham.com/persistence.html"
+}

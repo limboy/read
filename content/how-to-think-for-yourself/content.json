@@ -1,0 +1,15 @@
+{
+  "date": "2020-11",
+  "added": "2026-12-31T13:00:07Z",
+  "i18n": {
+    "en": {
+      "title": "How to Think for Yourself",
+      "summary": "In science, investing, and startups, being right isn't enough—you must think differently. How to gauge and cultivate independent-mindedness."
+    },
+    "zh": {
+      "title": "如何独立思考",
+      "summary": "在科研、投资、创业与写作等领域，仅仅“正确”不够，你还得拥有别人尚未意识到的新洞察。本文探讨独立思考与常规思维的区别，指出人们常像达克效应般误判自己，学校也往往压抑这一特质；并分享放大独立思考的方法：少关注主流共识、结交独立思考者、接触不同思维群体，以及借阅读历史拓展视野。"
+    }
+  },
+  "link": "https://paulgraham.com/think.html"
+}

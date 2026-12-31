@@ -1,0 +1,15 @@
+{
+  "date": "2014-05-21",
+  "added": "2026-12-31T12:58:49Z",
+  "i18n": {
+    "en": {
+      "title": "The Fermi Paradox",
+      "summary": "Our galaxy may hold a billion Earth-like planets and 100,000 civilizations—yet SETI hears silence. Inside the math and mystery of the Fermi Paradox."
+    },
+    "zh": {
+      "title": "费米悖论",
+      "summary": "保守估算，仅银河系就可能有10亿颗类地行星和10万个智慧文明；宇宙中更古老的恒星甚至可能孕育出能利用整个星系能量的III型文明，凭借自我复制机器数百万年即可殖民银河系。然而SETI从未收到过任何信号，我们也未曾被造访。本文从宇宙尺度与卡尔达肖夫指数出发，直面费米悖论：“大家都在哪儿？”"
+    }
+  },
+  "link": "https://waitbutwhy.com/2014/05/fermi-paradox.html"
+}

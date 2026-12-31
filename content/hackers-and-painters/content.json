@@ -1,0 +1,15 @@
+{
+  "date": "2003-05",
+  "added": "2026-12-31T13:12:30Z",
+  "i18n": {
+    "en": {
+      "title": "Hackers and Painters",
+      "summary": "Hackers are makers like painters, not scientists or engineers. Why academic labels distort software, and why painting teaches more than theory."
+    },
+    "zh": {
+      "title": "黑客与画家",
+      "summary": "黑客与画家一样都是创作者，致力于做出好作品，而非单纯从事研究。文章剖析了“计算机科学”与“软件工程”这两个误导性标签如何让黑客陷入论文考核的陷阱，转而构建笨拙丑陋的系统而非优雅设计。好设计只能靠时间检验，对黑客而言，与其沉迷计算理论，不如向绘画等创作领域汲取灵感。"
+    }
+  },
+  "link": "https://paulgraham.com/hp.html"
+}

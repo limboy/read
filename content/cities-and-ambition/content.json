@@ -1,0 +1,15 @@
+{
+  "date": "2008-05",
+  "added": "2026-12-31T13:00:08Z",
+  "i18n": {
+    "en": {
+      "title": "Cities and Ambition",
+      "summary": "Great cities whisper different ambitions—money in New York, brains in Cambridge, power in Silicon Valley—and quietly shape what you achieve."
+    },
+    "zh": {
+      "title": "城市与野心",
+      "summary": "伟大的城市传递着截然不同的野心：纽约催你多赚钱，剑桥提醒你变得更聪明，硅谷看重你对世界的影响力，伯克利则推崇更好的生活。即便拥有达芬奇般的天赋，也很难抗拒环境的塑造。城市借由窗里的书架与街边的只言片语，悄无声息地影响着你——与其对抗这股力量，不如主动借助它，去往与你志同道合的地方。"
+    }
+  },
+  "link": "https://paulgraham.com/cities.html"
+}

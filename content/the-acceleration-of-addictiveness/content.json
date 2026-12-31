@@ -1,0 +1,15 @@
+{
+  "date": "2010-07",
+  "added": "2026-12-31T13:12:30Z",
+  "i18n": {
+    "en": {
+      "title": "The Acceleration of Addictiveness",
+      "summary": "Technological progress makes things we like ever more addictive, outpacing social customs. Increasingly, we'll be defined by what we say no to."
+    },
+    "zh": {
+      "title": "成瘾性的加速",
+      "summary": "技术进步不断浓缩我们喜爱的东西，从烈酒、香烟到加工食品与互联网，世界正加速变得更易上瘾。社会习俗形成“抗体”往往耗时百年，远跟不上新诱惑涌现、旧事物愈发令人沉迷的速度。“统计上的正常”与“活得好”渐行渐远，想做成事的人必须自建防线——我们终将被自己拒绝的事物所定义。"
+    }
+  },
+  "link": "https://paulgraham.com/addiction.html"
+}

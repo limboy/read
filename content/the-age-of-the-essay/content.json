@@ -1,0 +1,15 @@
+{
+  "date": "2004-09",
+  "added": "2026-12-31T13:12:30Z",
+  "i18n": {
+    "en": {
+      "title": "The Age of the Essay",
+      "summary": "Why school writing got tied to literature and thesis defense, and how real essays differ: seeking truth instead of arguing a preset position."
+    },
+    "zh": {
+      "title": "随笔的时代",
+      "summary": "为什么学校里的作文既枯燥又毫无意义？本文追溯了两大历史遗留：古典学术与德国研究型大学模式让写作课绑上了英国文学，而中世纪法学院的辩论传统又把作文变成了捍卫预设观点的法庭陈述。作者指出，真正的随笔不应局限于文学或一味争辩，而是放下既定立场，去逼近真相并保留改变问题的自由。"
+    }
+  },
+  "link": "https://paulgraham.com/essay.html"
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2019-12",
+  "added": "2026-12-31T13:06:11Z",
+  "i18n": {
+    "en": {
+      "title": "The Lesson to Unlearn",
+      "summary": "School's most damaging lesson isn't from any class—it's optimizing for grades. Hackable tests reward gaming the system instead of real learning."
+    },
+    "zh": {
+      "title": "需要戒掉的那一课",
+      "summary": "学校教会人们最有害的一件事，不是哪门具体课程的知识，而是学会如何拿高分。考试本该检验学习成果，却因为极易被“钻空子”，逼迫学生把精力花在押题、背重点和迎合评分标准上，而非真正理解知识。当成绩从学习反馈异化为评判标准，从大学课程到升学考试，追求高分便取代了真正的学习。"
+    }
+  },
+  "link": "https://paulgraham.com/lesson.html"
+}

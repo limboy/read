@@ -1,0 +1,15 @@
+{
+  "date": "2003-02",
+  "added": "2026-12-31T13:06:11Z",
+  "i18n": {
+    "en": {
+      "title": "Why Nerds are Unpopular",
+      "summary": "Nerds aren't unpopular because others envy their smarts, but because they prioritize being smart over the relentless, full-time work of popularity."
+    },
+    "zh": {
+      "title": "为什么书呆子不受欢迎",
+      "summary": "书呆子不受欢迎，并非因为聪明招人嫉妒。作者剖析了美国中学的社交规则：受欢迎其实是一项全天候的隐性工作，需要全身心迎合同龄人；而聪明的孩子注意力都在书本、火箭和编程上，他们更渴望做出伟大的东西，既无暇顾及社交，也不愿用智商换取人缘。"
+    }
+  },
+  "link": "https://paulgraham.com/nerds.html"
+}
