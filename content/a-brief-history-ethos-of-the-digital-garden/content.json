@@ -1,0 +1,16 @@
+{
+  "date": "2020-06-10",
+  "added": "2027-01-01T05:11:54Z",
+  "i18n": {
+    "en": {
+      "title": "A Brief History & Ethos of the Digital Garden",
+      "summary": "Trace digital gardens from 1998 hypertext essays to today, and explore six patterns for cultivating evolving ideas outside social streams."
+    },
+    "zh": {
+      "title": "数字花园简史与核心理念",
+      "summary": "“数字花园”并非2020年的新发明，而是从1998年超文本随笔演变而来的个人知识空间。本文追溯它如何在传统博客与瞬时“信息流”之外重新兴起，并总结出六大核心模式：拓扑优先于时间线、持续生长、接纳不完美与公开学习、趣味个性实验、多元内容混种及独立拥有。"
+    }
+  },
+  "author": "Maggie Appleton",
+  "link": "https://maggieappleton.com/garden-history"
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2014-07-14",
+  "added": "2027-01-01T04:58:22Z",
+  "i18n": {
+    "en": {
+      "title": "Why interruption is key to good conversation",
+      "summary": "Why do video calls feel so unnatural? Latency breaks smooth interruption, turning lively dialogue into stiff, performative turn-taking."
+    },
+    "zh": {
+      "title": "为什么好对话离不开打断",
+      "summary": "为什么视频通话总让人觉得别扭？问题或许不在缺乏眼神交流，而在于半秒延迟毁掉了顺畅的打断。为了避免“对话撞车”，人们不得不像玩桌游一样轮流发言，让原本鲜活的交流变得像表演式的演讲。适度的打断与交叠，才是让对话真正充满生命力的关键。"
+    }
+  },
+  "author": "Aaron Z. Lewis",
+  "link": "https://aaronzlewis.com/blog/2014/07/14/why-interruption-is-key-to-good-conversation/"
+}

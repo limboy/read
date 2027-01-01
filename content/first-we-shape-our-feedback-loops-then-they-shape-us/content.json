@@ -1,0 +1,16 @@
+{
+  "date": "2026-08-26",
+  "added": "2027-01-01T04:58:22Z",
+  "i18n": {
+    "en": {
+      "title": "First we shape our feedback loops; then they shape us",
+      "summary": "Indexing a private diary sparked an ego-free feedback loop that rapidly sharpened writing and taste—showing how the loops we keep shape us."
+    },
+    "zh": {
+      "title": "我们先塑造反馈回路，然后它们塑造我们",
+      "summary": "给日记编索引、定期重读标记喜爱片段，无意间建起了一个摆脱社交期待与自我防御的纯粹反馈循环。作者在短短数月里为迎合“几周后的自己”而悄然转变，写作与审美品味大幅跃升。文章借此提醒：反馈循环会深刻塑造我们，值得主动审视所处环境，修剪逆向循环，搭建真正支持自我的新循环。"
+    }
+  },
+  "author": "Henrik Karlsson",
+  "link": "https://www.henrikkarlsson.xyz/p/feedback-loops"
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2021-10",
+  "added": "2027-01-01T04:58:21Z",
+  "i18n": {
+    "en": {
+      "title": "Beyond Smart",
+      "summary": "Intelligence isn't the goal—having new ideas is. Explore the cultivable ingredients, from obsessive interest to writing, that bridge the gap."
+    },
+    "zh": {
+      "title": "超越聪明",
+      "summary": "聪明本身不是终点，产生重要的新想法才是。许多聪明人成就有限，正说明智力只是前提之一。本文跳出“天赋宿命论”，剖析智力与新想法之间的鸿沟，指出真正值得发掘的是其他可培养的要素：对特定主题的痴迷、独立思考、实用方法、良好的工作与生活条件，以及通过写作进行思考的能力。"
+    }
+  },
+  "author": "Paul Graham",
+  "link": "https://paulgraham.com/smart.html"
+}

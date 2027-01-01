@@ -1,0 +1,16 @@
+{
+  "date": "2025-08-16",
+  "added": "2027-01-01T04:55:44Z",
+  "i18n": {
+    "en": {
+      "title": "The McPhee method",
+      "summary": "Never face a blank page: a guide to John McPhee's four-stage nonfiction method—gather notes, bucket, structure, and draft with pseudowriting."
+    },
+    "zh": {
+      "title": "麦克菲写作法",
+      "summary": "告别面对空白页的焦虑：作者拆解《纽约客》作家约翰·麦克菲的四阶段非虚构写作法——前期沉浸采访积累海量笔记，用代号筛选归类并搭建两层结构，借助 Emacs“麦克菲模式”高效整理，再以“伪写作”衔接初稿，把最难的思考分散在动笔之前，让写作水到渠成。"
+    }
+  },
+  "author": "James Somers",
+  "link": "https://jsomers.net/blog/the-mcphee-method"
+}

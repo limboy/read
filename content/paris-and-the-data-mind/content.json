@@ -1,0 +1,16 @@
+{
+  "date": "2012-10",
+  "added": "2027-01-01T04:55:44Z",
+  "i18n": {
+    "en": {
+      "title": "Paris and the Data Mind",
+      "summary": "A Fitbit turns walking into data and lives into holograms—until a forgotten tracker on the Eiffel Tower shows the beauty of an unrecorded walk."
+    },
+    "zh": {
+      "title": "巴黎与数据化的心灵",
+      "summary": "作者在2012年出于好奇买下Fitbit，很快便沉迷于追逐步数、规划绕远路线，甚至在午夜前奔向餐馆楼梯凑满100层。在他看来，不断累积的量化数据正把自我重构为跨越时空的全息投影。直到在巴黎登上埃菲尔铁塔后发现忘了带设备，他在懊恼后释然：一场未被记录、只存于脑海的短暂漫步，本就如此动人。"
+    }
+  },
+  "author": "Craig Mod",
+  "link": "https://craigmod.com/essays/paris_and_the_data_mind/"
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2014-05-18",
+  "added": "2027-01-01T05:06:18Z",
+  "i18n": {
+    "en": {
+      "title": "You’re probably using the wrong dictionary",
+      "summary": "Modern dictionaries drain words of life. Following John McPhee, discover why Webster's 1913 makes English sing—and how to install it today."
+    },
+    "zh": {
+      "title": "你可能用错了词典",
+      "summary": "现代词典的释义干瘪乏味，剥夺了词汇的灵气与精准度。循着约翰·麦克菲的写作秘诀，本文重温 1913 年版《韦氏词典》如何以诗意而细腻的语言展现英语的魅力——释义更优美，也更准确，让人忍不住重新翻查早已熟知的日常词汇，并附 Mac、手机与 Kindle 安装指南。"
+    }
+  },
+  "author": "James Somers",
+  "link": "https://jsomers.net/blog/dictionary"
+}

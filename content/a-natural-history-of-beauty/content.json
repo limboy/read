@@ -1,0 +1,16 @@
+{
+  "date": "2018-10-30",
+  "added": "2027-01-01T05:09:36Z",
+  "i18n": {
+    "en": {
+      "title": "A Natural History of Beauty",
+      "summary": "Exploring beauty as a two-player game between Desire and Beauty—from flowers and peacocks to human prestige, and why it tends to be good."
+    },
+    "zh": {
+      "title": "美的自然史",
+      "summary": "本文从生态与博弈视角切入，将“美”视为“欲望”与“美”两类玩家之间的双人吸引博弈：从花朵与传粉者、动物性选择到人类的声望竞争，剖析单人与多人美、独立与关联欲望的运作机制，并论证美为何多诞生于共赢合作、因而通常趋向于善。"
+    }
+  },
+  "author": "Kevin Simler",
+  "link": "https://meltingasphalt.com/a-natural-history-of-beauty/"
+}

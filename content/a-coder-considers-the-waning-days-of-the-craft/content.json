@@ -1,0 +1,16 @@
+{
+  "date": "2023-11-13",
+  "added": "2027-01-01T05:06:18Z",
+  "i18n": {
+    "en": {
+      "title": "A Coder Considers the Waning Days of the Craft",
+      "summary": "Watching a friend build an app with GPT-4, a soon-to-be father reflects on coding's fading craft—and why the hacker spirit endures."
+    },
+    "zh": {
+      "title": "编程手艺的黄昏：一位程序员的思考",
+      "summary": "一位即将当爸爸的程序员，看着久未写代码的朋友靠 GPT-4 数小时做出 iPhone 应用，开始重新审视编程这门手艺的未来。从黑客启蒙、科技黄金时代到与 AI 协作，他对照李世石与国际象棋的命运后意识到：当亲手写代码渐渐退场，真正值得传给下一代的不是某项技能，而是黑客精神。"
+    }
+  },
+  "author": "James Somers",
+  "link": "https://www.newyorker.com/magazine/2023/11/20/a-coder-considers-the-waning-days-of-the-craft"
+}

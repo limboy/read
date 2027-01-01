@@ -1,0 +1,16 @@
+{
+  "date": "2026-03-27",
+  "added": "2027-01-01T05:06:18Z",
+  "i18n": {
+    "en": {
+      "title": "“Good Taste” Is Just Experience",
+      "summary": "In the AI era, “taste” is really experience: pattern recognition built through reps, not an innate gift. Keep doing the work and it will come."
+    },
+    "zh": {
+      "title": "“好品味”不过是经验",
+      "summary": "AI 时代常说“品味”是核心壁垒，但作者指出它本质上只是经验——是在多年代码评审、线上事故与团队管理中反复练习形成的模式识别，而非天生天赋。把可习得的技能称作“品味”会吓退新人；只要持续上场、直面模糊问题并积累足够练习，品味自然会到来。"
+    }
+  },
+  "author": "Matheus Lima",
+  "link": "https://terriblesoftware.org/2026/03/27/good-taste-is-just-experience/"
+}

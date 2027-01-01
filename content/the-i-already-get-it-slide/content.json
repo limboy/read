@@ -1,0 +1,16 @@
+{
+  "date": "2017-01-31",
+  "added": "2027-01-01T04:58:21Z",
+  "i18n": {
+    "en": {
+      "title": "The “I Already Get It” Slide",
+      "summary": "Understanding a conclusion isn't absorbing the intuition behind it. How the “I Already Get It” slide blocks real arguments and slows convergence."
+    },
+    "zh": {
+      "title": "“我早就懂了”的错觉",
+      "summary": "觉得一个结论不荒谬，不代表你真正吸收了它背后的直觉论证。本文剖析“我已经懂了”滑坡这一常见误区：以 AI 对齐领域 Paul Christiano 与 MIRI 的不同直觉为例，说明人们如何把结论误认为论证，从而错失他人的核心洞见，也揭示了观点为何总是收敛得如此缓慢。"
+    }
+  },
+  "author": "John Salvatier",
+  "link": "https://johnsalvatier.org/blog/2017/the-i-already-get-it-slide"
+}

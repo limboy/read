@@ -1,0 +1,16 @@
+{
+  "date": "2012-04-05",
+  "added": "2027-01-01T04:58:22Z",
+  "i18n": {
+    "en": {
+      "title": "Apple’s Highest Priority Is Obviousness",
+      "summary": "Why the iOS 5.1 lock-screen camera slider proves Apple favors obviousness over simplicity, keeping gestures optional like keyboard shortcuts."
+    },
+    "zh": {
+      "title": "苹果把“显而易见”放在首位",
+      "summary": "苹果最看重的其实是「一目了然」，而非极简与优雅。以 iOS 5.1 锁屏相机按钮为例：5.0 需双击 Home 键呼出，虽简洁却难发现；5.1 改为常驻按钮，轻点即弹跳提示上滑。正如 Mac 快捷键，手势只是进阶用户的可选便利，核心操作必须直观可见。"
+    }
+  },
+  "author": "John Gruber",
+  "link": "https://daringfireball.net/2012/04/obviousness"
+}

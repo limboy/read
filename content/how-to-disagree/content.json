@@ -1,0 +1,16 @@
+{
+  "date": "2008-03",
+  "added": "2027-01-01T04:55:43Z",
+  "i18n": {
+    "en": {
+      "title": "How to Disagree",
+      "summary": "From name-calling to refuting the central point, a 7-level hierarchy helps spot weak arguments, debate better, and keep discussions less mean."
+    },
+    "zh": {
+      "title": "如何表达分歧",
+      "summary": "网络把写作变成了对话，也放大了争论。本文提出七层“分歧层级”（DH0–DH6），从辱骂、人身攻击、批评语气、简单反对、提出反论、引用反驳，一路到直击核心论点。它无法判定谁对谁错，却能划定说服力的上限：既帮读者识破靠措辞唬人的伪论证，也提醒作者少些刻薄、多讲道理，让对话更有质量，也让参与者更开心。"
+    }
+  },
+  "author": "Paul Graham",
+  "link": "https://paulgraham.com/disagree.html"
+}

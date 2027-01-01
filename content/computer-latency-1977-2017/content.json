@@ -1,0 +1,16 @@
+{
+  "date": "2017-12",
+  "added": "2027-01-01T05:12:51Z",
+  "i18n": {
+    "en": {
+      "title": "Computer latency: 1977-2017",
+      "summary": "High-speed camera tests of 1977–2017 devices reveal 1980s machines beat modern PCs in latency, and unpack how buffering and complexity add lag."
+    },
+    "zh": {
+      "title": "计算机延迟：1977-2017",
+      "summary": "作者用高速相机实测了1977–2017年间多款电脑与移动设备的响应延迟：1983年的Apple 2e（30ms）竟快过绝大多数现代电脑，有的现代主机按键延迟甚至超过数据包绕地球一圈（190ms）。文章从输入扫描、刷新率、帧缓冲、跨进程通信与系统复杂度剖析了延迟膨胀的原因。"
+    }
+  },
+  "author": "Dan Luu",
+  "link": "https://danluu.com/input-lag/"
+}

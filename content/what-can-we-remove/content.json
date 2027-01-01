@@ -1,0 +1,16 @@
+{
+  "date": "2024-06-28",
+  "added": "2027-01-01T04:55:43Z",
+  "i18n": {
+    "en": {
+      "title": "What can we remove?",
+      "summary": "Our bias is to keep adding until systems collapse. Good design builds in pruning—and honors the invisible work of removing cruft."
+    },
+    "zh": {
+      "title": "我们能去掉什么？",
+      "summary": "我们总倾向于不断做加法：更多的规则、流程、代码和功能，直到相互纠缠的系统最终崩溃。真正好的系统自带制衡与清理机制，在冗余堆积成患前主动删减；我们也该记住那些默默做减法的人——他们没有堆砌沙堡，而是守护了我们玩耍的整片海滩。"
+    }
+  },
+  "author": "Steph Ango",
+  "link": "https://stephango.com/remove"
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2023-09-03",
+  "added": "2027-01-01T04:55:43Z",
+  "i18n": {
+    "en": {
+      "title": "Style is consistent constraint",
+      "summary": "Style is consistent constraint: collapsing hundreds of decisions into one saves time, sharpens focus, and builds a recognizable point of view."
+    },
+    "zh": {
+      "title": "风格是一以贯之的限制",
+      "summary": "风格源于始终如一的约束。保持思维灵活，同时让流程可重复：无论是单色穿搭、日期格式还是纯文本写作，为自己选定一套喜欢的规则，就能把数百个未来的决定压缩为一个，节省时间并带来专注。这些约束不必取悦他人，也不必一成不变，长期坚持下去，便会凝聚成连贯而有辨识度的个人视角。"
+    }
+  },
+  "author": "Steph Ango",
+  "link": "https://stephango.com/style"
+}
