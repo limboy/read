@@ -1,0 +1,64 @@
+/* Article pages inside the Mac app only. The background is the window's (ui.LightTheme
+   and ui.DarkTheme), so the page and the toolbar above it look like one surface. */
+
+.in-app [role="group"][aria-label="Language"],
+.in-app button[aria-label="Contents"] {
+  display: none !important;
+}
+
+.in-app body {
+  padding: 1rem 1.25rem 3rem;
+  cursor: default;
+}
+
+.in-app .prose {
+  cursor: auto;
+}
+
+.in-app:not(.dark-article) {
+  --background: #fff;
+  --foreground: #18181b;
+
+  & :is(.prose, .bilingual-row) {
+    --muted: #f4f4f5;
+    --muted-foreground: #63636b;
+    --border: #e4e4e7;
+  }
+}
+
+/* Demos are drawn for a light page, and dark articles bring their own colors. */
+@media (prefers-color-scheme: dark) {
+  .in-app:not(.dark-article):not(:has([data-demo])) {
+    color-scheme: dark;
+    --background: #18181b;
+    --foreground: #e4e4e7;
+    --card: #232326;
+    --popover: #27272a;
+    --popover-foreground: #e4e4e7;
+    --muted-foreground: #a1a1aa;
+    --border: #3f3f46;
+
+    & :is(.prose, .bilingual-row) {
+      --muted: #27272a;
+      --muted-foreground: #a1a1aa;
+      --faint: #85858f;
+      --border: #3a3a40;
+      --primary: #7db4dc;
+    }
+
+    /* Many diagrams are black on nothing. */
+    & .prose img {
+      background: #f4f4f5;
+    }
+
+    /* Code is colored for a light page, so the whole block is turned over. */
+    & .prose pre {
+      --muted: #ededee;
+      filter: invert(1) hue-rotate(180deg);
+    }
+
+    & .prose .markdown-alert {
+      --alert-color: #a9a3d8;
+    }
+  }
+}

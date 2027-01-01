@@ -1,0 +1,7 @@
+{
+  "name": "Read",
+  "identifier": "me.limboy.read",
+  "version": "2.0.0",
+  "resources": ["../dist"],
+  "out": "build"
+}

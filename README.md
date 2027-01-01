@@ -72,6 +72,19 @@ Two optional settings can go in `.env`: `FIRECRAWL_API_KEY`, used only when neit
 defuddle option can fetch a page, and `TRANSLATION_CHUNK_SIZE`, the number of
 characters per translation task (default 15,000).
 
+## Mac app
+
+`npm run build:mac` builds the site and wraps it in `desktop/build/darwin-arm64/Read.app`, for
+Apple Silicon, with [mygo](https://github.com/egoist/mygo). It needs Go. The articles are copied
+into the app, so run it again after importing new ones, then replace the installed copy:
+
+```sh
+rm -rf /Applications/Read.app && ditto desktop/build/darwin-arm64/Read.app /Applications/Read.app
+```
+
+The sidebar, toolbar, find bar and menus are native (`view.go`, `app.go`). Only the article is a
+web page; `page.js` and `page.css` adjust it inside the app and leave the website as it is.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
