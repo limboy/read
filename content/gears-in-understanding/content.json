@@ -1,0 +1,15 @@
+{
+  "date": "2017-05-12",
+  "added": "2027-01-01T05:38:36Z",
+  "i18n": {
+    "en": {
+      "title": "Gears in understanding",
+      "summary": "Three tests reveal if a model has Gears: tightly linked variables that let you infer what broke, rederive missing values, and resist social pressure."
+    },
+    "zh": {
+      "title": "理解中的齿轮",
+      "summary": "本文借“箱中齿轮”与加法进位等例子，探讨衡量模型质量的关键属性：变量间的确定性关联（即“齿轮性”）。文章给出三个检验标准：模型被证伪时能否作出精确推断、能否排除矛盾预期、遗忘某变量时能否重新推导。具备“齿轮性”的模型不仅能精准辨别他人看法的漏洞，也能让人在群体压力下独立判断。"
+    }
+  },
+  "link": "https://www.lesswrong.com/posts/B7P97C27rvHPz3s9B/gears-in-understanding"
+}
