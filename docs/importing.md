@@ -28,6 +28,10 @@ that one.
 Articles from ciechanow.ski skip those services and keep their interactive demos, whose
 scripts and models are saved under `public/demos/<slug>/`.
 
+A YouTube link or image in a paragraph of its own is shown as a video, with the link's text
+as the caption. Imports can lose the videos embedded in a page; add them back this way:
+`[Caption](https://www.youtube.com/watch?v=...)`.
+
 Two optional settings can go in `.env`: `FIRECRAWL_API_KEY`, used only when neither
 defuddle option can fetch a page, and `TRANSLATION_CHUNK_SIZE`, the number of
 characters per translation task (default 15,000).

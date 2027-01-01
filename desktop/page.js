@@ -38,6 +38,22 @@
   });
   document.addEventListener('DOMContentLoaded', report);
 
+  // YouTube only plays inside pages from the web (error 153), so in the app its videos
+  // open in the browser, like any link to another site.
+  addEventListener(
+    'click',
+    (event) => {
+      const video = event.target.closest?.('lite-youtube');
+      if (!video) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const start = video.getAttribute('videostartat');
+      const id = encodeURIComponent(video.getAttribute('videoid'));
+      location.href = `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
+    },
+    true,
+  );
+
   // What is read aloud, one passage each. Code, tables, formulas and notes are not.
   const BLOCKS = 'h1, h2, h3, h4, h5, h6, p, li, blockquote, dt, dd, figcaption';
   const UNREAD =

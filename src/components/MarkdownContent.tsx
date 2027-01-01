@@ -96,6 +96,14 @@ export function MarkdownContent({
     };
   }, [html]);
 
+  // Only now, as the element changes the markup that React expects to find.
+  useEffect(() => {
+    if (!html.includes("<lite-youtube")) return;
+    import("@justinribeiro/lite-youtube").catch((err) =>
+      console.error("Could not load the video player", err),
+    );
+  }, [html]);
+
   useEffect(() => {
     if (!artworksRef.current || !artworks || artworks.length === 0) return;
 

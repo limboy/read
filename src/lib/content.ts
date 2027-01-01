@@ -7,6 +7,7 @@ import remarkCjkFriendly from "remark-cjk-friendly";
 import { rehypeHeadingBreaks } from "./rehype-heading-breaks";
 import { remarkGithubAlerts } from "./remark-github-alerts";
 import { remarkTweetCards } from "./remark-tweet-cards";
+import { remarkYouTube } from "./remark-youtube";
 import { visit } from "unist-util-visit";
 import { getDomain } from "./domain";
 
@@ -152,7 +153,7 @@ async function getMarkdownProcessor() {
       shikiConfig: {
         theme: "github-light",
       },
-      remarkPlugins: [[remarkMath, { singleDollarTextMath: false }], remarkCjkFriendly, remarkGithubAlerts, remarkTweetCards],
+      remarkPlugins: [[remarkMath, { singleDollarTextMath: false }], remarkCjkFriendly, remarkGithubAlerts, remarkTweetCards, remarkYouTube],
       rehypePlugins: [rehypeKatex, rehypeLazyLoadImages, rehypeHeadingBreaks],
     });
   }
