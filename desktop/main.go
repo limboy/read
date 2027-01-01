@@ -94,6 +94,7 @@ func main() {
 		})
 		a.web.Set(web)
 		mygo.App.SetMenu(a.menu())
+		mygo.NowPlaying.OnCommand(a.mediaKey)
 	})
 	mygo.App.OnQuit(a.save)
 	if err := mygo.App.Run(); err != nil {

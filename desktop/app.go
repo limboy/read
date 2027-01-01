@@ -2,6 +2,7 @@ package main
 
 import (
 	"cmp"
+	"context"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -99,6 +100,12 @@ type app struct {
 	match   *ui.Signal[int]
 	found   int // the match the page shows, from 0
 
+	speech     *ui.Signal[int] // silent, speaking or paused
+	reading    *reading        // the article read aloud, or nil
+	listenIn   string          // the language picked last to listen to
+	synthesize func(ctx context.Context, voice, text string) ([]byte, error)
+	post       func(fn func()) // runs fn on the main thread
+
 	searchField *ui.TextInputElement
 	findBar     *ui.FindBarElement
 }
@@ -114,7 +121,12 @@ func newApp() *app {
 		find:    ui.NewSignal(""),
 		matches: ui.NewSignal(0),
 		match:   ui.NewSignal(0),
+
+		speech:     ui.NewSignal(silent),
+		listenIn:   "zh",
+		synthesize: edgeTTS,
 	}
+	a.post = func(fn func()) { a.win.Update(fn) }
 	return a
 }
 
@@ -220,6 +232,7 @@ func (a *app) open(slug string) {
 	if web == nil || !ok || slug == a.current {
 		return
 	}
+	a.stopListening()
 	a.current, a.loading = slug, true
 	a.finding.Set(false)
 	url := "/" + slug
@@ -256,6 +269,9 @@ func (a *app) follow(p PageState) {
 	}
 	a.showing.Set(view)
 	a.wide.Set(p.Wide)
+	if r := a.reading; r != nil && (r.slug != p.Slug || r.view != view) {
+		a.stopListening() // its text is gone
+	}
 	a.moved.Update(func(n int) int { return n + 1 })
 }
 
@@ -363,6 +379,10 @@ func (a *app) menu() *mygo.Menu {
 			mygo.Separator(),
 			item("Toggle Sidebar", "Ctrl+Cmd+S", a.toggleSidebar),
 			{Role: mygo.RoleToggleFullScreen},
+		}},
+		{Label: "Speech", Submenu: []*mygo.MenuItem{
+			item("Listen or Pause", "Shift+Cmd+L", a.listenOrPause),
+			item("Stop Listening", "", a.stopListening),
 		}},
 		{Label: "Go", Submenu: []*mygo.MenuItem{
 			item("Back", "Cmd+[", a.page((*mygo.Page).GoBack)),

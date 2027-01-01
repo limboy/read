@@ -15,6 +15,14 @@
   cursor: auto;
 }
 
+/* The passage being read aloud. */
+.in-app .being-read {
+  --reading: color-mix(in srgb, var(--primary) 14%, transparent);
+  background: var(--reading);
+  box-shadow: 0 0 0 0.3em var(--reading);
+  border-radius: 2px;
+}
+
 .in-app:not(.dark-article) {
   --background: #fff;
   --foreground: #18181b;

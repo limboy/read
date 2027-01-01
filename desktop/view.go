@@ -13,7 +13,7 @@ const (
 	barHeight = 52 // of the title bar, which the toolbar fills
 
 	sidebarMin, sidebarMax = 220, 480
-	sidebarTime            = 250 * time.Millisecond // to slide in or out
+	sidebarTime            = 180 * time.Millisecond // to slide in or out
 )
 
 // sidebarEase is AppKit's own way in and out.
@@ -235,6 +235,7 @@ func (a *app) toolbar() {
 		}).Style(barInfo)
 	})
 
+	ui.Dynamic(a.listenButtons)
 	ui.Show(func() bool { return a.shown().Bilingual }, func() {
 		// The page decides what shows, so the switch follows it.
 		picked := ui.NewSignal(a.showing.Peek())
@@ -243,7 +244,26 @@ func (a *app) toolbar() {
 		languages.Label("Language").OnChange(func() { a.pickView(picked.Peek()) })
 		languages.Choice(viewBoth).Disabled(func() bool { return !a.wide.Get() })
 	})
-	iconButton("safari", "Open Original in Browser").
-		Disabled(func() bool { return a.shown().Link == "" }).
-		OnClick(func() { a.openOriginal(a.shown()) })
+}
+
+// listenButtons start reading the article aloud, then pause and stop it.
+func (a *app) listenButtons() {
+	switch a.speech.Get() {
+	case speaking:
+		iconButton("pause.fill", "Pause").OnClick(func() { a.pauseListening(true) })
+	case paused:
+		iconButton("play.fill", "Resume").OnClick(func() { a.pauseListening(false) })
+	default:
+		listen := iconButton("headphones", "Listen")
+		if a.showing.Get() != viewBoth || !a.shown().Bilingual {
+			listen.OnClick(func() { a.listen(a.listenIn) })
+			return
+		}
+		listen.Menu(func(m *ui.Menu) {
+			m.Item("English").OnClick(func() { a.listen("en") })
+			m.Item("中文").OnClick(func() { a.listen("zh") })
+		})
+		return
+	}
+	iconButton("stop.fill", "Stop Listening").OnClick(a.stopListening)
 }
