@@ -1,13 +1,23 @@
 package main
 
 import (
+	"time"
+
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/plugins/sfsymbols"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
-const barHeight = 52 // of the title bar, which the toolbar fills
+const (
+	barHeight = 52 // of the title bar, which the toolbar fills
+
+	sidebarMin, sidebarMax = 220, 480
+	sidebarTime            = 250 * time.Millisecond // to slide in or out
+)
+
+// sidebarEase is AppKit's own way in and out.
+var sidebarEase = ui.CubicBezier(0.42, 0, 0.58, 1)
 
 var (
 	fill     = s.Of(s.Width(s.Fill), s.Height(s.Fill))
@@ -34,6 +44,21 @@ func iconButton(symbol, label string) ui.Element {
 	return b
 }
 
+// listTheme is the window's theme with a stronger gray for the chosen article while the
+// keyboard is elsewhere, as in the article. mygo's own gray is made for a plain background
+// and hardly shows on the sidebar's material.
+func listTheme(c *ui.Context) func() *ui.Theme {
+	return func() *ui.Theme {
+		t := *c.Theme()
+		if t.Dark {
+			t.SurfacePressed = s.RGBA(255, 255, 255, 0.22)
+		} else {
+			t.SurfacePressed = s.RGBA(0, 0, 0, 0.17)
+		}
+		return &t
+	}
+}
+
 func (a *app) view() {
 	c := ui.Current()
 	vibrant, bar := c.Vibrancy(), c.TitleBar()
@@ -45,10 +70,27 @@ func (a *app) view() {
 		return s.Attr{}
 	}))
 
-	ui.Split(a.sidebarWidth, a.sidebar, func() { a.reader(bar) }).
-		Collapsed(a.sidebarOff).Reset(300).Label("Sidebar width").
-		Limits(ui.SplitLimits{FirstMin: 220, FirstMax: 480, SecondMin: 420}).
-		Style(fill)
+	// The sidebar slides out past the window's edge at its full width, the article growing
+	// after it, and only then collapses. hidden is how far it has gone, from 0 to 1.
+	hidden := ui.AnimateTo(func() float32 {
+		if a.sidebarOff.Get() {
+			return 1
+		}
+		return 0
+	}, ui.Animation{Duration: sidebarTime, Ease: sidebarEase})
+	collapsed := func() bool { return a.sidebarOff.Get() && hidden.Get() == 1 }
+	ui.Box().Style(fill, s.Overflow(s.Clip)).Children(func() {
+		ui.Split(a.sidebarWidth, a.sidebar, func() { a.reader(bar, hidden) }).
+			Collapsed(collapsed).Reset(300).Label("Sidebar width").
+			Limits(ui.SplitLimits{FirstMin: sidebarMin, FirstMax: sidebarMax, SecondMin: 420}).
+			Style(s.Position(s.Absolute), s.Top(0), s.Right(0), s.Bottom(0), s.Left(func() s.Length {
+				if collapsed() {
+					return s.Offset(0)
+				}
+				width := min(max(a.sidebarWidth.Get(), sidebarMin), sidebarMax) + 1 // the divider
+				return s.Offset(-hidden.Get() * width)
+			}))
+	})
 
 	// Beside the traffic lights, whether the sidebar shows or not.
 	iconButton("sidebar.left", "Toggle Sidebar").OnClick(a.toggleSidebar).
@@ -88,13 +130,16 @@ func (a *app) sidebar() {
 			})
 		})
 
-		list := ui.List(listed, func(r Article) string { return r.Slug }, a.row).
-			Select(a.chosen).RowStyle(rowStyle).EstimatedRowHeight(52).
-			RowLabel(func(r Article) string { return r.Title }).
-			OnActivate(a.openOriginal).Label("Articles")
-		list.Style(s.Grow(1), s.Padding(0, 8, 8, 8))
-		list.Children(func() {
-			ui.Text("No Results").Style(s.TextColor(s.Palette.TextMuted), s.TextAlign(s.Center), s.Padding(24))
+		var list *ui.ListElement[Article, string]
+		ui.Themed(listTheme(ui.Current())).Style(clear, s.Grow(1), s.MinHeight(0), s.Align(s.Stretch)).Children(func() {
+			list = ui.List(listed, func(r Article) string { return r.Slug }, a.row).
+				Select(a.chosen).RowStyle(rowStyle).EstimatedRowHeight(52).
+				RowLabel(func(r Article) string { return r.Title }).
+				OnActivate(a.openOriginal).Label("Articles")
+			list.Style(s.Grow(1), s.Padding(0, 8, 8, 8))
+			list.Children(func() {
+				ui.Text("No Results").Style(s.TextColor(s.Palette.TextMuted), s.TextAlign(s.Center), s.Padding(24))
+			})
 		})
 		list.Focus() // the arrow keys work right away
 		// Back, Forward and links choose articles too.
@@ -118,20 +163,23 @@ func (a *app) row(r Article, row ui.ListRow) {
 		}
 	})
 	ui.Text(r.Title).Lang("zh-Hans").Style(rowTitle)
-	ui.Row().Style(rowDetail).Children(func() {
+	ui.Row().Style(rowDetail, s.Dynamic(func() s.Attr {
+		if row.Selected() {
+			return s.Opacity(0.8) // on a darker background
+		}
+		return s.Attr{}
+	})).Children(func() {
 		ui.Text(r.Source).Style(s.SingleLine(true), s.Grow(1))
 		ui.Text(r.date()).Style(s.NoWrap(true), s.NoShrink(true))
 	})
 }
 
 // reader is the article under its toolbar.
-func (a *app) reader(bar ui.Reader[ui.TitleBar]) {
+func (a *app) reader(bar ui.Reader[ui.TitleBar], hidden *ui.Animated) {
 	ui.Column().Style(fill, opaque, s.Align(s.Stretch)).Children(func() {
 		ui.Row().DragWindow().Style(toolbar, s.Dynamic(func() s.Attr {
-			left := float32(12)
-			if a.sidebarOff.Get() {
-				left = bar.Get().Left + 48
-			}
+			// Clear of the traffic lights and the sidebar's button once the sidebar is gone.
+			left := 12 + hidden.Get()*(bar.Get().Left+36)
 			return s.Padding(0, 12, 0, left)
 		})).Children(a.toolbar)
 		ui.Divider()
@@ -195,17 +243,6 @@ func (a *app) toolbar() {
 		languages.Label("Language").OnChange(func() { a.pickView(picked.Peek()) })
 		languages.Choice(viewBoth).Disabled(func() bool { return !a.wide.Get() })
 	})
-	iconButton("list.bullet", "Contents").
-		Disabled(func() bool { return len(a.headings.Get()) == 0 }).
-		Menu(func(m *ui.Menu) {
-			for _, h := range a.headings.Peek() {
-				label := h.Text
-				if h.Level > 2 {
-					label = "    " + label
-				}
-				m.Item(label).OnClick(func() { a.run("goTo", h.ID) })
-			}
-		})
 	iconButton("safari", "Open Original in Browser").
 		Disabled(func() bool { return a.shown().Link == "" }).
 		OnClick(func() { a.openOriginal(a.shown()) })

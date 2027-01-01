@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/egoist/mygo/ui"
 )
@@ -65,7 +66,7 @@ func TestSortAndSearch(t *testing.T) {
 
 func TestFollowsPage(t *testing.T) {
 	a, tt := testApp(t)
-	a.follow(PageState{Slug: "new", View: "en", Wide: true, Headings: []Heading{{ID: "x", Text: "Part", Level: 2}}})
+	a.follow(PageState{Slug: "new", View: "en", Wide: true})
 	tt.Frame()
 	if a.chosen.Peek() != "new" || a.showing.Peek() != viewEnglish || !tt.Checked("English") {
 		t.Errorf("chosen %s, view %d", a.chosen.Peek(), a.showing.Peek())
@@ -125,20 +126,79 @@ func TestPictures(t *testing.T) {
 		tt.SetScale(2)
 		tt.SetDark(dark)
 		tt.SetFocused(true)
-		for _, hidden := range []bool{false, true} {
-			if hidden {
-				tt.Click("Toggle Sidebar")
-			}
-			tt.Frame()
-			name := map[bool]string{false: "light", true: "dark"}[dark] + map[bool]string{false: "", true: "-nosidebar"}[hidden] + ".png"
-			f, err := os.Create(filepath.Join(dir, name))
+		tt.Click("Search articles") // the chosen article as it shows while the keys are elsewhere
+		picture := func(name string) {
+			f, err := os.Create(filepath.Join(dir, map[bool]string{false: "light", true: "dark"}[dark]+name+".png"))
 			if err != nil {
 				t.Fatal(err)
 			}
+			defer f.Close()
 			if err := png.Encode(f, tt.Image()); err != nil {
 				t.Fatal(err)
 			}
-			f.Close()
 		}
+		picture("")
+		tt.Click("Toggle Sidebar")
+		tt.Advance(sidebarTime/2 - 16*time.Millisecond)
+		picture("-sliding")
+		tt.Advance(sidebarTime)
+		tt.Frame()
+		picture("-nosidebar")
+	}
+}
+
+// TestSidebarSlides follows the toolbar and the sidebar as the sidebar goes and comes back.
+func TestSidebarSlides(t *testing.T) {
+	a, tt := testApp(t)
+	left := func(label string) float32 {
+		info, ok := tt.AccessNamed(label)
+		if !ok {
+			t.Fatalf("no %s", label)
+		}
+		return info.UnclippedBounds.X
+	}
+	shown, field := left("Back"), left("Search articles")
+	// slide runs the animation, checking that Back moves one way only, and returns where it
+	// was halfway.
+	slide := func(way float32) (half float32) {
+		last, start := left("Back"), tt.Now()
+		a.toggleSidebar()
+		for tt.Now().Sub(start) < sidebarTime+50*time.Millisecond {
+			tt.Frame()
+			x := left("Back")
+			if (x-last)*way < 0 {
+				t.Errorf("Back went from %v to %v", last, x)
+			}
+			last = x
+			if half == 0 && tt.Now().Sub(start) >= sidebarTime/2 {
+				half = x
+			}
+		}
+		return half
+	}
+	half := slide(-1)
+	gone := left("Back")
+	if gone != 80+48 {
+		t.Errorf("Back is at %v without the sidebar", gone)
+	}
+	if half <= gone+20 || half >= shown-20 {
+		t.Errorf("Back was at %v halfway from %v to %v", half, shown, gone)
+	}
+	if _, ok := tt.AccessNamed("Search articles"); ok {
+		t.Error("the hidden sidebar is still there for assistive technology")
+	}
+	half = slide(1)
+	if half <= gone+20 || half >= shown-20 {
+		t.Errorf("Back was at %v halfway from %v to %v", half, gone, shown)
+	}
+	if left("Back") != shown || left("Search articles") != field {
+		t.Error("the sidebar did not come back to its place")
+	}
+
+	tt.SetReduceMotion(true)
+	a.toggleSidebar()
+	tt.Frame()
+	if left("Back") != gone {
+		t.Error("the sidebar slid under Reduce Motion")
 	}
 }

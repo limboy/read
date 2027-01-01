@@ -1,0 +1,12 @@
+{
+  "name": "read-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "site": "cd .. && npm run build",
+    "dev": "([ -d ../dist ] || npm run site) && node articles.mjs && go tool mygo dev",
+    "test": "go vet ./... && go test ./...",
+    "build": "npm run site && node articles.mjs && go tool mygo build -platform darwin/arm64 -skip-dmg",
+    "install:app": "npm run build && sh install.sh"
+  }
+}

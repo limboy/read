@@ -56,19 +56,11 @@ const (
 	sortPublished = "published"
 )
 
-// Heading is a section of the article shown.
-type Heading struct {
-	ID    string `json:"id"`
-	Text  string `json:"text"`
-	Level int    `json:"level"`
-}
-
 // PageState is what page.js reports of the article shown.
 type PageState struct {
-	Slug     string    `json:"slug"`
-	View     string    `json:"view"`
-	Wide     bool      `json:"wide"` // enough room for both languages
-	Headings []Heading `json:"headings"`
+	Slug string `json:"slug"`
+	View string `json:"view"`
+	Wide bool   `json:"wide"` // enough room for both languages
 }
 
 // settings are kept between launches.
@@ -92,11 +84,10 @@ type app struct {
 	current  string             // the slug the page shows, or is loading
 	loading  bool
 
-	prefer   int              // the view the reader picked last, for the next article
-	showing  *ui.Signal[int]  // the view the page shows
-	wide     *ui.Signal[bool] // both languages fit
-	headings *ui.Signal[[]Heading]
-	moved    *ui.Signal[int] // changes as the page navigates
+	prefer  int              // the view the reader picked last, for the next article
+	showing *ui.Signal[int]  // the view the page shows
+	wide    *ui.Signal[bool] // both languages fit
+	moved   *ui.Signal[int]  // changes as the page navigates
 
 	sidebarWidth *ui.Signal[float32]
 	sidebarOff   *ui.Signal[bool]
@@ -114,16 +105,15 @@ type app struct {
 
 func newApp() *app {
 	a := &app{
-		web:      ui.NewSignal[*mygo.WebView](nil),
-		query:    ui.NewSignal(""),
-		showing:  ui.NewSignal(viewBoth),
-		wide:     ui.NewSignal(true),
-		headings: ui.NewSignalFunc[[]Heading](nil, slices.Equal[[]Heading]),
-		moved:    ui.NewSignal(0),
-		finding:  ui.NewSignal(false),
-		find:     ui.NewSignal(""),
-		matches:  ui.NewSignal(0),
-		match:    ui.NewSignal(0),
+		web:     ui.NewSignal[*mygo.WebView](nil),
+		query:   ui.NewSignal(""),
+		showing: ui.NewSignal(viewBoth),
+		wide:    ui.NewSignal(true),
+		moved:   ui.NewSignal(0),
+		finding: ui.NewSignal(false),
+		find:    ui.NewSignal(""),
+		matches: ui.NewSignal(0),
+		match:   ui.NewSignal(0),
 	}
 	return a
 }
@@ -232,7 +222,6 @@ func (a *app) open(slug string) {
 	}
 	a.current, a.loading = slug, true
 	a.finding.Set(false)
-	a.headings.Set(nil)
 	url := "/" + slug
 	if r.Bilingual {
 		url += viewPaths[a.prefer]
@@ -267,7 +256,6 @@ func (a *app) follow(p PageState) {
 	}
 	a.showing.Set(view)
 	a.wide.Set(p.Wide)
-	a.headings.Set(p.Headings)
 	a.moved.Update(func(n int) int { return n + 1 })
 }
 
