@@ -1,0 +1,16 @@
+{
+  "date": "2022-12-31",
+  "added": "2027-01-01T04:40:52Z",
+  "i18n": {
+    "en": {
+      "title": "The Dark Forest and Generative AI",
+      "summary": "Generative AI is expanding the web's dark forest with generic content, forcing us to pass a reverse Turing test to prove we're real."
+    },
+    "zh": {
+      "title": "黑暗森林与生成式 AI",
+      "summary": "随着大语言模型与图像生成工具席卷网络，互联网的“黑暗森林”正急剧扩张，海量平庸的生成内容将淹没真实的人类声音。当真伪愈发难辨，人们只能退入私密的封闭空间，并面临全新的“反向图灵测试”：如何证明屏幕另一端不是预测文本的机器，而是拥有具身体验与真实情感的活生生的人？"
+    }
+  },
+  "link": "https://maggieappleton.com/ai-dark-forest",
+  "author": "Maggie Appleton"
+}

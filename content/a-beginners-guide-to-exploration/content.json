@@ -1,0 +1,16 @@
+{
+  "date": "2024-07-29",
+  "added": "2027-01-01T04:42:58Z",
+  "i18n": {
+    "en": {
+      "title": "A beginner’s guide to exploration",
+      "summary": "A mental model for navigating uncertain idea spaces: begin with intuition, test falsifiable claims for evidence, and bridge vision with reality."
+    },
+    "zh": {
+      "title": "探索新手指南",
+      "summary": "在充满迷雾的创意空间中探索，如何在确信与风险之间前行？本文分享一套探索心智模型：起步时依靠直觉与品味，随后通过检验可证伪的主张、收集现实证据来维持动力；在故事与现实的交替演进中不断打磨愿景、开启新的押注，同时保持清晰的表达与持续探索的动量。"
+    }
+  },
+  "link": "https://thesephist.com/posts/explore/",
+  "author": "Linus Lee"
+}

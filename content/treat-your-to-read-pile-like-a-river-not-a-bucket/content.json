@@ -1,0 +1,16 @@
+{
+  "date": "2021-03-11",
+  "added": "2027-01-01T04:40:53Z",
+  "i18n": {
+    "en": {
+      "title": "Treat your to-read pile like a river, not a bucket",
+      "summary": "Your to-read pile isn't filter failure—it's filter success. Treat it like a river, not a bucket: pluck what matters and let the rest flow by."
+    },
+    "zh": {
+      "title": "把你的待读清单当成一条河，而不是一只水桶",
+      "summary": "待读清单越来越长，并不是因为“筛选失败”，而是“筛选成功”——在信息无限的世界里，我们被真正想看的好内容淹没了。这也是人生“好东西太多”的缩影：与其把它当成必须清空的水桶，不如看作一条流淌的河流，从中捞起最重要的几件，坦然放过其余，反而更轻松。"
+    }
+  },
+  "link": "https://www.oliverburkeman.com/river",
+  "author": "Oliver Burkeman"
+}

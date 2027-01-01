@@ -1,0 +1,16 @@
+{
+  "date": "2017-07",
+  "added": "2027-01-01T04:42:59Z",
+  "i18n": {
+    "en": {
+      "title": "The Evolution of Trust",
+      "summary": "From the 1914 Christmas Truce to modern distrust, Nicky Case uses game theory and detailed notes to explore how cooperation and trust evolve."
+    },
+    "zh": {
+      "title": "信任的进化",
+      "summary": "从1914年圣诞节休战到和平年代的信任危机，Nicky Case借助博弈论与重复囚徒困境，追问朋友为何反目、敌人如何和解。本文含互动指南链接与作者注释，解析“以牙还牙”、宽容变体、文化演化、非零和双赢思维及现代媒介误解如何塑造合作，并探讨如何在现实中重建信任。"
+    }
+  },
+  "link": "https://ncase.me/trust/",
+  "author": "Nicky Case"
+}

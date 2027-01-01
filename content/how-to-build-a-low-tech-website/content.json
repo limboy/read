@@ -1,0 +1,16 @@
+{
+  "date": "2018-09-24",
+  "added": "2027-01-01T04:42:59Z",
+  "i18n": {
+    "en": {
+      "title": "How to Build a Low-tech Website?",
+      "summary": "Low-tech Magazine cuts page weight 5x with a static site, dithered images, and no ads, hosted on a solar server that goes offline on cloudy days."
+    },
+    "zh": {
+      "title": "如何搭建一个低技术网站？",
+      "summary": "Low-tech Magazine 为降低互联网能耗，打造了自托管的离网太阳能静态网站：采用抖动压缩图像与浏览器默认字体，去除广告、追踪和 Cookie，平均页面体积缩小约五倍。站点由巴塞罗那的 50W 太阳能板供电，遇连续阴雨便会离线，目标在线率 90%，践行真正的可持续设计。"
+    }
+  },
+  "link": "https://solar.lowtechmagazine.com/2018/09/how-to-build-a-low-tech-website",
+  "author": "Kris De Decker"
+}

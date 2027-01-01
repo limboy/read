@@ -1,0 +1,16 @@
+{
+  "date": "2021-05-20",
+  "added": "2027-01-01T04:43:00Z",
+  "i18n": {
+    "en": {
+      "title": "The truth about distraction",
+      "summary": "Distraction isn't just tech stealing your focus—we surrender to escape discomfort. The real fix is accepting mild friction in meaningful work."
+    },
+    "zh": {
+      "title": "分心的真相",
+      "summary": "我们总把分心归咎于注意力经济，却忽视了自己常常是主动逃避工作和生活中的不适感。屏蔽软件治标不治本，真正的解法很简单却不容易：停止期待有意义的事总是轻松愉悦，学会观察分心的冲动而不付诸行动，接受轻微的不适本就是做重要之事的代价。"
+    }
+  },
+  "link": "https://www.oliverburkeman.com/distraction",
+  "author": "Oliver Burkeman"
+}

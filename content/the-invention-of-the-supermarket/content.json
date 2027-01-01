@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30",
+  "added": "2027-01-01T04:40:52Z",
+  "i18n": {
+    "en": {
+      "title": "The invention of the supermarket",
+      "summary": "Born in 1912 Montana, self-service supermarkets reshaped retail and turned cold efficiency into a quiet force for racial and class equality."
+    },
+    "zh": {
+      "title": "超市的发明",
+      "summary": "1912年，蒙大拿州一家杂货店率先推行自助购物，此后预包装商品、全国品牌与旋转门货架动线重塑了零售业。超市本为压低人力成本而生，它冷漠而只讲效率的规则，却意外减少了店员服务中的差别对待——无论是在美国南方的种族隔离时代，还是战后等级分明的英国，都为普通顾客带来了有限却可贵的平等。"
+    }
+  },
+  "link": "https://worksinprogress.co/issue/the-invention-of-supermarket/",
+  "author": "Virginia Postrel"
+}
